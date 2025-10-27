@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Web;
+
+namespace JIGCTRLONLINE_PHASE2_NEW.Model.Barcode
+{
+    public class GetRegisterFinish
+    {
+        private StringBuilder sb = new StringBuilder();
+        DataTable dt = new DataTable();
+        Model.BindData BindData = new BindData();
+        public DataTable RegisterFinish(String JigCode)
+        {
+            sb.Append("Select t_stjig_center.status,t_stjig_center.JIGRANK,t_stjig_center.DRAWING,t_stjig_center.center_id,t_stjig_center.catgory,t_stjig_center.jig_name,t_stjig_center.jig_code,t_stjig_center.rev,M1.FIRST_NAME as Designer,M2.FIRST_NAME as Modifier,t_stjig_center.drawing,t_stjig_center.image ");
+            sb.Append(" ,m3.first_name as Prepared,M4.first_name as Checked,t_stjig_center.DATEPREPARED,t_stjig_center.DATECHECK");
+            sb.Append(" from T_STJIG_CENTER  LEFT JOIN t_stjig_member M1  ON t_stjig_center.designer = M1.empno  ");
+            sb.Append(" LEFT  JOIN t_stjig_member M2 on  t_stjig_center.modifier = M2.empno  ");
+            sb.Append(" LEFT JOIN t_stjig_member M3 on t_stjig_center.prepared = M3.empno");
+            sb.Append(" LEFT JOIN t_stjig_member M4 on t_stjig_center.CHECKED = M4.empno");
+            sb.Append(" where T_STJIG_CENTER.STATUS = 'Approved'  and jig_code = '"+JigCode+"'");
+            dt = BindData.BindDataOracleCommand(String.Format(sb.ToString()));
+            return dt;
+        }
+    }
+}

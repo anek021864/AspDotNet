@@ -1,0 +1,346 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/View/Site1.Master" AutoEventWireup="true" CodeBehind="MasterStock.aspx.cs" Inherits="JIGCTRLONLINE_PHASE2_NEW.View.MasterData.MasterStock" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <link href="../../vendor/animate/animate.css" rel="stylesheet" />
+    <link href="../../content/toastr.css" rel="stylesheet" />
+    <link href="../../vendor/bootstrap/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="../../jsgrid-1.5.3/jsgrid-1.5.3/css/jsgrid.css" rel="stylesheet" />
+    <link href="../../jsgrid-1.5.3/jsgrid-1.5.3/css/theme.css" rel="stylesheet" />
+    <script src="../../Scripts/jquery-3.3.1.min.js"></script>
+    <link href="../../css/sweetalert.css" rel="stylesheet" />
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/external/qunit/qunit-1.10.0.js"></script>
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.js"></script>
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+    <script src="../../Scripts/toastr.min.js"></script>
+    <script src="../../Scripts/toastr.js"></script>
+    <script src="../../Scripts/numeral.min.js"></script>
+    <script src="../../Scripts/moment-with-locales.min.js"></script>
+    <script src="../../vendor/bootstrap/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../../Scripts/sweetalert.js"></script>
+     
+    <link href="../../css/sweetalert.css" rel="stylesheet" />
+     <script type="text/javascript" charset="utf-8">
+      
+
+         function bindData()
+         {
+             $.ajax({
+                 type: "POST",
+                 url: "MasterStock.aspx/AjaxGetDataStock",
+                 data: '{Column: "' + $("#ddlColumn").val() + '",Keyword: "' + $("#txtSearch").val() + '"}',
+                 contentType: "application/json; charset=utf-8",
+                 dataType: "json",
+                 sync: false,
+                 beforeSend: function () {
+                     $("#modalMsgLoading").modal({
+                         backdrop: 'static',
+                         keyboard: false
+                     });
+                     //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                 },
+                 success: function (response) {
+                     $("#modalMsgLoading").modal('toggle');
+                     _data = response.d;
+                     _data = $.parseJSON(_data);
+                     $("#countListOrder").empty();
+                     $("#countListOrder").append(" จำนวนข้อมูลทั้งหมด :" + _data.length + "รายการ");
+                     $(function () {
+                         $("#jsGrid").jsGrid({
+                             width: "100%",
+
+                             inserting: false,
+                             sorting: false,
+                             paging: true,
+                             data: _data,
+                             paging: true,
+                             pageSize: 15,
+                             pageButtonCount: 5,
+                             pagerContainer: null,
+                             pagerFormat: "หน้าปัจุบัน: {pageIndex} &nbsp;&nbsp; {first} {prev} {pages} {next} {last} &nbsp;&nbsp; จำนวนหน้าทั้งหมด: {pageCount}",
+                             pagePrevText: "ก่อนหน้า",
+                             pageNextText: "ถัดไป",
+                             pageFirstText: "หน้าแรก",
+                             pageLastText: "หน้าสุดท้าย",
+                             pageNavigatorNextText: "&#8230;",
+                             pageNavigatorPrevText: "&#8230;",
+
+                             onRefreshing: function (args) {
+
+                                 CountNo = (args.grid.pageSize * (args.grid.pageIndex - 1)) + 1
+                             },
+
+                             fields: [
+                                 {
+                                     headerTemplate: function () {
+                                         return $("<input>").attr("type", "checkbox").attr("id", "selectAllCheckbox")
+                                     },
+                                     itemTemplate: function (_, item) {
+                                         return $("<input>").attr("type", "checkbox").attr("class", "singleCheckbox")
+                                         .prop("checked", $.inArray(item.firstName, selectedItems) > -1)
+                                         .on("change", function () {
+                                             $(this).is(":checked") ? selectItem($(this).parent().next().text()) : unselectItem($(this).parent().next().text());
+                                         });
+                                     },
+                                     align: "center",
+                                     width: 50
+                                 },
+                                { name: "STOCK_ID", type: "text", validate: "required", title: "ID", width: "15%", css: "h6" },
+                                { name: "JIG_NAME", type: "text", validate: "required", width: "25%", title: "Jig Name", css: "h6" },
+                                { name: "JIG_CODE", type: "text", width: "15%", title: "Jig Code", css: "h6" },
+                                { name: "REV_INSTOCK", type: "text", width: "5%", title: "Rev.", css: "h6" },
+                                { name: "JIGRANK", type: "text", width: "5%", title: "Rank", css: "h6" },
+                                { name: "STATUS_STOCK", type: "text", title: "Status", width: "10%", css: "h6" },
+                                     { name: "STATUSLABEL", type: "text", title: "Label", width: "10%", css: "h6" },
+                                { name: "WC_INSTOCK", type: "text", title: "WC", width: "5%", css: "h6" },
+                                { name: "DEPT_ABB_NAME", type: "text", title: "Dep.", width: "10%", css: "h6" }
+                                   
+
+                                    
+
+                             ]
+                         });
+                     });
+
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                 }
+             });
+         }
+         var CountNo = 0;
+         $(document).ready(function () {
+
+             if (sessionStorage.Brand != "Admin") {
+                 $('#modalAccess').modal({
+                     backdrop: 'static',
+                     keyboard: false
+                 });
+             }
+             bindData();
+             $("#txtSearch").on('keydown', function postinput() {
+                 var key = event.keyCode;
+                 if (key == 13) {
+                     bindData();
+                 }
+             });
+             $('body').on('click', '#selectAllCheckbox', function (item) {
+                 selectedItems = [];
+                 if (this.checked) { // check select status
+                     $('.singleCheckbox').each(function () {
+                         this.checked = true;
+                         selectItem($(this).parent().next().text());
+                     });
+                 } else {
+
+                     $('.singleCheckbox').each(function () {
+                         this.checked = false;
+                         unselectItem(item);
+                     });
+                     selectedItems = [];
+                 }
+             });
+
+             $('body').on('click', '#btnDeleteStock', function () {
+
+                 const swalWithBootstrapButtons = Swal.mixin({
+                     customClass: {
+                         confirmButton: "btn btn-success btn-lg",
+                         cancelButton: "btn btn-danger btn-lg",
+                         popup: 'my-custom-popup-class',
+                         title: 'my-custom-title-class',
+                         htmlContainer: 'my-custom-content-class'
+
+                     },
+                     buttonsStyling: false
+                 });
+                 swalWithBootstrapButtons.fire({
+                     title: "Are you sure?",
+                     text: "Are you sure delete?",
+                     icon: "warning",
+                     showCancelButton: true,
+                     confirmButtonText: "Yes, Delete",
+                     cancelButtonText: "No, Cancel delete",
+
+                     reverseButtons: false
+                 }).then((result) => {
+                     if (result.isConfirmed) {
+                         $.ajax({
+                             type: "POST",
+                             url: "MasterStock.aspx/DeleteDataStock",
+                             data: "{STOCK_ID: " + JSON.stringify(selectedItems) + "}",
+                             contentType: "application/json; charset=utf-8",
+                             dataType: "json",
+                             async: false,
+                             beforeSend: function () {
+                                 $("#modalMsgLoading").modal({
+                                     backdrop: 'static',
+                                     keyboard: false
+                                 });
+                                 //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                             },
+                             success: function (response) {
+                                 var _data = response.d;
+                                 $("#modalMsgLoading").modal('toggle');
+
+                                 if (_data == "true") {
+                                     toastr.success("ลบข้อมูลเรียบร้อยแล้วครับ", "ข้อความแจ้งเตือนจากระบบ", {
+                                         "closeButton": false,
+                                         "debug": false,
+                                         "newestOnTop": false,
+                                         "progressBar": true,
+                                         "positionClass": "toast-top-left",
+                                         "preventDuplicates": false,
+                                         "onclick": null,
+                                         "showDuration": "300",
+                                         "hideDuration": "1000",
+                                         "timeOut": "3000",
+                                         "extendedTimeOut": "1000",
+                                         "showEasing": "swing",
+                                         "hideEasing": "linear",
+                                         "showMethod": "fadeIn",
+                                         "hideMethod": "fadeOut"
+
+                                     });
+
+                                     bindData();
+
+
+                                 }
+                                 else {
+                                     toastr.error(_data, "ข้อความแจ้งเตือนจากระบบ", {
+                                         "closeButton": false,
+                                         "debug": false,
+                                         "newestOnTop": false,
+                                         "progressBar": true,
+                                         "positionClass": "toast-top-left",
+                                         "preventDuplicates": false,
+                                         "onclick": null,
+                                         "showDuration": "300",
+                                         "hideDuration": "1000",
+                                         "timeOut": "3000",
+                                         "extendedTimeOut": "1000",
+                                         "showEasing": "swing",
+                                         "hideEasing": "linear",
+                                         "showMethod": "fadeIn",
+                                         "hideMethod": "fadeOut"
+
+                                     });
+                                 }
+                             },
+                             error: function (XMLHttpRequest, textStatus, errorThrown) { // throw exception
+                                 if (XMLHttpRequest.responseJSON == undefined) {
+                                     if (XMLHttpRequest.statusText == 'timeout') {
+                                         result = [false, 'มีการโหลดข้อมูลที่ใช้เวลานาน \r\n' + url + ' \r\n' + XMLHttpRequest.statusText + ' ( Status : ' + XMLHttpRequest.status + ' )'];
+                                     } else if (XMLHttpRequest.statusText == 'NetworkError') {
+                                         result = [false, 'NetworkError'];
+                                     } else {
+                                         result = [false, url + ' \r\n' + XMLHttpRequest.statusText + ' ( Status : ' + XMLHttpRequest.status + ' )'];
+                                     }
+                                 } else if (XMLHttpRequest.responseJSON.Message != undefined)
+                                     result = [false, url + ' \r\n' + XMLHttpRequest.responseJSON.Message];
+                             }
+                         });
+
+                     } else if (
+                         /* Read more about handling dismissals below */
+                         result.dismiss === Swal.DismissReason.cancel) {
+                         $("#modalDelete").modal();
+                     }
+                 });
+
+
+                
+             });
+
+         });
+         var selectedItems = [];
+
+         var selectItem = function (item) {
+             var tempData = {};
+             $.extend(tempData, {
+                 STOCK_ID: (item),
+
+             });
+             selectedItems.push(tempData);
+             if ($(".singleCheckbox").length == $(".singleCheckbox:checked").length) {
+                 $("#selectAllCheckbox").prop("checked", true);
+             } else {
+                 $("#selectAllCheckbox").prop("checked", false);
+             }
+         };
+
+         var unselectItem = function (item) {
+             var tempData = {};
+             $.extend(tempData, {
+                 STOCK_ID: (item),
+
+             });
+             $.each(selectedItems, function (i) {
+                 if (selectedItems[i].STOCK_ID == item) {
+                     selectedItems.splice(i, 1);
+                     return false;
+                 }
+             });
+             selectedItems = $.grep(selectedItems, function (i) {
+                 return i !== item;
+             });
+             if (selectedItems.length == 0) {
+                 $('#selectAllCheckbox').attr('checked', false);
+             }
+             if ($(".singleCheckbox").length == $(".singleCheckbox:checked").length) {
+                 $("#selectAllCheckbox").prop("checked", true);
+             } else {
+                 $("#selectAllCheckbox").prop("checked", false);
+             }
+         };
+     </script>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+   
+      <div class="row">
+        <div class="navbar-form navbar-left" role="search">
+            <div class="form-group">
+                <select id="ddlColumn" class="btn btn-default" style="width:150px">
+                    <option value="0">กรุณาเลือก</option>
+                    <option value="v_stock.ORDER_ID">Order ID</option>
+                    <option value="v_stock.JIG_NAME">Jig Name</option>
+                    <option value="v_stock.JIG_CODE">Jig Code</option> 
+
+
+
+                </select>
+                <div class="input-group custom-search-form">
+                    <input type="text" class="form-control" id="txtSearch" placeholder="enter key......" style="width: 300px">
+                    <span class="input-group-btn">
+
+                        <button class="btn btn-success" type="button" id="btnExport">
+                            <i class="fa fa-file"></i>&nbsp;&nbsp;Excel
+                        </button>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- /.col-lg-12 -->
+    </div>
+      <div id="modalMsgLoading" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-content" style="text-align: center;">
+                    <br />
+                    <img alt="" src="../../images/loading/Preloader_1.gif" width="50" height="50" />
+                    <br />
+                    <p style="font-weight: bold; color: #8b0707">กรุณารอ...</p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+     <div style="color: #8b0707" id="countListOrder"></div>
+       <button type="button" id="btnDeleteStock" class="btn btn-success" data-toggle="modal"><i class="fa fa-check-square"></i>&nbsp;ลบข้อมูล</button>
+        <button type="button" id="btnCancel" class="btn btn-default" data-toggle="modal"><i class="fa fa-times-circle"></i>&nbsp;ยกเลิก</button>
+   
+    <div id="jsGrid"></div>
+</asp:Content>

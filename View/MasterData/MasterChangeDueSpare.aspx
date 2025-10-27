@@ -1,0 +1,2103 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/View/Site1.Master" AutoEventWireup="true" CodeBehind="MasterChangeDueSpare.aspx.cs" Inherits="JIGCTRLONLINE_PHASE2_NEW.View.MasterData.MasterChangeDueExplan" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <link href="../../vendor/animate/animate.css" rel="stylesheet" />
+    <link href="../../content/toastr.css" rel="stylesheet" />
+    <link href="../../vendor/bootstrap/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="../../jsgrid-1.5.3/jsgrid-1.5.3/css/jsgrid.css" rel="stylesheet" />
+    <link href="../../jsgrid-1.5.3/jsgrid-1.5.3/css/theme.css" rel="stylesheet" />
+    <script src="../../Scripts/jquery-3.3.1.min.js"></script>
+    <link href="../../css/sweetalert.css" rel="stylesheet" />
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/external/qunit/qunit-1.10.0.js"></script>
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.js"></script>
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+    <script src="../../Scripts/toastr.min.js"></script>
+    <script src="../../Scripts/toastr.js"></script>
+    <script src="../../Scripts/numeral.min.js"></script>
+    <script src="../../Scripts/moment-with-locales.min.js"></script>
+    <script src="../../vendor/bootstrap/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../../Scripts/sweetalert.js"></script>
+    <link href="../../css/sweetalert.css" rel="stylesheet" />
+    <script type="text/javascript" charset="utf-8">
+        var Search = [];
+        var infoPage;
+        var pageLength;
+     
+        function clearOrder() {
+            $("#centerID").html("");
+            $("#detailOrderID").empty();
+            $("#detailJigCode").empty();
+            $("#detailJigName").empty();
+            $("#detailRev").empty();
+            $("#centerID").empty();
+            $("#detailModel").empty();
+            $("#detailBudget").empty();
+            $("#detailPHASE").empty();
+            $("#detailType").empty();
+            $("#detailQty").empty();
+            $("#detailClassifier").empty();
+            $("#detailPrice").empty();
+            $("#detailCurrency").empty();
+
+            $("#detailAmount").empty();
+            $("#detailDelDate").empty();
+            $("#detailDebugDate").empty();
+            $("#detailSendingDate").empty();
+            $("#detailT").empty();
+            $("#detailT1").empty();
+            $("#detailT2").empty();
+            $("#detailSupplier").empty();
+            $("#detailReq").empty();
+            $("#detailUse").empty();
+            $("#detailPay").empty();
+            $("#detailSubledger").empty();
+            $("#detailCountry").empty();
+            $("#detailFixAsset").empty();
+            $("#detailRemark").empty();
+
+            $("#lbRequest").empty();
+            $("#lbDate").empty();
+            $("#lbChecked").empty();
+            $("#lbDateChecked").empty();
+        }
+        function SetDelay() {
+            $("#DDLCurrency").val("0");
+            var num = parseFloat((document.getElementById("txtQty").value * document.getElementById("txtPrice").value).toString());
+            document.getElementById("txtAmount").value = num.toFixed(2);
+        }
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode != 46 && charCode > 31
+              && (charCode < 48 || charCode > 57))
+                return false;
+
+            return true;
+        }
+        function setSupplier() {
+            $("#DDLT").empty();
+           // $("#ddlSupplier").empty();
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetSupplier",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLT").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                   // $("#ddlSupplier").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLT").append('<option value=' + value.SUP_ID + '>' + value.SUP_NAME_SUB + '</option>');
+                      //  $("#ddlSupplier").append('<option value=' + value.SUP_ID + '>' + value.SUP_NAME_SUB + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        function setSupplier1(T) {
+            $("#DDLT1").empty();
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetSupplier1",
+                data: '{T: "' + T + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLT1").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLT1").append('<option value=' + value.SUP_ID + '>' + value.SUP_NAME_SUB + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        function setSupplier2(T, T1) {
+            $("#DDLT2").empty();
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetSupplier2",
+                data: '{T: "' + T + '",T1: "' + T1 + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLT2").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLT2").append('<option value=' + value.SUP_ID + '>' + value.SUP_NAME_SUB + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        function setSupplierActual() {
+           // $("#DDLT").empty();
+             $("#ddlSupplier").empty();
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetSupplier",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                   // $("#DDLT").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                     $("#ddlSupplier").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                       // $("#DDLT").append('<option value=' + value.SUP_ID + '>' + value.SUP_NAME_SUB + '</option>');
+                          $("#ddlSupplier").append('<option value=' + value.SUP_ID + '>' + value.SUP_NAME_SUB + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+
+
+        function setSendingCheck() {
+
+            var dep = sessionStorage.Depcode;
+            var _data;
+            $("#DDLJ3UP").empty();
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetCheckRegister",
+                data: '{Department: "' + dep + '"}',
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLJ3UP").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLJ3UP").append('<option value=' + value.EMPNO + '>' + value.FIRST_NAME + '</option>');
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        function setCurrency() {
+
+            $("#DDLCurrency").empty();
+            var EXCHANGE_RATE;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetCurrency",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLCurrency").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLCurrency").append('<option value=' + value.CURRENCY + '>' + value.CURRENCY + '</option>');
+                        EXCHANGE_RATE = value.EXCHANGE_RATE;
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            return EXCHANGE_RATE;
+        }
+        function setExchaneRate(Currency) {
+
+
+            var EXCHANGE_RATE;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetExchangeRate",
+                data: '{Currency: "' + Currency + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $.each(_data, function (_data, value) {
+                        EXCHANGE_RATE = value.EXCHANGE_RATE;
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            return EXCHANGE_RATE;
+        }
+        function setBG(Model) {
+
+            $("#MasterOrder").empty();
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetBudget",
+                data: '{_Model: "' + Model + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#ddlBudget").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#ddlBudget").append('<option value=' + value.BG + '>' + value.BG + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        function setModel() {
+            $("#DDLModel").empty();
+            $("#ddlBudget").empty();
+            var WC = sessionStorage.WC;
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetModel",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLModel").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLModel").append('<option value=' + value.MODEL + '>' + value.MODEL + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        
+
+
+        function setRequest() {
+            $("#ddlReq").empty();
+            //$("#ddlReq").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+            //$("#ddlReq").append('<option value=' + sessionStorage.WC + '>' + sessionStorage.WC + '</option>');
+
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetRequest",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#ddlReq").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#ddlReq").append('<option value=' + value.REQUEST_WC + '>' + value.REQUEST_WC + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+
+        }
+        function setUse() {
+
+            $("#ddlUse").empty();
+            var WC = sessionStorage.WC;
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetUse",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#ddlUse").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#ddlUse").append('<option value=' + value.USE_WC + '>' + value.USE_WC + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        function setPay() {
+
+            $("#ddlPay").empty();
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetPay",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#ddlPay").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#ddlPay").append('<option value=' + value.PAY_ID + '>' + value.PAY_ID + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+
+
+
+            //$("#ddlPay").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+            //$("#ddlPay").append('<option value=' + "5600" + '>' + "5600" + '</option>');
+            //$("#ddlPay").append('<option value=' + "N560" + '>' + "N560" + '</option>');
+            //$("#ddlPay").append('<option value=' + "5100" + '>' + "5100" + '</option>');
+        }
+        function setClassifier() {
+
+            $("#ddlClassifier").empty();
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetClassifier",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#ddlClassifier").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#ddlClassifier").append('<option value=' + value.CLASSIFIER_NAME + '>' + value.CLASSIFIER_NAME + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+
+
+
+            //$("#ddlPay").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+            //$("#ddlPay").append('<option value=' + "5600" + '>' + "5600" + '</option>');
+            //$("#ddlPay").append('<option value=' + "N560" + '>' + "N560" + '</option>');
+            //$("#ddlPay").append('<option value=' + "5100" + '>' + "5100" + '</option>');
+        }
+        function setPhase() {
+
+            $("#DDLPHASE").empty();
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetPhase",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#DDLPHASE").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                    $.each(_data, function (_data, value) {
+                        $("#DDLPHASE").append('<option value=' + value.PHASE_NAME + '>' + value.PHASE_NAME + '</option>');
+
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+
+
+
+            //$("#ddlPay").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+            //$("#ddlPay").append('<option value=' + "5600" + '>' + "5600" + '</option>');
+            //$("#ddlPay").append('<option value=' + "N560" + '>' + "N560" + '</option>');
+            //$("#ddlPay").append('<option value=' + "5100" + '>' + "5100" + '</option>');
+        }
+        function setOrderSlip(Order_ID) {
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrderSparpart.aspx/AjaxGetDetailOrder",
+                data: '{Order_ID: "' + Order_ID + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                sync: false,
+                beforeSend: function () {
+                    $("#modalMsgLoading").modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                },
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+
+                    $.each(_data, function (_data, value) {
+                        var user = value;
+                        if (user.IMAGE != null) {
+                            image = "../../content/FilePicture/" + user.IMAGE + "";
+                        }
+                        else {
+                            image = "../../content/FilePicture/no_image.png";
+                        }
+                        $("#Image1").attr("src", image)
+                        $("#txtOrderID").empty();
+                        $("#txtJigCode").empty();
+                        $("#txtJigName").empty();
+                        $("#txtRev").empty();
+                        $("#txtOrderID").append(value.ORDER_ID);
+                        $("#txtJigCode").append(value.JIGCODE);
+                        $("#centerID").html("");
+                        $("#centerID").append(value.CENTER_ID);
+                        $("#txtJigName").append(value.JIGNAME);
+                        $("#txtRev").append(value.REV);
+                        $("#txtQty").empty;
+                        $("#txtQty").val(value.QTY);
+                        $("#txtPrice").empty;
+                        $("#txtPrice").val(value.PRICE);
+                        $("#txtAmount").empty;
+                        $("#txtAmount").val(value.AMOUNT);
+
+                        $("#txtDelDate").empty;
+                        $("#txtDelDate").val(value.DELDATE);
+                        $("#txtDebugDate").empty;
+                        $("#txtDebugDate").val(value.DEBUGDATE);
+                        $("#txtSendingDate").empty;
+                        $("#txtSendingDate").val(value.SENDINGDATE);
+                        $("#DDLT1").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+                        $("#DDLT2").append('<option value=' + "0" + '>' + "กรุณาเลือก" + '</option>');
+
+
+
+
+                        setClassifier();
+                        setPhase();
+                        setModel();
+                        $("#DDLModel").val(value.MODEL);
+                        setBG($("#DDLModel").val());
+                        $("#ddlBudget").val(value.BUDGET);
+                        $("#DDLPHASE").val(value.PHASE);
+                        $("#ddlType").val(value.TYPE);
+                        $("#ddlClassifier").val(value.CLASSIFIER);
+                        $("#txtVenderName").val(value.ACTUALSUP);
+                        setCurrency("");
+                        setSendingCheck();
+                        setSupplier();
+                        setSupplier1(" ");
+                        setSupplier2(" ", " ");
+                        setRequest();
+                        setUse();
+                        setPay();
+
+
+                        if (value.S1 != null)
+                            $("#DDLT").val(value.S1);
+                        if (value.S2 != null)
+                            $("#DDLT1").val(value.S2);
+                        if (value.S3 != null)
+                            $("#DDLT2").val(value.S3);
+                        if (value.ACTUALSUP != null)
+                            $("#ddlSupplier").val(value.ACTUALSUP);
+
+
+                        $("#DDLCurrency").val(value.CURRENCY);
+                        $("#ddlReq").val(value.REQ);
+                        $("#ddlUse").val(value.USE);
+                        $("#ddlPay").val(value.PAY);
+                        $("#txtCheckBy").val(value.SENDINGCHECK);
+                        $("#txtSubledger").val(value.SUBLEDGER);
+                        $("#txtCountry").val(value.COUNTRY);
+                        $("#txtFree").val(value.FREE);
+                        $("#txtFixAsset").val(value.MODIFYFIX);
+                        $("#txtRemark").val(value.REMARK);
+
+                    });
+                    $("#modalMsgLoading").modal('toggle');
+                    $("#modalOrder").modal();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert(XMLHttpRequest);
+                }
+            });
+
+
+
+        }
+        function getDataRegisterJig() {
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetDataRegisterSuccess",
+                data: '{Keyword: "' + $("#txtSearch").val() + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#countAttachPicture").empty();
+                    $("#countAttachPicture").append("จำนวนทั้งหมด: " + _data.length + " รายการ");
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+
+            return _data;
+        }
+        function getDataHistoryOrder() {
+            var _data;
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetHistoryOrder",
+                data: '{Keyword: "' + $("#txtSearch").val() + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    //$("#countAttachPicture").empty();
+                    //$("#countAttachPicture").append("จำนวนทั้งหมด: " + _data.length + " รายการ");
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+
+            return _data;
+        }
+
+
+        function ValidFrom() {
+
+            if (document.getElementById("DDLModel").value == "0") {
+                document.getElementById("DDLModel").focus();
+                toastr.error("เลืก Model ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+
+            if (document.getElementById("ddlBudget").value == "0") {
+                document.getElementById("ddlBudget").focus();
+                toastr.error("Select BG ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("ddlBudget").value == "Other") {
+                if (document.getElementById("txtBg").value == "") {
+                    document.getElementById("txtBg").focus();
+                    toastr.error("ป้อน BG ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                        "closeButton": false,
+                        "debug": false,
+                        "newestOnTop": false,
+                        "progressBar": true,
+                        "positionClass": "toast-top-left",
+                        "preventDuplicates": false,
+                        "onclick": null,
+                        "showDuration": "300",
+                        "hideDuration": "1000",
+                        "timeOut": "3000",
+                        "extendedTimeOut": "1000",
+                        "showEasing": "swing",
+                        "hideEasing": "linear",
+                        "showMethod": "fadeIn",
+                        "hideMethod": "fadeOut"
+
+                    });
+                    return false;
+                }
+            }
+            if (document.getElementById("DDLPHASE").value == "0") {
+                document.getElementById("DDLPHASE").focus();
+                toastr.error("ป้อน BG ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("ddlType").value == "0") {
+                document.getElementById("ddlType").focus();
+                toastr.error("Select Type ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("txtQty").value == "") {
+                document.getElementById("txtQty").focus();
+                toastr.error("Input Qty ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("ddlClassifier").value == "0") {
+                document.getElementById("ddlClassifier").focus();
+                toastr.error("Select Classifier ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("txtPrice").value == "") {
+                document.getElementById("txtPrice").focus();
+                toastr.error("Input price ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("DDLCurrency").value == "0") {
+                document.getElementById("DDLCurrency").focus();
+                toastr.error("Select Currency ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("txtSubledger").value == "") {
+                document.getElementById("txtSubledger").focus();
+                toastr.error("Input Subledger ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("txtAmount").value == "") {
+                document.getElementById("txtAmount").focus();
+                toastr.error("Input amount ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+
+            if (document.getElementById("txtDelDate").value == "") {
+                document.getElementById("txtDelDate").focus();
+                toastr.error("Input delDate ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("txtDebugDate").value == "") {
+                document.getElementById("txtDebugDate").focus();
+                toastr.error("Input debugDate ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("txtSendingDate").value == "") {
+                document.getElementById("txtSendingDate").focus();
+                toastr.error("Input SendingDate ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+
+
+            if ($("#ddlType").val() == "NEW" || $("#ddlType").val() == "MODIFYCOMPARE" || $("#ddlType").val() == "REPAIRCOMPARE" || $("#ddlType").val() == "SPACAIL") {
+
+                if (document.getElementById("DDLT").value == "0" || document.getElementById("DDLT").value == "") {
+                    document.getElementById("DDLT").focus();
+                    toastr.error("Select Supplier ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                        "closeButton": false,
+                        "debug": false,
+                        "newestOnTop": false,
+                        "progressBar": true,
+                        "positionClass": "toast-top-left",
+                        "preventDuplicates": false,
+                        "onclick": null,
+                        "showDuration": "300",
+                        "hideDuration": "1000",
+                        "timeOut": "3000",
+                        "extendedTimeOut": "1000",
+                        "showEasing": "swing",
+                        "hideEasing": "linear",
+                        "showMethod": "fadeIn",
+                        "hideMethod": "fadeOut"
+
+                    });
+                    return false;
+                }
+                //if (document.getElementById("DDLT1").value == "0" || document.getElementById("DDLT1").value == "") {
+                //    document.getElementById("DDLT1").focus();
+                //    toastr.error("Select Supplier ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                //        "closeButton": false,
+                //        "debug": false,
+                //        "newestOnTop": false,
+                //        "progressBar": true,
+                //        "positionClass": "toast-top-left",
+                //        "preventDuplicates": false,
+                //        "onclick": null,
+                //        "showDuration": "300",
+                //        "hideDuration": "1000",
+                //        "timeOut": "3000",
+                //        "extendedTimeOut": "1000",
+                //        "showEasing": "swing",
+                //        "hideEasing": "linear",
+                //        "showMethod": "fadeIn",
+                //        "hideMethod": "fadeOut"
+
+                //    });
+                //    return false;
+                //}
+                //if (document.getElementById("DDLT2").value == "0" || document.getElementById("DDLT2").value == "") {
+                //    document.getElementById("DDLT2").focus();
+                //    toastr.error("Select Supplier ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                //        "closeButton": false,
+                //        "debug": false,
+                //        "newestOnTop": false,
+                //        "progressBar": true,
+                //        "positionClass": "toast-top-left",
+                //        "preventDuplicates": false,
+                //        "onclick": null,
+                //        "showDuration": "300",
+                //        "hideDuration": "1000",
+                //        "timeOut": "3000",
+                //        "extendedTimeOut": "1000",
+                //        "showEasing": "swing",
+                //        "hideEasing": "linear",
+                //        "showMethod": "fadeIn",
+                //        "hideMethod": "fadeOut"
+
+                //    });
+                //    return false;
+                //}
+            }
+            else {
+                if (document.getElementById("ddlSupplier").value == "0" || document.getElementById("ddlSupplier").value == "") {
+                    document.getElementById("ddlSupplier").focus();
+                    toastr.error("Select Supplier ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                        "closeButton": false,
+                        "debug": false,
+                        "newestOnTop": false,
+                        "progressBar": true,
+                        "positionClass": "toast-top-left",
+                        "preventDuplicates": false,
+                        "onclick": null,
+                        "showDuration": "300",
+                        "hideDuration": "1000",
+                        "timeOut": "3000",
+                        "extendedTimeOut": "1000",
+                        "showEasing": "swing",
+                        "hideEasing": "linear",
+                        "showMethod": "fadeIn",
+                        "hideMethod": "fadeOut"
+
+                    });
+                    return false;
+                }
+            }
+
+
+
+            if (document.getElementById("ddlReq").value == "0" || document.getElementById("ddlReq").value == "") {
+                document.getElementById("ddlReq").focus();
+                toastr.error("Select Req ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("ddlUse").value == "0" || document.getElementById("ddlUse").value == "") {
+                document.getElementById("ddlUse").focus();
+                toastr.error("Select Use ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if (document.getElementById("ddlPay").value == "0" || document.getElementById("ddlPay").value == "") {
+                document.getElementById("ddlPay").focus();
+                toastr.error("Select Pay ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+
+
+
+           
+
+            alert("Please check Currency again");
+
+            if (confirm("Are you sure save ?") == false) {
+                return false;
+            }
+            else {
+
+                return true;
+            }
+        }
+
+      
+
+        function detailOrder(OrderID) {
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetDetailOrder",
+                data: '{OrderID: "' + OrderID + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    clearOrder();
+                    $.each(_data, function (_data, value) {
+                        var user = value;
+                        if (user.IMAGE != null) {
+                            image = "../../content/FilePicture/" + user.IMAGE + "";
+                        }
+                        else {
+                            image = "../../content/FilePicture/no_image.png";
+                        }
+                        $("#imgDetail").attr("src", image)
+                        $("#detailOrderID").append(value.ORDER_ID);
+                        $("#detailJigCode").append(value.JIG_CODE);
+                        $("#detailJigName").append(value.JIG_NAME);
+                        $("#detailRev").append(value.REV);
+                        $("#detailModel").append(value.MODEL);
+                        $("#detailBudget").append(value.BUDGET);
+                        $("#detailPHASE").append(value.PHASE);
+                        $("#detailType").append(value.TYPE);
+                        $("#detailQty").append(value.QTY);
+                        $("#detailClassifier").append(value.CLASSIFIER);
+                        $("#detailPrice").append(value.PRICE + " --- [<span  style='background-color: #ebf875'> Actual Price :" + value.ACTUC_PRICE + " </span>]");
+                        $("#detailCurrency").append(value.CURRENCY);
+                        $("#detailAmount").append(value.AMOUNT);
+                        $("#detailDelDate").append(value.DELDATE + "--- [<span  style='background-color: #ebf875'> PROMISED_DATE :" + value.PROMISED_DATE + " </span>]");
+                        $("#detailDebugDate").append(value.DEBUGDATE);
+                        $("#detailSendingDate").append(value.SENDINGDATE);
+                        $("#detailT").append(value.SUP_NAME2);
+                        $("#detailT1").append(value.SUP_NAME3);
+                        $("#detailT2").append(value.SUP_NAME4);
+                        $("#detailSupplier").append(value.SUP_NAME1 + " --- [<span  style='background-color: #ebf875'> Actual :" + value.ACTUC_SUPP_NAME+ " </span>]");
+                        $("#detailReq").append(value.REQ);
+                        $("#detailUse").append(value.USE);
+                        $("#detailPay").append(value.PAY);
+                        $("#detailSubledger").append(value.SUBLEDGER);
+                        $("#detailCountry").append(value.COUNTRY);
+                        $("#detailFixAsset").append(value.MODIFYFIX);
+                        $("#detailRemark").append(value.REMARK);
+
+                        $("#lbRequest").append(value.FIRST_NAME);
+                        $("#lbDate").append(value.DATEORDER);
+                        $("#lbChecked").append(value.SENDINGCHECK1);
+                        $("#lbDateChecked").append(value.CHECKORDERDATE);
+
+                    });
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            $("#modalDetailOrder").modal();
+        }
+        function bindData() {
+            $.ajax({
+                type: "POST",
+                url: "MasterOrder.aspx/AjaxGetDataOrder",
+                data: '{Column: "' + $("#ddlColumn").val() + '",Keyword: "' + $("#txtSearch").val() + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                sync: false,
+                beforeSend: function () {
+                    $("#modalMsgLoading").modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                },
+                success: function (response) {
+                    $("#modalMsgLoading").modal('toggle');
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#countListOrder").empty();
+                    $("#countListOrder").append(" จำนวนข้อมูลทั้งหมด :" + _data.length + "รายการ");
+                    $(function () {
+                        $("#jsGrid").jsGrid({
+                            width: "100%",
+
+                            inserting: false,
+                            sorting: true,
+                            paging: true,
+                            data: _data,
+                            paging: true,
+                            pageSize: 15,
+                            pageButtonCount: 5,
+                            pagerContainer: null,
+                            pagerFormat: "หน้าปัจุบัน: {pageIndex} &nbsp;&nbsp; {first} {prev} {pages} {next} {last} &nbsp;&nbsp; จำนวนหน้าทั้งหมด: {pageCount}",
+                            pagePrevText: "ก่อนหน้า",
+                            pageNextText: "ถัดไป",
+                            pageFirstText: "หน้าแรก",
+                            pageLastText: "หน้าสุดท้าย",
+                            pageNavigatorNextText: "&#8230;",
+                            pageNavigatorPrevText: "&#8230;",
+
+                            onRefreshing: function (args) {
+
+                                CountNo = (args.grid.pageSize * (args.grid.pageIndex - 1)) + 1
+                            },
+
+                            fields: [
+                                 {
+                                     css: "h6", width: 5, align: "center", title: "No", itemTemplate: function (value) {
+                                         return CountNo++;
+                                     }
+                                 },
+
+                                    { name: "JIG_NAME", type: "text", width: "30%", title: "JigName", css: "h6" },
+                                     { name: "JIG_CODE", type: "text", width: "20%", title: "JigCode", css: "h6" },
+                                        { name: "TYPE", type: "text", width: "5%", title: "Type", css: "h6" },
+                               { name: "REV", type: "text", width: "5%", title: "Rev.", css: "h6" },
+                               { name: "QTY", type: "text", width: "5%", title: "QTy", css: "h6" },
+                                { name: "STATUS", type: "text", title: "Status", css: "h6" },
+
+                                  {
+
+                                      width: "7%", css: "h6", itemTemplate: function (value, item) {
+                                          var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
+
+                                          var $customButton = $(" <button type='button' id='btnAttachRegister' class='btn btn-primary btn-sm ' data-toggle='modal' ><i class='fa fa-edit'></i>&nbsp;แก้ไข</button>")
+                                              .text(item.Name)
+                                              .click(function (e) {
+                                                  setOrderSlip(item.ORDER_ID);
+                                                  e.stopPropagation();
+                                              });
+
+                                          return $result.add($customButton);
+                                      }
+                                  }
+                                  ,
+
+                                  {
+
+                                      width: "7%", css: "h6", itemTemplate: function (value, item) {
+                                          var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
+
+                                          var $customButton = $(" <button type='button'   class='btn btn-danger btn-sm ' data-toggle='modal' ><i class='fa fa-archive'></i>&nbsp;ลบ</button>")
+                                              .text(item.Name)
+                                              .click(function (e) {
+                                                  deleteOrder(item.ORDER_ID);
+                                                  e.stopPropagation();
+                                              });
+
+                                          return $result.add($customButton);
+                                      }
+                                  }
+
+                            ]
+                        });
+                    });
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+
+        function BindData() {
+            $.ajax({
+                type: "POST",
+                url: "MasterOrderSparpart.aspx/AjaxGetListOrderSpare",
+                data: '{Column: "' + "0" + '",Keyword: "' + "" + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                sync: false,
+                beforeSend: function () {
+                    $('body ').loading({
+                        theme: 'dark',
+                        message: 'Please wait...',
+                        start: true
+                    });
+                    //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                },
+                success: function (response) {
+               
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#countListOrder").empty();
+                    $("#countListOrder").append(" จำนวนข้อมูลทั้งหมด :" + _data.length + "รายการ");
+                    var table = $('#example').DataTable({
+
+                        deferRender: true,
+                        dom:
+"<'row'<'col-sm-4'l><'col-sm-2'><'col-sm-2'><'col-sm-4'f>>" +
+"<'row'<'col-sm-12'tr>>" +
+"<'row'<'col-sm-6'i><'col-sm-6'p>>",
+                        
+                        data: _data,
+                        columns: [
+                             {
+                                 "data": "id",
+                                 render: function (data, type, row, meta) {
+                                     return meta.row + meta.settings._iDisplayStart + 1;
+                                 }
+                             },
+                             { "data": "ORDER_ID" },
+                             { "data": "PRNUMBER" },
+                             { "data": "UPDRAWING" },
+                             { "data": "STATUS" },
+                             { "data": "JIG_CODE" },
+                             { "data": "JIG_NAME" },
+                             { "data": "TYPE" },
+                             { "data": "ORDERBY" },
+                             {
+                                 "targets": 0,
+                                 "data": function (row, type, val, meta) {
+                                     return "<button type='button' class='btn btn-primary btn-xs'  onclick='setOrderSlip(" + '"' + row.ORDER_ID + '"' + ");'   ><i class='fa fa-edit'></i> แก้ไข</button>";
+                                 }
+                             },
+
+                             
+                        ]
+                    });
+                    $('#example thead tr:eq(0) th').each(function (i) {
+                        var title = $(this).text();
+                        $(this).html('<div><input type="text" placeholder="' + title + '" style="width:100%;font-size:13px" class="form-control input-sm" /></div>');
+
+                        $('input', this).on('keyup change', function () {
+                            if (table.column(i).search() !== this.value) {
+                                table
+                                    .column(i)
+                                    .search(this.value)
+                                    .draw();
+                                Search[i] = this.value;
+                            }
+                        });
+                    });
+                    $(':loading').loading('stop');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    $(':loading').loading('stop');
+                }
+            });
+        }
+
+        function BindDataReload() {
+            $.ajax({
+                type: "POST",
+                url: "MasterOrderSparpart.aspx/AjaxGetListOrderSpare",
+                data: '{Column: "' + "0" + '",Keyword: "' + "" + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json", 
+                beforeSend: function () {
+                    $('body ').loading({
+                        theme: 'dark',
+                        message: 'Please wait...',
+                        start: true
+                    });
+                },
+                success: function (response) {
+                
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    $("#countListOrder").empty();
+                    $("#countListOrder").append(" จำนวนข้อมูลทั้งหมด :" + _data.length + "รายการ");
+
+
+                    var table = $('#example').DataTable();
+                    var info = table.page.info();
+                 
+                    var table = $('#example').DataTable({
+                        responsive: true,
+                        destroy: true,
+                        deferRender: true,
+                        dom:
+"<'row'<'col-sm-4'l><'col-sm-2'><'col-sm-2'><'col-sm-4'f>>" +
+"<'row'<'col-sm-12'tr>>" +
+"<'row'<'col-sm-6'i><'col-sm-6'p>>",
+
+                        data: _data,
+                        columns: [
+                             {
+                                 "data": "id",
+                                 render: function (data, type, row, meta) {
+                                     return meta.row + meta.settings._iDisplayStart + 1;
+                                 }
+                             },
+                             { "data": "ORDER_ID" },
+                             { "data": "PRNUMBER" },
+                             { "data": "UPDRAWING" },
+                             { "data": "STATUS" },
+                             { "data": "JIG_CODE" },
+                             { "data": "JIG_NAME" },
+                             { "data": "TYPE" },
+                             { "data": "ORDERBY" },
+                             {
+                                 "targets": 0,
+                                 "data": function (row, type, val, meta) {
+                                     return "<button type='button' class='btn btn-primary btn-xs'  onclick='setOrderSlip(" + '"' + row.ORDER_ID + '"' + ");'   ><i class='fa fa-edit'></i> แก้ไข</button>";
+                                 }
+                             },
+
+
+                        ]
+                    });
+                    infoPage = table.page.info();
+                    $('#example thead tr:eq(0) th').each(function (i) {
+                        var title = $(this).text();
+                        if (Search[i] == undefined) {
+                            Search[i] = "";
+                        }
+                        $(this).html('<div><input type="text" placeholder="' + title + '" value = "' + Search[i] + '"  style="width:100%;font-size:13px" class="form-control input-sm" /></div>');
+
+                        $('input', this).on('keyup change', function () {
+                            if (table.column(i).search() !== this.value) {
+                                table
+                                    .column(i)
+                                    .search(this.value)
+                                    .draw();
+                                Search[i] = this.value;
+                            }
+                        });
+
+                        if (i > Search.length - 1) {
+                            //$(this).html('<div><input type="text" id="' + title + '" placeholder="' + title + '" value="' + " " + '"  style="width:100%" class="form-control input-sm" /></div>');
+                        }
+                        else {
+                            // $(this).html('<div><input type="text" id="' + title + '" placeholder="' + title + '" value="' + Search[i] + '"  style="width:100%" class="form-control input-sm" /></div>');
+
+                            if (table.column(i).search() !== this.value) {
+                                table
+                                    .column(i)
+                                    .search(Search[i])
+                                    .draw();
+
+
+                            }
+                        }
+
+                        table.page(info.page).draw('page');
+
+                    });
+                    $(':loading').loading('stop');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    $(':loading').loading('stop');
+                }
+            });
+        }
+
+
+        var CountNo = 0;
+        $(document).ready(function () {
+            if (sessionStorage.Brand != "Admin") {
+                $('#modalAccess').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            }
+            $(function () {
+                $("#txtDelDate").datetimepicker({ format: 'YYYY-MM-DD' });
+                $("#txtDebugDate").datetimepicker({ format: 'YYYY-MM-DD' });
+                $("#txtSendingDate").datetimepicker({ format: 'YYYY-MM-DD' });
+                $("#txtChangeDelDate").datetimepicker({ format: 'YYYY-MM-DD' });
+                
+            });
+
+            BindData();
+
+            $("#txtSearch").on('keydown', function postinput() {
+                var key = event.keyCode;
+                if (key == 13) {
+                    BindData();
+                }
+            });
+            $('body').on('click', '#lbtnOrder', function () {
+
+
+                if (document.getElementById("txtChangeDelDate").value == "") {
+                    document.getElementById("txtChangeDelDate").focus();
+                    toastr.error("Input ChangeDelDate ด้วยครับ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                        "closeButton": false,
+                        "debug": false,
+                        "newestOnTop": false,
+                        "progressBar": true,
+                        "positionClass": "toast-top-left",
+                        "preventDuplicates": false,
+                        "onclick": null,
+                        "showDuration": "300",
+                        "hideDuration": "1000",
+                        "timeOut": "3000",
+                        "extendedTimeOut": "1000",
+                        "showEasing": "swing",
+                        "hideEasing": "linear",
+                        "showMethod": "fadeIn",
+                        "hideMethod": "fadeOut"
+
+                    });
+                    return false;
+                }
+
+
+                if (confirm())
+                {
+                    if ($('#terms').is(':checked')) {
+
+
+
+
+                        var tempData = {};
+                        $.extend(tempData, {
+                            ORDER_ID: ($("#txtOrderID").html()),
+                            CENTER_ID: ($("#centerID").html()),
+                            TYPE: ($("#ddlType").val()),
+                            QTY: ($("#txtQty").val()),
+                            CLASSIFIER: ($("#ddlClassifier").val()),
+                            PRICE: ($("#txtPrice").val()),
+                            SUBLEDGER: ($("#txtSubledger").val()),
+                            AMOUNT: ($("#txtAmount").val()),
+                            DELDATE: ($("#txtDelDate").val()),
+                            CHANG_DUE: $("#txtChangeDelDate").val(),
+                            SUPPLIER: ($("#ddlWC").val()),
+                            REQ: ($("#ddlReq").val()),
+                            USE: ($("#ddlUse").val()),
+                            PAY: ($("#ddlPay").val()),
+                            COUNTRY: ($("#txtCountry").val()),
+                            STATUS: "",
+                            REQUESTBY: sessionStorage.Empno,
+                            MODEL: ($("#DDLModel").val()),
+                            PHASE: ($("#DDLPHASE").val()),
+                            DEBUGDATE: ($("#txtDebugDate").val()),
+                            SENDINGDATE: ($("#txtSendingDate").val()),
+                            S1: ($("#DDLT").val()),
+                            S2: ($("#DDLT1").val()),
+                            S3: ($("#DDLT2").val()),
+                            ACTUALSUP: ($("#ddlSupplier").val()),
+                            FREE: ($("#txtFree").val()),
+                            REMARK: ($("#txtRemark").val()),
+                            SENDINGCHECK: ($("#DDLJ3UP").val()),
+                            DATEORDER: ($("#txtCatSub").val()),
+                            MODIFYFIX: ($("#txtFixAsset").val()),
+                            CURRENCY: ($("#DDLCurrency").val()),
+                            BUDGET: ($("#ddlBudget").val()),
+                            REV_ORDER: ($("#txtCatSub").val()),
+                            UPBARCODE: ($("#txtCatSub").val()),
+                        });
+
+                        $.ajax({
+                            type: "POST",
+                            url: "MasterChangeDueJig.aspx/AjaxSetOrderSpare",
+                            data: "{NewOrder: " + JSON.stringify(tempData) + "}",
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+                            async: false,
+                            beforeSend: function () {
+                                $("#modalReject").modal('toggle');
+
+                                //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                            },
+                            success: function (response) {
+                                var _data = response.d;
+                                _data = $.parseJSON(_data);
+
+                                if (_data == true) {
+                                    $("#modalReject").modal('toggle');
+                                    $("#modalOrder").modal("toggle");
+                                    swal({
+                                        title: "ข้อความแจ้งเตือนจากระบบ",
+                                        text: " แก้ไข Order เรียบร้อยแล้ว",
+                                        type: "success",
+                                        dangerMode: true,
+                                        confirmButtonClass: "btn-success",
+                                        confirmButtonText: "OK"
+                                    },
+
+                                     function () {
+                                         BindDataReload();
+                                     });
+                                }
+                                else {
+                                    toastr.error(_data, "ข้อความแจ้งเตือนจากระบบ", {
+                                        "closeButton": false,
+                                        "debug": false,
+                                        "newestOnTop": false,
+                                        "progressBar": true,
+                                        "positionClass": "toast-top-left",
+                                        "preventDuplicates": false,
+                                        "onclick": null,
+                                        "showDuration": "300",
+                                        "hideDuration": "1000",
+                                        "timeOut": "3000",
+                                        "extendedTimeOut": "1000",
+                                        "showEasing": "swing",
+                                        "hideEasing": "linear",
+                                        "showMethod": "fadeIn",
+                                        "hideMethod": "fadeOut"
+
+                                    });
+                                }
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) { // throw exception
+                                alert(errorThrown);
+                            }
+                        });
+                    }
+                    else {
+
+                        $('#terms').focus();
+                        $("#terms").removeClass();
+                        $("#terms").addClass("huge animated bounce");
+                        toastr.error("กรุณากดยอมรับเงือนไข ก่อนสั่งซื้อ!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                            "closeButton": false,
+                            "debug": false,
+                            "newestOnTop": false,
+                            "progressBar": true,
+                            "positionClass": "toast-top-left",
+                            "preventDuplicates": false,
+                            "onclick": null,
+                            "showDuration": "300",
+                            "hideDuration": "1000",
+                            "timeOut": "3000",
+                            "extendedTimeOut": "1000",
+                            "showEasing": "swing",
+                            "hideEasing": "linear",
+                            "showMethod": "fadeIn",
+                            "hideMethod": "fadeOut"
+
+                        });
+                    }
+                }
+
+                return false;
+                
+            });
+
+            $("#DDLModel").change(function () {
+                setBG($("#DDLModel").val());
+            });
+            $("#DDLT").change(function () {
+                setSupplier1($("#DDLT").val());
+            });
+            $("#DDLT1").change(function () {
+                setSupplier2($("#DDLT").val(), $("#DDLT1").val());
+            });
+            $("#DDLCurrency").change(function () {
+                if ($("#DDLCurrency").val() == "THB") {
+                    $("#txtCountry").val("THAI");
+                    if (parseFloat($("#txtPrice").val()) >= 20) {
+                        $("#txtSubledger").val("001000");
+                        $("#ddlPay").val("5100");
+
+                    }
+                    else if (parseFloat($("#txtPrice").val()) >= 0.001 && parseFloat($("#txtPrice").val()) <= 1.999) {
+                        $("#txtSubledger").val("103000");
+                        $("#ddlPay").val("0");
+                    }
+                    else if (parseFloat($("#txtPrice").val()) >= 2 && parseFloat($("#txtPrice").val()) <= 19.999) {
+                        $("#txtSubledger").val("104010");
+                        $("#ddlPay").val("0");
+                    }
+
+                }
+                else if ($("#DDLCurrency").val() == "USD") {
+                    var EXCHANGE_RATE = setExchaneRate($("#DDLCurrency").val());
+                    $("#txtCountry").val("USD");
+                    if (parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) >= 20000) {
+                        $("#txtSubledger").val("001000");
+                        $("#ddlPay").val("5100");
+                    }
+                    else if (parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) >= 2000 && parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) <= 19999) {
+                        $("#txtSubledger").val("104010");
+                        $("#ddlPay").val("0");
+                    }
+                    else if (parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) >= 1 && parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) <= 1999) {
+                        $("#txtSubledger").val("103000");
+                        $("#ddlPay").val("0");
+                    }
+
+                }
+                else if ($("#DDLCurrency").val() == "JPY") {
+                    $("#txtCountry").val("JPY");
+                    var EXCHANGE_RATE = setExchaneRate($("#DDLCurrency").val());
+                    if (parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) >= 20000) {
+                        $("#txtSubledger").val("001000");
+                        $("#ddlPay").val("5100");
+                    }
+                    else if (parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) >= 2000 && parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) <= 19999) {
+                        $("#txtSubledger").val("104010");
+                        $("#ddlPay").val("0");
+                    }
+                    else if (parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) >= 1 && parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) <= 1999) {
+                        $("#txtSubledger").val("103000");
+                        $("#ddlPay").val("0");
+                    }
+                }
+
+            });
+
+            $('body').on('click', '#btnDeleteOrder', function () {
+                $("#modalDelete").modal('toggle');
+                swal({
+                    title: "",
+                    text: "Are you sure delete?",
+                    customClass: 'swal-modal',
+                    showCancelButton: true,
+                    html: true,
+                    confirmButtonClass: "btn-primary",
+                    confirmButtonText: "OK",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: true,
+                    closeOnCancel: true
+                },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        $.ajax({
+                            type: "POST",
+                            url: "MasterOrder.aspx/DeleteOrder",
+                            data: '{OrderID: "' + $("#OrderID").html() + '"}',
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+                            async: false,
+                            beforeSend: function () {
+                                $("#modalMsgLoading").modal({
+                                    backdrop: 'static',
+                                    keyboard: false
+                                });
+                                //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                            },
+                            success: function (response) {
+                                var _data = response.d;
+
+
+                                if (_data == "true") {
+                                    swal({
+                                        title: "ข้อความแจ้งเตือนจากระบบ",
+                                        text: " แก้ไข Order เรียบร้อยแล้ว",
+                                        type: "success",
+                                        dangerMode: true,
+                                        confirmButtonClass: "btn-success",
+                                        confirmButtonText: "OK"
+                                    },
+
+                                     function () {
+                                         
+                                     });
+                                    bindData(); 
+                                }
+                                else {
+                                    toastr.error(_data, "ข้อความแจ้งเตือนจากระบบ", {
+                                        "closeButton": false,
+                                        "debug": false,
+                                        "newestOnTop": false,
+                                        "progressBar": true,
+                                        "positionClass": "toast-top-left",
+                                        "preventDuplicates": false,
+                                        "onclick": null,
+                                        "showDuration": "300",
+                                        "hideDuration": "1000",
+                                        "timeOut": "3000",
+                                        "extendedTimeOut": "1000",
+                                        "showEasing": "swing",
+                                        "hideEasing": "linear",
+                                        "showMethod": "fadeIn",
+                                        "hideMethod": "fadeOut"
+
+                                    });
+                                }
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) { // throw exception
+                                if (XMLHttpRequest.responseJSON == undefined) {
+                                    if (XMLHttpRequest.statusText == 'timeout') {
+                                        result = [false, 'มีการโหลดข้อมูลที่ใช้เวลานาน \r\n' + url + ' \r\n' + XMLHttpRequest.statusText + ' ( Status : ' + XMLHttpRequest.status + ' )'];
+                                    } else if (XMLHttpRequest.statusText == 'NetworkError') {
+                                        result = [false, 'NetworkError'];
+                                    } else {
+                                        result = [false, url + ' \r\n' + XMLHttpRequest.statusText + ' ( Status : ' + XMLHttpRequest.status + ' )'];
+                                    }
+                                } else if (XMLHttpRequest.responseJSON.Message != undefined)
+                                    result = [false, url + ' \r\n' + XMLHttpRequest.responseJSON.Message];
+                            }
+                        });
+
+                    }
+                    else {
+                        $("#modalDelete").modal();
+                    }
+                });
+
+
+
+            });
+        });
+    </script>
+    <style>
+        
+
+        input:disabled {
+            background: #eeeeee;
+        }
+
+        option:disabled {
+            background: red;
+        }
+    </style> 
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div style="width: 100%; font-weight: bold; font-size: 20px; vertical-align: middle; vertical-align: central">
+          <i class="glyphicon glyphicon-send"></i>System : Admin Change Del Spare Part<i class="glyphicon glyphicon-send"></i>
+    </div>
+
+    <div style="width: 100%; height: 5px; background-color: #337ab7"></div>
+    <br />
+    <div style="color: #8b0707" id="countListOrder"></div>
+    <div id="jsGrid"></div>
+
+     <br />
+        <table id="example" class="table table-striped table-bordered" style="font-size: 12px; width: 100%">
+            <thead>
+                <tr>
+                    <th style="width: 3%">#</th>
+                    <th style="width: 15%">OrderID<i class="fa fa-sort"></i></th>
+                    <th style="width: 15%">PR<i class="fa fa-sort"></i></th>
+                    <th style="width: 15%">PO<i class="fa fa-sort"></i></th>
+                      <th style="width: 15%">Status</th>
+                    <th style="width: 15%">JigCode</th>
+                    <th style="width: 25%">JigName</th>
+                    <th style="width: 5%">Type</th>
+                    <th style="width: 5%">OrderBy</th>
+                    <th style="width: 5%"></th>
+
+                </tr>
+                <tr id="tbl_header1">
+                    <th style="width: 3%">#</th>
+                    <th style="width: 20%">OrderID<i class="fa fa-sort"></i></th>
+                    <th style="width: 15%">PR<i class="fa fa-sort"></i></th>
+                    <th style="width: 15%">PO<i class="fa fa-sort"></i></th>
+                      <th style="width: 15%">Status</th>
+                    <th style="width: 15%">JigCode</th>
+                    <th style="width: 20%">JigName</th>
+                    <th style="width: 5%">Type</th>
+                    <th style="width: 5%">OrderBy</th>
+                    <th style="width: 5%"></th>
+                    
+                </tr>
+            </thead>
+        </table>
+
+
+
+
+    <div id="modalOrder" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <table style="width: 100%">
+                        <tr>
+                            <td style="width: 30%;">
+                                <div style="text-align: center; vertical-align: text-top">
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%; border-top-style: dashed;">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Send To J3UP : </b>
+                                        <%--<input id="txtCheckBy" type="text" readonly="readonly" />--%>
+                                          <select id="DDLJ3UP" disabled  >
+                                            <option></option>
+                                        </select>
+                                    </div>
+
+                                    <a href="#" id="lbtnOrder" class="btn btn-danger" style="font-weight: bold"><span class="glyphicon glyphicon-circle-arrow-right" style="font-size: 20px"></span><span style="font-family: 'Angsana New'; font-weight: bold; font-size: 30px">Change Del</span></a>
+                                    <asp:LinkButton ID="lbtnCancel" runat="server" CssClass="btn btn-default" Font-Bold="true"><span class="glyphicon glyphicon-remove"style="font-size:20px"></span><span  style="font-family: 'Angsana New'; font-weight: bold; font-size:30px">ยกเลิก </span></asp:LinkButton>
+                                    
+
+
+                                </div>
+
+
+                                <div style="border-width: 1px; border-color: #C0C0C0; margin-left: 20px; vertical-align: text-bottom;">
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%; border-top-style: dashed;">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Subledger : </b>
+
+                                        <input id="txtSubledger" type="text" disabled/>
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Country : </b>
+
+                                        <input id="txtCountry" type="text" disabled/>
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%;">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Free : </b>
+                                        <br />
+                                        <input id="txtFree" type="text" disabled/>
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Modify Fixasset : </b>
+                                        <input id="txtFixAsset" type="text" disabled/>
+
+                                    </div>
+                                      <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Category Order : </b>
+                                        <br />
+                                        <select id="DDLCatOrder" disabled>
+                                            <option value="0">กรุณาเลือก</option>
+                                            <option>C-Catolog</option>
+                                            <option>Z-Order</option>
+                                            <option>Misumi</option>
+                                        </select>
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Remark : </b>
+                                        <br />
+                                        <textarea rows="4" cols="30" id="txtRemark" disabled></textarea>
+
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="margin-left: 40px">
+                                    <div class="row">
+                                        <h4 style="color: #d9534f">ข้อตกลงและเงื่อนไข</h4>
+                                        <div class="input-group">
+                                            <input type="checkbox" id="terms" />
+                                            <label for="terms">ฉันยอมรับข้อกำหนดของระบบ และยืนยันข้อมูลการสั่งซื้อ(Order) Jig/Tool</label>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div style="border-width: 1px; border-color: #C0C0C0; font-family: 'Angsana New'; font-size: 20px; border-bottom-style: dashed; width: 95%; border-top-style: dashed;">
+                                        <b>OrderID/รหัสสั่งซื้อ :</b>
+
+                                        <span id="txtOrderID"></span>
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; font-family: 'Angsana New'; font-size: 20px; border-bottom-style: dashed; width: 95%">
+                                        <b>Jig Code :</b>
+                                        <span id="txtJigCode"></span>----------><span id="centerID"></span>
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; font-family: 'Angsana New'; font-size: 20px; border-bottom-style: dashed; width: 95%">
+                                        <b>Jig Name :</b>
+                                        <span id="txtJigName"></span>
+
+                                    </div>
+                                    
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Model : </b>
+
+                                        <select id="DDLModel" disabled>
+                                            <option></option>
+                                        </select>
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%;">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Budget : </b>
+                                        <select id="ddlBudget" disabled>
+                                            <option></option>
+                                        </select>
+
+                                        <asp:TextBox ID="txtBg" runat="server" Visible="false"></asp:TextBox>
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Phase : </b>
+                                        <select id="DDLPHASE" disabled>
+                                            <option value="0">กรุณาเลือก</option>
+                                            <option>MT1</option>
+                                            <option>MT2</option>
+                                            <option>MP</option>
+                                        </select>
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Type : </b>
+                                        <select id="ddlType" disabled>
+                                            <option value="0">กรุณาเลือก</option>
+                                            <option>SPARE</option>
+                                           
+                                        </select>
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Qty : </b>
+                                        <input id="txtQty" onkeypress="return isNumberKey(event)" maxlength="4" type="text" disabled/>&nbsp; กรูณากรอกตัวเลขเท่านั้น
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Classifier : </b>
+                                        <select id="ddlClassifier" disabled>
+                                            <option value="0">กรุณาเลือก</option>
+                                            <option value="SET">SET</option>
+                                            <option value="PCS">PCS</option>
+                                            <option value="SHT">SHT</option>
+                                            <option value="RL">RL</option>
+                                        </select>
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Price : </b>
+
+                                        <input id="txtPrice" type="text" onkeyup="SetDelay(event);" onkeypress="return isNumberKey(event)" disabled/>
+                                     
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Currency : </b>
+                                        <select id="DDLCurrency" disabled>
+                                        </select>
+
+
+                                       
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Amount : </b>
+                                        <input id="txtAmount" type="text" disabled/>
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Delivery Date : </b>
+
+                                        <input id="txtDelDate" type="text" style="width: 150px" disabled/>
+                                    </div>
+                                     <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Chage Delivery Date : </b>
+
+                                        <input id="txtChangeDelDate"  type="text" style="width: 150px;background-color:#eeef66" /><span style="color: #ff0000" class="w3-animate-fading">เลือก Due ใหม่</span>
+                                    </div>
+
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Debug Date : </b>
+
+                                        <input id="txtDebugDate" type="text" style="width: 150px" disabled/>
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Sending Date : </b>
+
+                                        <input id="txtSendingDate" type="text" style="width: 150px" disabled/>
+                                    </div>
+                                        <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px">Brand Name : </b>
+                                        <input id="txtVenderName" type="text" style="width: 400px"  disabled/>
+
+
+                                    </div>
+                                     
+                                    
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Request : </b>
+
+                                        <select id="ddlReq" disabled>
+                                        </select>
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Use : </b>
+                                        <select id="ddlUse" disabled>
+                                        </select>
+
+
+                                    </div>
+                                    <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%">
+                                        <b style="font-family: 'Angsana New'; font-size: 20px"><span style="color: #ff0000">*</span> Pay : </b>
+                                        <select id="ddlPay" disabled>
+                                        </select>
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="modalDelete" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="button" id="btnDeleteOrder" class="btn btn-danger">ลบทั้งหมด</button>
+                </div>
+                <div class="modal-body">
+                    Order ID = <span id="OrderID" style="color: #ac0a0a"></span>
+                    <br />
+                    <span style="color: #ac0a0a">หากคุณลบ Jig ที่มีอยู่ใน List ข้างล้าง จะถูกลบไปด้วย</span>
+                    <div id="jsGridDeleteOrder"></div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+</asp:Content>

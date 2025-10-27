@@ -1,0 +1,248 @@
+﻿body {
+}
+
+  
+ .list-item-product .entry-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+.sale.entry-label {
+    background-color: rgba(87, 188, 149, 1);
+}
+.entry-label {
+    width: 45px;
+    height: 45px;
+    font-family: "montserratbold";
+    line-height: 45px;
+    font-size: 11px;
+    text-align: center;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    color: #fff;
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+}
+
+img {
+    border: 1px solid black;   
+}
+
+#container1 {
+    position: relative;    
+}
+
+#example {
+   position: absolute;
+   top: 5px;
+   left: 5px; 
+    
+
+ 
+   font-weight :bold;
+    font-family: "montserratbold";
+    line-height: 45px;
+    font-size: 11px;
+    text-align: center;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    color: #fff;
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+    background-color: #007bff;
+
+
+   /*padding: 5px;
+   background-color: white;
+   border: 2px solid red;*/
+
+}
+#examplebutton {
+   position: absolute;
+   bottom : 0px;
+   right: 1px; 
+    
+
+    font-size :11px;
+    font-weight :bold;
+    /*/*font-family: "montserratbold";
+    line-height: 45px;
+    font-size: 11px;
+    text-align: center;
+    /*-moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;*/
+    color: #bb0000;
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+    
+     background-color: #ffffff;
+      opacity: 0.6;
+  filter: alpha(opacity=60);
+   /*padding: 5px;
+   background-color: white;
+   border: 2px solid red;*/
+
+}
+
+
+#revision {
+   position: absolute;
+   top : 1px;
+   right: 1px; 
+    
+
+    font-weight :bold;
+    font-family: "montserratbold";
+    line-height: 45px;
+    font-size: 11px;
+    text-align: center;
+    /*-moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;*/
+    color: #a40707;
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+    
+   
+     background-color: #ffffff;
+      opacity: 0.6;
+  filter: alpha(opacity=60);
+    
+
+}
+#number {
+   position: absolute;
+   bottom : 1px;
+   left: 1px; 
+    
+
+    font-weight :bold;
+    font-family: "montserratbold"; 
+    font-size: 11px;
+    text-align: center;
+    /*-moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;*/
+    color: #a40707;
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+    
+   
+     background-color: #ffffff;
+      opacity: 0.6;
+  filter: alpha(opacity=60);
+    
+
+}
+#number1 {
+   position: absolute;
+   bottom : 20px;
+   left: 1px; 
+    
+
+    font-weight :bold;
+    font-family: "montserratbold"; 
+    font-size: 11px;
+    text-align: center;
+    /*-moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;*/
+   
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+    
+   
+     /*background-color: #ffffff;
+      opacity: 0.6;
+  filter: alpha(opacity=60);*/
+    
+
+}
+#number2 {
+   position: absolute;
+   bottom : 40px;
+   left: 1px; 
+    
+
+    font-weight :bold;
+    font-family: "montserratbold"; 
+    font-size: 11px;
+    text-align: center;
+    /*-moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;*/
+     
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out; 
+    
+
+}
+#cssrank {
+   position: absolute;
+   bottom : 20px;
+   left: 1px; 
+    
+
+    font-weight :bold;
+    font-family: "montserratbold"; 
+    font-size: 11px;
+    text-align: center;
+    /*-moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;*/
+    color: #a40707;
+    background-color: transparent;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+    
+   
+     background-color: #ffffff;
+      opacity: 0.6;
+  filter: alpha(opacity=60);
+    
+
+}
+div.background {
+  background: url(klematis.jpg) repeat;
+  border: 2px solid black;
+}
+
+div.transbox {
+  margin: 30px;
+  background-color: #ffffff;
+  border: 1px solid black;
+  opacity: 0.6;
+  filter: alpha(opacity=60); /* For IE8 and earlier */
+}
+
+div.transbox p {
+  margin: 5%;
+  font-weight: bold;
+  color: #000000;
+}

@@ -1,0 +1,240 @@
+﻿using JIGCTRLONLINE_PHASE2_NEW.Model.Master.Order;
+using Oracle.ManagedDataAccess.Client;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Web;
+
+namespace JIGCTRLONLINE_PHASE2_NEW.Model.IssuePR
+{
+    public class CRNS
+    {
+        private StringBuilder sb = new StringBuilder();
+        DataTable dt = new DataTable();
+        Model.BindData BindData = new BindData();
+
+        public DataTable GetDataWaitAttachCRNSJig() {
+            sb.Remove(0, sb.Length);
+            sb.Append(" SELECT ");
+            sb.Append(" T_STJIG_ORDERJIG.TRANSPORT,T_STJIG_ORDERJIG.SUB_QTY,T_STJIG_ORDERJIG.BUDGET,T_STJIG_ORDERJIG.MODIFYFIX,T_STJIG_ORDERJIG.ORDER_ID,T_STJIG_ORDERJIG.CENTER_ID,T_STJIG_ORDERJIG.TYPE,T_STJIG_ORDERJIG.QTY,T_STJIG_ORDERJIG.CLASSIFIER,T_STJIG_ORDERJIG.PRICE,T_STJIG_ORDERJIG.SUBLEDGER,T_STJIG_ORDERJIG.AMOUNT,T_STJIG_ORDERJIG.DELDATE,T_STJIG_ORDERJIG.SUPPLIER");
+            sb.Append(",T_STJIG_ORDERJIG.REQ,T_STJIG_ORDERJIG.USE,T_STJIG_ORDERJIG.PAY,T_STJIG_ORDERJIG.COUNTRY,T_STJIG_ORDERJIG.STATUS,T_STJIG_ORDERJIG.REQUESTBY,T_STJIG_ORDERJIG.MODEL,T_STJIG_ORDERJIG.MODEL_ID,T_STJIG_ORDERJIG.PHASE,T_STJIG_ORDERJIG.DEBUGDATE,T_STJIG_ORDERJIG.SENDINGDATE");
+            sb.Append(",T_STJIG_ORDERJIG.S1,T_STJIG_ORDERJIG.S2,T_STJIG_ORDERJIG.S3,T_STJIG_ORDERJIG.ACTUALSUP,T_STJIG_ORDERJIG.FREE,T_STJIG_ORDERJIG.REMARK,T_STJIG_ORDERJIG.STATUS");
+            sb.Append(",T_STJIG_CENTER.IMAGE,T_STJIG_CENTER.STATUS as STATUS_CENTER,T_STJIG_CENTER.JIG_NAME,T_STJIG_CENTER.JIG_CODE,T_STJIG_CENTER.REV,T_STJIG_CENTER.CATGORY,T_STJIG_CENTER.DATEAPPROVE,T_STJIG_CENTER.CENTER_ID,T_STJIG_CENTER.DESIGNER");
+            sb.Append(",T_STJIG_CENTER.MODIFIER,T_STJIG_CENTER.DRAWING,T_STJIG_CENTER.MODIFYDATE,T_STJIG_ORDERJIG.SENDINGCHECK,T_STJIG_ORDERJIG.DATEORDER,T_STJIG_ORDERJIG.REQUESTBY,SD1.FIRST_NAME,CURRENCY,ACTUC_PRICE,ACTUC_SUPP_NAME,PROMISED_DATE");
+            sb.Append(",S1.SUP_ID AS SUP_ID1,S1.SUP_NAME AS SUP_NAME1,S1.COUNTRY AS COUNTRY1");
+            sb.Append(",S2.SUP_ID AS SUP_ID2,S2.SUP_NAME AS SUP_NAME2,S2.COUNTRY AS COUNTRY2");
+            sb.Append(",S3.SUP_ID AS SUP_ID3,S3.SUP_NAME AS SUP_NAME3,S3.COUNTRY AS COUNTRY3");
+            sb.Append(",S4.SUP_ID AS SUP_ID4,S4.SUP_NAME AS SUP_NAME4,S4.COUNTRY AS COUNTRY4");
+            sb.Append(",SD2.FIRST_NAME AS SENDINGCHECK1,T_STJIG_ORDERJIG.CHECKORDERDATE");
+            sb.Append(",SD3.FIRST_NAME AS APPROVE2,T_STJIG_ORDERJIG.APPROVE2_DATE");
+            sb.Append(" from T_STJIG_ORDERJIG LEFT  JOIN T_STJIG_CENTER ON T_STJIG_ORDERJIG.CENTER_ID = T_STJIG_CENTER.CENTER_ID ");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD1 ON T_STJIG_ORDERJIG.REQUESTBY = SD1.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD2 ON T_STJIG_ORDERJIG.SENDINGCHECK = SD2.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD3 ON T_STJIG_ORDERJIG.APPROVE2 = SD3.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S1 ON T_STJIG_ORDERJIG.SUPPLIER = S1.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S2 ON T_STJIG_ORDERJIG.S1 = S2.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S3 ON T_STJIG_ORDERJIG.S2 = S3.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S4 ON T_STJIG_ORDERJIG.S3 = S4.SUP_ID");
+            sb.Append(" WHERE T_STJIG_ORDERJIG.STATUS = 'completed_receiving_acceptance'  ");
+            sb.Append(" AND INCLUDE_CERT = 'Y' AND CRNS_FILE IS NULL ");
+           
+            sb.Append(" ORDER BY  t_stjig_orderjig.dateorder asc");
+            dt = BindData.BindDataOracleCommand(string.Format(sb.ToString()));
+            return dt;
+        }
+        public DataTable GetDataWaitFinalCheckCRNSJig(String CheckBy)
+        {
+            sb.Remove(0, sb.Length);
+            sb.Append(" SELECT ");
+            sb.Append(" T_STJIG_ORDERJIG.CRNS_FILE,T_STJIG_ORDERJIG.TRANSPORT,T_STJIG_ORDERJIG.SUB_QTY,T_STJIG_ORDERJIG.BUDGET,T_STJIG_ORDERJIG.MODIFYFIX,T_STJIG_ORDERJIG.ORDER_ID,T_STJIG_ORDERJIG.CENTER_ID,T_STJIG_ORDERJIG.TYPE,T_STJIG_ORDERJIG.QTY,T_STJIG_ORDERJIG.CLASSIFIER,T_STJIG_ORDERJIG.PRICE,T_STJIG_ORDERJIG.SUBLEDGER,T_STJIG_ORDERJIG.AMOUNT,T_STJIG_ORDERJIG.DELDATE,T_STJIG_ORDERJIG.SUPPLIER");
+            sb.Append(",T_STJIG_ORDERJIG.REQ,T_STJIG_ORDERJIG.USE,T_STJIG_ORDERJIG.PAY,T_STJIG_ORDERJIG.COUNTRY,T_STJIG_ORDERJIG.STATUS,T_STJIG_ORDERJIG.REQUESTBY,T_STJIG_ORDERJIG.MODEL,T_STJIG_ORDERJIG.MODEL_ID,T_STJIG_ORDERJIG.PHASE,T_STJIG_ORDERJIG.DEBUGDATE,T_STJIG_ORDERJIG.SENDINGDATE");
+            sb.Append(",T_STJIG_ORDERJIG.S1,T_STJIG_ORDERJIG.S2,T_STJIG_ORDERJIG.S3,T_STJIG_ORDERJIG.ACTUALSUP,T_STJIG_ORDERJIG.FREE,T_STJIG_ORDERJIG.REMARK,T_STJIG_ORDERJIG.STATUS");
+            sb.Append(",T_STJIG_CENTER.IMAGE,T_STJIG_CENTER.STATUS as STATUS_CENTER,T_STJIG_CENTER.JIG_NAME,T_STJIG_CENTER.JIG_CODE,T_STJIG_CENTER.REV,T_STJIG_CENTER.CATGORY,T_STJIG_CENTER.DATEAPPROVE,T_STJIG_CENTER.CENTER_ID,T_STJIG_CENTER.DESIGNER");
+            sb.Append(",T_STJIG_CENTER.MODIFIER,T_STJIG_CENTER.DRAWING,T_STJIG_CENTER.MODIFYDATE,T_STJIG_ORDERJIG.SENDINGCHECK,T_STJIG_ORDERJIG.DATEORDER,T_STJIG_ORDERJIG.REQUESTBY,SD1.FIRST_NAME,CURRENCY,ACTUC_PRICE,ACTUC_SUPP_NAME,PROMISED_DATE");
+            sb.Append(",S1.SUP_ID AS SUP_ID1,S1.SUP_NAME AS SUP_NAME1,S1.COUNTRY AS COUNTRY1");
+            sb.Append(",S2.SUP_ID AS SUP_ID2,S2.SUP_NAME AS SUP_NAME2,S2.COUNTRY AS COUNTRY2");
+            sb.Append(",S3.SUP_ID AS SUP_ID3,S3.SUP_NAME AS SUP_NAME3,S3.COUNTRY AS COUNTRY3");
+            sb.Append(",S4.SUP_ID AS SUP_ID4,S4.SUP_NAME AS SUP_NAME4,S4.COUNTRY AS COUNTRY4");
+            sb.Append(",SD2.FIRST_NAME AS SENDINGCHECK1,T_STJIG_ORDERJIG.CHECKORDERDATE");
+            sb.Append(",SD3.FIRST_NAME AS APPROVE2,T_STJIG_ORDERJIG.APPROVE2_DATE");
+            sb.Append(" from T_STJIG_ORDERJIG LEFT  JOIN T_STJIG_CENTER ON T_STJIG_ORDERJIG.CENTER_ID = T_STJIG_CENTER.CENTER_ID ");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD1 ON T_STJIG_ORDERJIG.REQUESTBY = SD1.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD2 ON T_STJIG_ORDERJIG.SENDINGCHECK = SD2.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD3 ON T_STJIG_ORDERJIG.APPROVE2 = SD3.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S1 ON T_STJIG_ORDERJIG.SUPPLIER = S1.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S2 ON T_STJIG_ORDERJIG.S1 = S2.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S3 ON T_STJIG_ORDERJIG.S2 = S3.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S4 ON T_STJIG_ORDERJIG.S3 = S4.SUP_ID");
+            sb.Append(" WHERE T_STJIG_ORDERJIG.CRNS_STATUS = 'Issue' AND  T_STJIG_ORDERJIG.CRNS_CHECK = '" + CheckBy+"' ");
+            sb.Append(" AND INCLUDE_CERT = 'Y'  ");
+            sb.Append(" ORDER BY  t_stjig_orderjig.dateorder asc");
+            dt = BindData.BindDataOracleCommand(string.Format(sb.ToString()));
+            return dt;
+        }
+        public DataTable GetDataWaitAttachCRNSSparePart()
+        {
+            sb.Remove(0, sb.Length);
+
+            // sb.Append(" SELECT T_STJIG_ORDERJIG.ORDER_ID,T_STJIG_ORDERJIG.CENTER_ID,T_STJIG_ORDERJIG.TYPE,T_STJIG_ORDERJIG.QTY,T_STJIG_ORDERJIG.CLASSIFIERT_STJIG_ORDERJIG.,PRICE,T_STJIG_ORDERJIG.SUBLEDGER,T_STJIG_ORDERJIG.AMOUNT,T_STJIG_ORDERJIG.DELDATE,T_STJIG_ORDERJIG.SUPPLIER,T_STJIG_ORDERJIG.REQ,T_STJIG_ORDERJIG.USE,T_STJIG_ORDERJIG.PAY,COUNTRY,T_STJIG_ORDERJIG.STATUS,T_STJIG_ORDERJIG.REQUESTBY,T_STJIG_ORDERJIG.MODEL,T_STJIG_ORDERJIG.PHASE,T_STJIG_ORDERJIG.DEBUGDATE,T_STJIG_ORDERJIG.SENDINGDATE");
+
+            sb.Append(" Select");
+            sb.Append(" T_STJIG_ORDERJIG_SPARE.TRANSPORT,T_STJIG_ORDERJIG_SPARE.JIGCODE,T_STJIG_ORDERJIG_SPARE.JIGNAME,T_STJIG_ORDERJIG_SPARE.SUB_QTY,T_STJIG_ORDERJIG_SPARE.BUDGET,T_STJIG_ORDERJIG_SPARE.MODIFYFIX,T_STJIG_ORDERJIG_SPARE.ORDER_ID,T_STJIG_ORDERJIG_SPARE.TYPE,T_STJIG_ORDERJIG_SPARE.QTY,T_STJIG_ORDERJIG_SPARE.CLASSIFIER,T_STJIG_ORDERJIG_SPARE.PRICE,T_STJIG_ORDERJIG_SPARE.SUBLEDGER,T_STJIG_ORDERJIG_SPARE.AMOUNT,T_STJIG_ORDERJIG_SPARE.DELDATE,T_STJIG_ORDERJIG_SPARE.SUPPLIER");
+            sb.Append(",T_STJIG_ORDERJIG_SPARE.REQ,T_STJIG_ORDERJIG_SPARE.USE,T_STJIG_ORDERJIG_SPARE.PAY,T_STJIG_ORDERJIG_SPARE.COUNTRY,T_STJIG_ORDERJIG_SPARE.STATUS,T_STJIG_ORDERJIG_SPARE.REQUESTBY,T_STJIG_ORDERJIG_SPARE.MODEL,T_STJIG_ORDERJIG_SPARE.MODEL_ID,T_STJIG_ORDERJIG_SPARE.PHASE,T_STJIG_ORDERJIG_SPARE.DEBUGDATE,T_STJIG_ORDERJIG_SPARE.SENDINGDATE");
+            sb.Append(",T_STJIG_ORDERJIG_SPARE.S1,T_STJIG_ORDERJIG_SPARE.S2,T_STJIG_ORDERJIG_SPARE.S3,T_STJIG_ORDERJIG_SPARE.ACTUALSUP,T_STJIG_ORDERJIG_SPARE.FREE,T_STJIG_ORDERJIG_SPARE.REMARK,T_STJIG_ORDERJIG_SPARE.STATUS");
+            // sb.Append(",T_STJIG_CENTER.IMAGE,T_STJIG_CENTER.STATUS as STATUS_CENTER,T_STJIG_CENTER.JIG_NAME,T_STJIG_CENTER.JIG_CODE,T_STJIG_CENTER.REV,T_STJIG_CENTER.CATGORY,T_STJIG_CENTER.DATEAPPROVE,T_STJIG_CENTER.CENTER_ID,T_STJIG_CENTER.DESIGNER");
+            sb.Append(",T_STJIG_ORDERJIG_SPARE.SENDINGCHECK,T_STJIG_ORDERJIG_SPARE.DATEORDER,T_STJIG_ORDERJIG_SPARE.REQUESTBY,SD1.FIRST_NAME,CURRENCY,ACTUC_PRICE,ACTUC_SUPP_NAME,PROMISED_DATE");
+            sb.Append(",S1.SUP_ID AS SUP_ID1,S1.SUP_NAME AS SUP_NAME1,S1.COUNTRY AS COUNTRY1");
+            sb.Append(",S2.SUP_ID AS SUP_ID2,S2.SUP_NAME AS SUP_NAME2,S2.COUNTRY AS COUNTRY2");
+            sb.Append(",S3.SUP_ID AS SUP_ID3,S3.SUP_NAME AS SUP_NAME3,S3.COUNTRY AS COUNTRY3");
+            sb.Append(",S4.SUP_ID AS SUP_ID4,S4.SUP_NAME AS SUP_NAME4,S4.COUNTRY AS COUNTRY4");
+            sb.Append(",SD2.FIRST_NAME AS SENDINGCHECK1,T_STJIG_ORDERJIG_SPARE.CHECKORDERDATE");
+            sb.Append(" from T_STJIG_ORDERJIG_SPARE ");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD1 ON T_STJIG_ORDERJIG_SPARE.REQUESTBY = SD1.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD2 ON T_STJIG_ORDERJIG_SPARE.SENDINGCHECK = SD2.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S1 ON T_STJIG_ORDERJIG_SPARE.SUPPLIER = S1.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S2 ON T_STJIG_ORDERJIG_SPARE.S1 = S2.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S3 ON T_STJIG_ORDERJIG_SPARE.S2 = S3.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S4 ON T_STJIG_ORDERJIG_SPARE.S3 = S4.SUP_ID"); 
+            sb.Append(" WHERE T_STJIG_ORDERJIG_SPARE.STATUS = 'completed_receiving_acceptance'  ");
+            sb.Append(" AND T_STJIG_ORDERJIG_SPARE.TYPE = 'Instrument' AND ORDER_ID NOT LIKE '%_1'");
+            sb.Append(" AND CRNS_FILE IS NULL ");
+            dt = BindData.BindDataOracleCommand(String.Format(sb.ToString()));
+            return dt;
+        }
+        public DataTable GetDataWaitFinalCheckCRNSSparePart(String CheckBy)
+        {
+            sb.Remove(0, sb.Length);
+
+            // sb.Append(" SELECT T_STJIG_ORDERJIG.ORDER_ID,T_STJIG_ORDERJIG.CENTER_ID,T_STJIG_ORDERJIG.TYPE,T_STJIG_ORDERJIG.QTY,T_STJIG_ORDERJIG.CLASSIFIERT_STJIG_ORDERJIG.,PRICE,T_STJIG_ORDERJIG.SUBLEDGER,T_STJIG_ORDERJIG.AMOUNT,T_STJIG_ORDERJIG.DELDATE,T_STJIG_ORDERJIG.SUPPLIER,T_STJIG_ORDERJIG.REQ,T_STJIG_ORDERJIG.USE,T_STJIG_ORDERJIG.PAY,COUNTRY,T_STJIG_ORDERJIG.STATUS,T_STJIG_ORDERJIG.REQUESTBY,T_STJIG_ORDERJIG.MODEL,T_STJIG_ORDERJIG.PHASE,T_STJIG_ORDERJIG.DEBUGDATE,T_STJIG_ORDERJIG.SENDINGDATE");
+
+            sb.Append(" Select");
+            sb.Append(" T_STJIG_ORDERJIG_SPARE.CRNS_FILE,T_STJIG_ORDERJIG_SPARE.TRANSPORT,T_STJIG_ORDERJIG_SPARE.JIGCODE,T_STJIG_ORDERJIG_SPARE.JIGNAME,T_STJIG_ORDERJIG_SPARE.SUB_QTY,T_STJIG_ORDERJIG_SPARE.BUDGET,T_STJIG_ORDERJIG_SPARE.MODIFYFIX,T_STJIG_ORDERJIG_SPARE.ORDER_ID,T_STJIG_ORDERJIG_SPARE.TYPE,T_STJIG_ORDERJIG_SPARE.QTY,T_STJIG_ORDERJIG_SPARE.CLASSIFIER,T_STJIG_ORDERJIG_SPARE.PRICE,T_STJIG_ORDERJIG_SPARE.SUBLEDGER,T_STJIG_ORDERJIG_SPARE.AMOUNT,T_STJIG_ORDERJIG_SPARE.DELDATE,T_STJIG_ORDERJIG_SPARE.SUPPLIER");
+            sb.Append(",T_STJIG_ORDERJIG_SPARE.REQ,T_STJIG_ORDERJIG_SPARE.USE,T_STJIG_ORDERJIG_SPARE.PAY,T_STJIG_ORDERJIG_SPARE.COUNTRY,T_STJIG_ORDERJIG_SPARE.STATUS,T_STJIG_ORDERJIG_SPARE.REQUESTBY,T_STJIG_ORDERJIG_SPARE.MODEL,T_STJIG_ORDERJIG_SPARE.MODEL_ID,T_STJIG_ORDERJIG_SPARE.PHASE,T_STJIG_ORDERJIG_SPARE.DEBUGDATE,T_STJIG_ORDERJIG_SPARE.SENDINGDATE");
+            sb.Append(",T_STJIG_ORDERJIG_SPARE.S1,T_STJIG_ORDERJIG_SPARE.S2,T_STJIG_ORDERJIG_SPARE.S3,T_STJIG_ORDERJIG_SPARE.ACTUALSUP,T_STJIG_ORDERJIG_SPARE.FREE,T_STJIG_ORDERJIG_SPARE.REMARK,T_STJIG_ORDERJIG_SPARE.STATUS");
+            // sb.Append(",T_STJIG_CENTER.IMAGE,T_STJIG_CENTER.STATUS as STATUS_CENTER,T_STJIG_CENTER.JIG_NAME,T_STJIG_CENTER.JIG_CODE,T_STJIG_CENTER.REV,T_STJIG_CENTER.CATGORY,T_STJIG_CENTER.DATEAPPROVE,T_STJIG_CENTER.CENTER_ID,T_STJIG_CENTER.DESIGNER");
+            sb.Append(",T_STJIG_ORDERJIG_SPARE.SENDINGCHECK,T_STJIG_ORDERJIG_SPARE.DATEORDER,T_STJIG_ORDERJIG_SPARE.REQUESTBY,SD1.FIRST_NAME,CURRENCY,ACTUC_PRICE,ACTUC_SUPP_NAME,PROMISED_DATE");
+            sb.Append(",S1.SUP_ID AS SUP_ID1,S1.SUP_NAME AS SUP_NAME1,S1.COUNTRY AS COUNTRY1");
+            sb.Append(",S2.SUP_ID AS SUP_ID2,S2.SUP_NAME AS SUP_NAME2,S2.COUNTRY AS COUNTRY2");
+            sb.Append(",S3.SUP_ID AS SUP_ID3,S3.SUP_NAME AS SUP_NAME3,S3.COUNTRY AS COUNTRY3");
+            sb.Append(",S4.SUP_ID AS SUP_ID4,S4.SUP_NAME AS SUP_NAME4,S4.COUNTRY AS COUNTRY4");
+            sb.Append(",SD2.FIRST_NAME AS SENDINGCHECK1,T_STJIG_ORDERJIG_SPARE.CHECKORDERDATE");
+            sb.Append(" from T_STJIG_ORDERJIG_SPARE ");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD1 ON T_STJIG_ORDERJIG_SPARE.REQUESTBY = SD1.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_MEMBER SD2 ON T_STJIG_ORDERJIG_SPARE.SENDINGCHECK = SD2.EMPNO");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S1 ON T_STJIG_ORDERJIG_SPARE.SUPPLIER = S1.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S2 ON T_STJIG_ORDERJIG_SPARE.S1 = S2.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S3 ON T_STJIG_ORDERJIG_SPARE.S2 = S3.SUP_ID");
+            sb.Append(" LEFT  JOIN T_STJIG_SUPPLIER S4 ON T_STJIG_ORDERJIG_SPARE.S3 = S4.SUP_ID");
+            sb.Append(" WHERE T_STJIG_ORDERJIG_SPARE.CRNS_STATUS = 'Issue' AND  T_STJIG_ORDERJIG_SPARE.CRNS_CHECK = '"+CheckBy+"'");
+            sb.Append(" AND T_STJIG_ORDERJIG_SPARE.TYPE = 'Instrument' AND ORDER_ID NOT LIKE '%_1'");
+           // sb.Append(" AND CRNS_FILE IS NULL ");
+            dt = BindData.BindDataOracleCommand(String.Format(sb.ToString()));
+            return dt;
+        }
+        public string AttachCRNSJig(Entitry.NewOrder NewOrder)
+        {
+
+            OracleTransaction tran = null;
+            string strSQL = null;
+            strSQL = "UPDATE T_STJIG_ORDERJIG SET CRNS_FILE =:CRNS_FILE,CRNS_ISSUE =:CRNS_ISSUE,CRNS_ISSUE_DATE=:CRNS_ISSUE_DATE,CRNS_CHECK=:CRNS_CHECK,CRNS_STATUS=:CRNS_STATUS WHERE T_STJIG_ORDERJIG.ORDER_ID='" + NewOrder.ORDER_ID + "'";
+
+            var con = CONNECTION.ConnectionDBoracle();
+            try
+            {
+
+                tran = con.BeginTransaction();
+                using (OracleCommand com = new OracleCommand(strSQL, con))
+                {
+                    com.Parameters.Add(":CRNS_FILE", OracleDbType.Varchar2).Value = NewOrder.CRNS_FILE;
+                    com.Parameters.Add(":CRNS_ISSUE", OracleDbType.Varchar2).Value = NewOrder.CRNS_ISSUE;
+                    com.Parameters.Add(":CRNS_ISSUE_DATE", OracleDbType.Varchar2).Value = NewOrder.CRNS_ISSUE_DATE;
+                    com.Parameters.Add(":CRNS_CHECK", OracleDbType.Varchar2).Value = NewOrder.CRNS_CHECK;
+                    com.Parameters.Add(":CRNS_STATUS", OracleDbType.Varchar2).Value = NewOrder.CRNS_STATUS;
+
+                    com.ExecuteNonQuery();
+                };
+                tran.Commit();
+                return "ok";
+            }
+            catch (Exception ex) { return ex.Message.ToString(); }
+            finally { con.Close(); }
+            
+        }
+
+        public string FinalCheckCRNSJig(Entitry.NewOrder NewOrder)
+        {
+            OracleTransaction tran = null;
+            string strSQL = null;
+            strSQL = "UPDATE T_STJIG_ORDERJIG SET CRNS_CHECK_DATE =:CRNS_CHECK_DATE,CRNS_STATUS=:CRNS_STATUS WHERE T_STJIG_ORDERJIG.ORDER_ID='" + NewOrder.ORDER_ID + "'";
+
+            var con = CONNECTION.ConnectionDBoracle();
+            try
+            {
+
+                tran = con.BeginTransaction();
+                using (OracleCommand com = new OracleCommand(strSQL, con))
+                {
+                    com.Parameters.Add(":CRNS_CHECK_DATE", OracleDbType.Varchar2).Value = DateTime.Now.ToString("d/m/yyyy");
+                    com.Parameters.Add(":CRNS_STATUS", OracleDbType.Varchar2).Value = "Checked";
+                    com.ExecuteNonQuery();
+                };
+                tran.Commit();
+                return "ok";
+            }
+            catch (Exception ex) { return ex.Message.ToString(); }
+            finally { con.Close(); }
+
+        }
+
+        public string AttachCRNSSparePart(Entitry.OrderSparePart OrderSparePart)
+        {
+            OracleTransaction tran = null;
+            string strSQL = null;
+            strSQL = "UPDATE T_STJIG_ORDERJIG_SPARE SET CRNS_FILE =:CRNS_FILE,CRNS_ISSUE =:CRNS_ISSUE,CRNS_ISSUE_DATE=:CRNS_ISSUE_DATE,CRNS_CHECK=:CRNS_CHECK,CRNS_STATUS=:CRNS_STATUS WHERE T_STJIG_ORDERJIG_SPARE.ORDER_ID='" + OrderSparePart.ORDER_ID + "'";
+            var con = CONNECTION.ConnectionDBoracle();
+            try
+            {
+                tran = con.BeginTransaction();
+                using (OracleCommand com = new OracleCommand(strSQL, con))
+                {
+                    com.Parameters.Add(":CRNS_FILE", OracleDbType.Varchar2).Value = OrderSparePart.CRNS_FILE;
+                    com.Parameters.Add(":CRNS_ISSUE", OracleDbType.Varchar2).Value = OrderSparePart.CRNS_ISSUE;
+                    com.Parameters.Add(":CRNS_ISSUE_DATE", OracleDbType.Varchar2).Value = OrderSparePart.CRNS_ISSUE_DATE;
+                    com.Parameters.Add(":CRNS_CHECK", OracleDbType.Varchar2).Value = OrderSparePart.CRNS_CHECK;
+                    com.Parameters.Add(":CRNS_STATUS", OracleDbType.Varchar2).Value = OrderSparePart.CRNS_STATUS;
+                    com.ExecuteNonQuery();
+                };
+                tran.Commit();
+                return "ok";
+            }
+            catch (Exception ex) { return ex.Message.ToString(); }
+            finally { con.Close(); }
+
+        }
+
+        public string FinalCheckCRNSNewInstrument(Entitry.OrderSparePart OrderSparePart)
+        {
+            OracleTransaction tran = null;
+            string strSQL = null;
+            strSQL = "UPDATE T_STJIG_ORDERJIG_SPARE SET CRNS_CHECK_DATE =:CRNS_CHECK_DATE,CRNS_STATUS=:CRNS_STATUS WHERE T_STJIG_ORDERJIG_SPARE.ORDER_ID='" + OrderSparePart.ORDER_ID + "'";
+            var con = CONNECTION.ConnectionDBoracle();
+            try
+            {
+                tran = con.BeginTransaction();
+                using (OracleCommand com = new OracleCommand(strSQL, con))
+                {
+                    com.Parameters.Add(":CRNS_CHECK_DATE", OracleDbType.Varchar2).Value = DateTime.Now.ToString("d/m/yyyy");
+                    com.Parameters.Add(":CRNS_STATUS", OracleDbType.Varchar2).Value = "Checked";
+                    com.ExecuteNonQuery();
+                };
+                tran.Commit();
+                return "ok";
+            }
+            catch (Exception ex) { return ex.Message.ToString(); }
+            finally { con.Close(); }
+
+        }
+    }
+}

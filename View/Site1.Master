@@ -1,0 +1,2959 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="JIGCTRLONLINE_PHASE2_NEW.View.Site1" %>
+
+<meta http-equiv="X-UA-Compatible" content="IE=10" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <%-- <i class="fa fa-comment-o"></i>--%>
+</head>
+<body class="hold-transition skin-blue sidebar-mini">
+    <form id="form1" runat="server">
+        <%--  <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="">--%>
+        <link href="../../css/DivStyle.css" rel="stylesheet" />
+        <link href="../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../dist/DataTables/DataTables-1.10.18/js/buttons.dataTables.min.css" rel="stylesheet" />
+        <link href="../../dist/DataTables/DataTables-1.10.18/css/datatables.min.css" rel="stylesheet" />
+        <link href="../../dist/DataTables/DataTables-1.10.18/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+        <link href="../../dist/DataTables/DataTables-1.10.18/css/cdn.datatables.net_responsive_2.4.1_css_responsive.dataTables.min.css" rel="stylesheet" />
+        <link href="../../less/header.less" rel="stylesheet">
+        <!-- MetisMenu CSS -->
+        <link href="../../vendor/metisMenu/metisMenu.min.css" rel="stylesheet">
+
+        <!-- Custom CSS -->
+        <link href="../../dist/css/sb-admin-2.css" rel="stylesheet">
+
+        <!-- Morris Charts CSS -->
+        <link href="../../vendor/morrisjs/morris.css" rel="stylesheet">
+        <!-- Custom Fonts -->
+        <link href="../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+        <!-- Custom Animation -->
+        <%--<link href="../vendor/animate/animate.css" rel="stylesheet" />--%>
+        <style>
+            .my-custom-popup-class {
+                font-size: 15px !important;
+            }
+
+            .my-custom-title-class {
+                font-size: 23px !important;
+            }
+
+            .my-custom-content-class {
+                font-size: 20px !important;
+            }
+
+
+
+            .tooltip2 {
+                position: relative;
+                display: inline-block;
+                /*border-bottom: 1px dotted black;*/
+            }
+
+                .tooltip2 .tooltiptext {
+                    visibility: hidden;
+                    /*width: 100%;*/
+                    background-color: #1B3C53;
+                    color: #F9F3EF;
+                    text-align: center;
+                    border-radius: 6px;
+                    padding: 5px 5px 5px 5px;
+                    /* Position the tooltip */
+                    position: absolute;
+                    z-index: 1;
+                    top: 100%;
+                    right: 105%;
+                    font-size: 15px;
+                    writing-mode: horizontal-tb;
+                    white-space: nowrap; /* ป้องกันไม่ให้ข้อความขึ้นบรรทัดใหม่ */
+                    max-width: none; /* ตรวจสอบให้แน่ใจว่าไม่มีการจำกัดความกว้างที่ทำให้ข้อความตัด */
+                }
+
+                .tooltip2:hover .tooltiptext {
+                    visibility: visible;
+                }
+
+            .vertical-text {
+                /* กำหนดทิศทางการเขียนเป็นแนวตั้ง */
+                writing-mode: vertical-lr; /* ข้อความจะเริ่มจากบนลงล่าง, คอลัมน์จากซ้ายไปขวา */
+                /* หรือ vertical-rl (จากบนลงล่าง, คอลัมน์จากขวาไปซ้าย) */
+                /* ป้องกันข้อความไม่ให้ขึ้นบรรทัดใหม่ */
+                white-space: normal;
+                /* จัดตำแหน่งข้อความภายในเซลล์ */
+                text-align: end; /* จัดให้อยู่กึ่งกลางแนวนอนของข้อความ (แต่เนื่องจากแนวตั้ง จึงส่งผลต่อการจัดในแนวนอนเดิม) */
+                vertical-align: middle; /* จัดให้อยู่ด้านบนของเซลล์ (เมื่อข้อความเป็นแนวตั้ง) */
+                /* กำหนดความกว้างและความสูงที่เหมาะสมสำหรับเซลล์ */
+                /* คุณอาจจะต้องลองปรับค่าเหล่านี้เพื่อให้พอดีกับข้อความและตารางของคุณ */
+                width: 50px; /* กำหนดความกว้างของคอลัมน์ (ซึ่งจะเป็นพื้นที่สำหรับข้อความแนวตั้ง) */
+                height: 450px; /* กำหนดความสูงของเซลล์ (เพื่อให้ข้อความแนวตั้งแสดงผลได้ครบ) */
+                padding: 2px
+                /*padding: 15px 15px 15px 0px ;*/ /* ปรับ padding: เช่น 8px บน-ล่าง, 0px ซ้าย-ขวา */
+                /* คุณอาจต้องปรับ padding เพิ่มเติมเพื่อให้ข้อความไม่ติดขอบ */
+            }
+
+            .vertical-text-split {
+                writing-mode: vertical-lr; /* หรือ vertical-rl */
+                /* ***** การปรับที่สำคัญ ***** */
+                width: 40px; /* กำหนดความกว้างของคอลัมน์ให้น้อย */
+                height: 350px; /* กำหนดความสูงของเซลล์ให้เพียงพอ */
+                /*word-break: break-all;*/ /* หรือ break-word หากต้องการให้คำถูกตัดได้ */
+                /* หรือ word-wrap: break-word; */
+                /* อาจจะต้องใช้ overflow และ white-space ร่วมด้วย */
+                /*white-space: normal;*/ /* ปล่อยให้ข้อความขึ้นบรรทัดใหม่ได้ */
+                /*overflow: hidden;*/ /* ซ่อนส่วนที่เกิน (แต่ควรจะพอดีอยู่แล้วจากการปรับ width/height) */
+                padding: 2px; /* ปรับ padding */
+            }
+            /* ทำให้ Selector จำเพาะเจาะจงเหมือน Bootstrap หรือมากกว่า */
+            .table th.vertical-text-split { /* หรือ .table > thead > tr > th.vertical-text */
+                vertical-align: middle; /* ไม่ต้องมี !important ก็ได้ถ้า Specificity สูงพอ */
+                text-align: end; /* ถ้า text-align ก็ถูก override */
+                /* ... สไตล์ writing-mode, white-space, word-break, width, height, padding ... */
+            }
+        </style>
+
+
+        <div id="modalTimeOut" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content ">
+                    <i class="fa fa-check-square" style="font-size: 23px; color: #726d6d"></i>
+                    <div class="modal-content" style="text-align: center">
+                        <br />
+                        <img alt="" src="../../images/Accress/Time_to_stop.png" width="200" height="200" />
+                        <br />
+                        <p style="font-weight: bold; color: #8b0707">
+                            หมดเวลาการเข้าใช้งาน กรุณา Login ใหม่อีกครั้ง!!!!! ...
+                            <span id="statusTimeout"></span>
+                            <button type="button" id="btngotoTimeOut" class="btn btn-danger" data-toggle="modal"><i class="fa fa-registered"></i>&nbsp;กลับสู่หน้า Login</button>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="modalAccess" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-content" style="text-align: center">
+                        <br />
+                        <img alt="" src="../../images/Accress/block.png" />
+                        <br />
+                        <p style="font-weight: bold; color: #8b0707">
+                            ท่านไม่ได้รับอนุญาติให้เข้าใช้งาน !!!!!!!!!!!
+                            <button type="button" id="btngotoLogin" class="btn btn-danger" data-toggle="modal"><i class="fa fa-registered"></i>&nbsp;กลับสู่หน้า Login</button>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-default navbar-fixed-top" role="navigation" style="margin-bottom: 0; font-weight: bold">
+            <div class="navbar-header ">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" style="" href="../../View/Index.aspx"><i class="fa fa-home"></i>JIG CONTROL ONLINE V2.20</a>
+                <span class="navbar-brand">Welcome :
+                        <label id="lbWelcom"></label>
+                </span>
+            </div>
+            <!-- /.navbar-header -->
+
+            <ul class="nav navbar-top-links navbar-right" style="vertical-align: middle">
+
+
+                <!-- /.dropdown -->
+                <%-- <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-bell fa-fw"></i><i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-alerts">
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-comment fa-fw"></i>New Comment
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-twitter fa-fw"></i>3 New Followers
+                                    <span class="pull-right text-muted small">12 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-envelope fa-fw"></i>Message Sent
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-tasks fa-fw"></i>New Task
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-upload fa-fw"></i>Server Rebooted
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a class="text-center" href="#">
+                                <strong>See All Alerts</strong>
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-alerts -->
+                </li>--%>
+                <!-- /.dropdown -->
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-bookmark fa-fw"></i><i class="fa fa-caret-down"></i>&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWebbrod" runat="server" Text="0"></asp:Label></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="../../View/Webbord/Webbord.aspx"><i class="fa fa-bell"></i>ตั้งกระทู้ ถาม-ตอบ</a>
+
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-user fa-fw"></i><i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="../../View/Profile/SettingProfile.aspx"><i class="fa fa-user"></i>User Profile</a>
+                        </li>
+                        <%--<li><a href="#"><i class="fa fa-gear fa-fw"></i>Settings</a>
+                        </li>--%>
+
+                        <li><a href="../../View/MasterData/MasterData.aspx"><i class="fa fa-gear fa-database"></i>Master Data</a>
+                        </li>
+                        <li class="divider"></li>
+                        <li><a href="#" id="Logout"><i class="fa fa-sign-out fa-fw"></i>Logout</a>
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                </li>
+                <!-- /.dropdown -->
+            </ul>
+            <!-- /.navbar-top-links -->
+
+
+        </nav>
+        <%try
+            { %>
+
+
+        <!-- /.navbar-static-side -->
+
+        <div class="navbar-default sidebar" role="navigation" style="height: 100%; overflow: auto;">
+            <div class="sidebar-nav navbar-collapse" style="">
+                <ul class="nav" id="side-menu">
+
+
+                    <%--ระบบ ลงทะเบียนโดยผู้ใช้งานทั่วไป--%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Registration systems</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-registered fa-fw"></i>Registration<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/RegisterJig/Register.aspx">1.New Design&nbsp;</a>
+                            </li>
+                            <%-- <% if (HttpContext.Current.Session["WC"].ToString() == "N560" || HttpContext.Current.Session["Brand"].ToString() == "Admin")
+                                {%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/PrepareJig.aspx">1.1ลงทะเบียน จาก Jiglist</a>
+                            </li>
+                            <% }%>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/ModifyRegister.aspx">2.ECN 
+&nbsp</a>
+                            </li>
+
+
+                        </ul>
+                    </li>
+
+
+                    <%--ระบบ ลงทะเบียนโดย PDE-J--%>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-edit fa-fw"></i>Check & Approve 
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllDrawing" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/CheckRegister.aspx">1.Wait J3 check
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitCheckDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <% if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString() || HttpContext.Current.Session["Brand"].ToString() == "Admin" || HttpContext.Current.Session["WC"].ToString() == "5601")
+                                {%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/J4CheckRegister.aspx">2.Wait J4 check
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitJ4CheckDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/MTCheckRegister.aspx">3.Wait MT check
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitMTCheckDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/JPCheckRegister.aspx">4.Wait JP check
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitJPCheckDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <%} %>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/ApproveRegister.aspx">5.Wait Mgr apprrove
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitApproveDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+
+
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-paperclip fa-fw"></i>File attachment
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllAttachFile" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/AttachDrawing.aspx">1.Drawing attach
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitAttachDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/AttachPicture.aspx">2.Picture attach
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitAttachPicture" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/AttachEstCostFile.aspx">3.Est.Cost file attach
+&nbsp;<%--<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label2" runat="server" Text="0"></asp:Label></span>--%></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/AttachInsFile.aspx">4.Inspection file attach
+&nbsp;<%--<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label2" runat="server" Text="0"></asp:Label></span>--%></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-undo fa-fw"></i>Registration rejected
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllReturnRegister" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/ReturnRegister.aspx">1.New Design
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnNewDesign" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/ECNRegReturn.aspx">1.ECN
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnECN" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+
+
+
+
+
+                    <%--<li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>ระบบ CPQ</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-files-o fa-fw"></i>CPQ<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level" style="color: #000000">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/AttachCPQ.aspx">1.Input CPQ</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/DataCPQ.aspx">2.สืบค้นข้อมูล CPQ</a>
+                            </li>
+
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>--%>
+                    <%--ระบบ ออกบาร์โค๊ด--%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Barcode request systems
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-barcode fa-fw"></i>Barcode&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllQueuePrintBarcode" runat="server" Text="0"></asp:Label></span>&nbsp;<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal;" href="../../View/CreateBarcode/CreateBarcode.aspx">1.Barcode request
+                                </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal;" href="../../View/CreateBarcode/OueuePrintBarcode.aspx">2.Barcode printing queue
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountQueuePrintBarcode" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+
+                            <%-- <li>
+                                        <a style="color: #000000; font-weight: normal;" href="../../View/CreateBarcode/CreateBarcode.aspx">2.ขอเปลี่ยนแปลงบาร์โค๊ด(Modify Barcode)</a>
+                                    </li>--%>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-barcode fa-fw"></i>Checker Barcode&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label1" runat="server" Text="0"></asp:Label></span>&nbsp;<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal;" href="../../View/CreateBarcode/CheckerBarcodeRequest.aspx">1.Barcode request
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Request Revision Up
+                        </a>
+
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-arrow-up fa-fw"></i>Revision Up&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllRevUp" runat="server" Text="0"></asp:Label></span>&nbsp;<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/InhouseOrder.aspx">1.Request Rev. Up
+                                </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrderRevisonUp.aspx">2.Request Rev. rejected
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrderRevisionUp" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <%--ระบบสั่งซื้อออนไลน์--%>
+                    <% if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString() || HttpContext.Current.Session["Brand"].ToString() == "Admin" || HttpContext.Current.Session["WC"].ToString() == "5601")
+                        {%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Order systems
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-shopping-cart fa-fw"></i>Order&nbsp;<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+
+                            <li>
+                                <a id="aNeworder" style="color: #000000; font-weight: normal" href="../../View/Order/NewOrder.aspx">1.New order</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReplaceOrder.aspx">2.Repeat order</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ModifyOrder.aspx">3.Modify order</a>
+                            </li>
+                            <%--<li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ModifyCompareOrder.aspx">4.Modify compare order</a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/OrderRepair.aspx">4.Repair order</a>
+                            </li>
+                            <%--  <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/OrderRepairCompare.aspx">6.Repair compare order</a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/SparePartOrder.aspx">5.Spare parts order</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/InhouseTDM_PDEI.aspx">6.In-house making order</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/OrderSpacial.aspx">7.Special order</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/IssuePartRequest.aspx">8.Part request</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/InstrumentOrder.aspx">9.New Instrument</a>
+                            </li>
+                            <%--  <li>
+                                        <a style="color: #000000; font-weight: normal" href="#">5.Drawing Misstake</a>
+                                    </li>--%>
+                        </ul>
+                    </li>
+
+
+                    <%--ระบบ ตรวจสอบการสั่งซื้อออนไลน์--%>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-shopping-cart fa-fw"></i>Order status
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllOrder" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/CheckOrder.aspx">1.Wait J4 check
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitApproveOrder" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/MgrApprove.aspx">2.Wait Mgr. approve
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitMgrApproveOrder" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ApproveOrder.aspx">3.Wait Staff Mgr. approve
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitHelperApproveOrder" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/GMApprove.aspx">4.Wait GM approve
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitGMApproveOrder" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <%--   <% if (HttpContext.Current.Session["Brand"].ToString() == "J4" || HttpContext.Current.Session["Brand"].ToString() == "J3")
+                                {%>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/WaitPR.aspx">5.Wait issue PR
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitIssuePR" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadSending.aspx">6.Wait issue sending sheet
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountSending" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <%--  <%} %>--%>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-shopping-cart fa-fw"></i>Order rejected
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllReturn" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level" style="">
+                            <%-- <li>
+                                        <a style="color:#000000;font-weight:normal" href="../../View/Order/CheckOrder.aspx">1.Check/Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label4" runat="server" Text="0"></asp:Label></span></a>
+                                    </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrder.aspx">1.New
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrder" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrderReplace.aspx">2.Repeat 
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrderRep" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrderModify.aspx">3.Modify   
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrderMod" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <%--<li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrderModifyCompare.aspx">4.Modify compare order rejected
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrderModCompare" runat="server" Text="0"></asp:Label></span></a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/RepaieOrderReject.aspx">4.Repair
+
+
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountRepairReject" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <%-- <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/RepairCompareOrderReject.aspx">6.Repair compare order rejected
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountRepairCompareReject" runat="server" Text="0"></asp:Label></span></a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/SpareOrderReject.aspx">5.Spare parts 
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrderSpare" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrderInhouse.aspx">6.In-house 
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnOrderTDM" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/PartRequestReject.aspx">7.Part Request
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnPartRequest" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Order/ReturnOrderInstrument.aspx">8.Measuring Instrument
+&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountReturnInstrument" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-paperclip fa-fw"></i>Attach CRNS
+      <span class="badge" style="background-color: #930606; color: #ffffff">
+          <asp:Label ID="lbCountAllCRNS" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level" style="">
+                            <%-- <li>
+                     <a style="color:#000000;font-weight:normal" href="../../View/Order/CheckOrder.aspx">1.Check/Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label4" runat="server" Text="0"></asp:Label></span></a>
+                 </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/CRNSAttachJig.aspx">1.Attach CRNS &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <asp:Label ID="lbCountWaitAttachCRNS" runat="server" Text="0"></asp:Label></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/CRNSFinalCheck.aspx">2.Final Check&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <asp:Label ID="lbCountWaitFinalCRNS" runat="server" Text="0"></asp:Label></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file fa-fw"></i>Sending Control
+                            <span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level" style="">
+                            <%-- <li>
+                                        <a style="color:#000000;font-weight:normal" href="../../View/Order/CheckOrder.aspx">1.Check/Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label4" runat="server" Text="0"></asp:Label></span></a>
+                                    </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/SendingProgressive.aspx">1.Progressive
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <%}
+
+                        if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString())
+                        {
+                    %>
+
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Job Request TDM</a>
+                    </li>
+                    <% if (HttpContext.Current.Session["Brand"].ToString() == "Admin")
+                        {%>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file fa-fw"></i>TDM&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbAllTDM" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <%-- <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/JobTDM.aspx">1. Job Request to TDM&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitTDM" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                           
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadDesignFeeInsite.aspx">2. Load Design Fee&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitLoadDesignFeeInsite" runat="server" Text="0"></asp:Label></span></a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/SendingTDM.aspx">3. Export Sending TDM&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitSendingTDM" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/TDMNumberControl.aspx">4. Control Number TDM&nbsp;</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <%} %>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file fa-fw"></i>Accept Job&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAllAcceptJobTDM"></label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ConfirmJob.aspx">1. Accept By J4&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAcceptJobTDMByJ4"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/Approve1Job.aspx">2. Accept By Mgr&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAcceptJobTDMByMgr"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/Approve2Job.aspx">3. Accept By GM&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAcceptJobTDMByGM"></label></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file fa-fw"></i>Delivery slip&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAllDeliverySlip"></label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ReceiveDeliverySlip.aspx">1. Receive&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountReceiveDeliverySlip"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/AcceptDeliverySlip.aspx">2. Inspection&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAcceptDeliverySlip"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/J4CheckDeliverySlip.aspx">3. J4 Check&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountJ4CheckDeliverySlip"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/MgrApproveDeliverySlip.aspx">4. Mgr Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountMgrApproveDeliverySlip"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/GMApproveDeliverySlip.aspx">5. GM Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountGMApproveDeliverySlip"></label></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <%-- <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file fa-fw"></i>Intra Company&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAllIntra"></label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/PrepareIntra.aspx">1. Prepare&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountPrepareIntra"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/CheckIntra.aspx">2. Check&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountCheckIntra"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ApproveIntra.aspx">3. Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountApproveIntra"></label></span></a>
+                            </li>
+                        </ul>
+                    </li>--%>
+                    <%--   <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file fa-fw"></i>Change Due&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountAllIntra1"></label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ChangeDueRequest.aspx">1.Request&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountPrepareIntra1"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/CheckIntra.aspx">2.Requester Check &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountCheckIntra1"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ApproveIntra.aspx">3.Requester Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountApproveIntra13"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ApproveIntra.aspx">4.Approver Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountApproveIntra11"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ApproveIntra.aspx">5.Approver Check&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountApproveIntra12"></label></span></a>
+                            </li>
+
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/TDM/ApproveIntra.aspx">6.Over All&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label style="font-size: 12px; height: 8px" id="lbCountApproveIntra14"></label></span></a>
+                            </li>
+                        </ul>
+                    </li>--%>
+                    <%} %>
+                    <%--ระบบ PR--%>
+                    <% if (HttpContext.Current.Session["Brand"].ToString() == "Admin")
+                        {%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>PR Issue</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-paypal fa-fw"></i>PR Issue&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllPR" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadJigScedule.aspx">1.Load File&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitLoadPR" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadDrawing.aspx">2.Load Drawing&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitLoadDrawing" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/InputPRNumber.aspx">3.Input PR Number&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitInputPR" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/MasterCurrency.aspx">4.Management Currency</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/MasterData/MasterControlSending.aspx">5.Input Format Sending &nbsp;</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadDesignFeeOutsite.aspx">6.Load Design fee&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitLoadDesignFee" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadSending.aspx">7.Load Sending&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitLoadSending" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/LoadSendingSparePart.aspx">8. Load Sending
+                                    <br />
+                                    Spart Part&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitLoadSendingSpartPart" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/SendingControl.aspx">9.Sending Control&nbsp;</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/SendingRoute.aspx">10.Sending Route&nbsp;</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/DownloadPartRequest.aspx">11.Part request&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbcountWaitLoadPartRequest" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-book fa-fw"></i>Control Number&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbAllCountWaitControlNumber" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/PRIssue/RunNumberPDE_037.aspx">1.PDE-037&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitControlNumber" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+                    <%} %>
+
+
+
+                    <%--ระบบ ควบคุมก่อนส่งมอบ--%>
+                    <% if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString() || HttpContext.Current.Session["Brand"].ToString() == "Admin")
+                        {%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Incoming System</a>
+                    </li>
+
+                    <%--   <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-truck fa-fw"></i>Incomming&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllIncomming" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/Receive.aspx">1.Wait Receive&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitReceive" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/Debuged.aspx">2.Wait Debug&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitDebug" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/Sending.aspx">3.Wait Sending&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitSeding" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+
+                        </ul>
+
+                    </li>--%>
+
+
+
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-truck fa-fw"></i>Incomming&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountAllIncoming" style="font-size: 12px; height: 8px"></label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/OnprocessMaking.aspx">1.On-Process Making&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountOnProcessMarking" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/WaitReceive.aspx">2.Received&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountWaitReceive" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/DebugFinish.aspx">3.Debuged&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountDebugFinish" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/IssueDocument.aspx">4.Document&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountWaitIssueDocument" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/ReConfirm.aspx">5.Confirm Document&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountWaitCheckDocument" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/Sending.aspx">6.Send to user&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountSendToUser" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-file-pdf-o"></i>Document PDE-028&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountAllConfirmationSheet" style="font-size: 12px; height: 8px"></label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/ConfirmationSheetReturn.aspx">1.Return&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountReturnConfirmationSheet" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/CheckComfirmationSheet.aspx">2.Check&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountWaitCheckConfirmationSheet" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Incomming/ApproveComfirmationSheet.aspx">3.Approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><label id="lbCountWaitApproveConfirmationSheet" style="font-size: 12px; height: 8px"></label></span></a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <%} %>
+
+
+                    <%--ระบบ รับ Jig สำหรับ User--%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>For user</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-user fa-fw"></i>User Receive<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/UserReceiveJig.aspx">1.User receive Jig &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitUserReceive" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+
+
+                        </ul>
+                    </li>
+
+
+                    <%--ระบบ Update Location Jig สำหรับ User--%>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-map-marker fa-fw"></i>Location Jig/Tool<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/MoveLocation.aspx">1.Update Location Jig/Tool</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/ManagementLocation.aspx">2.Managment Location Jig/Tool</a>
+                            </li>
+
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Jig Stop Use</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-ban fa-fw"></i>Stop use&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllStopUse" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <%--  <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/UpdateStatus.aspx">1.Stop use Jig/Tool</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/ConfirmUsing.aspx">2.Confrim Stop use </a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/InputStopUse.aspx">1.Scan for stop </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/UserCheckStopUse.aspx">2.J3Up user approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbUserApproveStop" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/J3UpPDECheckStopUse.aspx">3.J3Up PDE approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbPDEApproveStop" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/MgrPDEApproveStopUse.aspx">4.Mgr. PDE approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbMgrPDEApproveStop" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/CompleteStopUse.aspx">5.Completed Stop&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbStopComplete" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-play-circle-o fa-fw"></i>Restart Stop use&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllRestartUse" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <%--  <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/UpdateStatus.aspx">1.Stop use Jig/Tool</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Location/ConfirmUsing.aspx">2.Confrim Stop use </a>
+                            </li>--%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/InputRestart.aspx">1.Scan for restart  </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/UserCheckRestart.aspx">2.J3Up user check&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbUserCheckRestart" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/PDEApproveRestart.aspx">3.J3Up PDE approve&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbPDEApproveRestart" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/CompleteRestart.aspx">4.Completed restart&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCompleteRestart" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-search fa-fw"></i>Over All <span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/StopUse/OverAllStopUse.aspx">1.Over All </a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Jig Transfer </a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-random fa-fw"></i>Transfer From&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                            <%--<asp:Label ID="lbCountAllFromTransfer" runat="server" Text="0"></asp:Label>--%>
+                            <label style="font-size: 12px; height: 8px" id="lbCountAllFromTransfer"></label>
+                        </span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/ScanForTransfer.aspx">1.Scan for transfer </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/FromDeptCheckTransfer.aspx">2.J3Up Check transfer &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <%--<asp:Label ID="lbFromCheckTransfer" runat="server" Text="0"></asp:Label>--%>
+                                    <label style="font-size: 12px; height: 8px" id="lbFromCheckTransfer"></label>
+                                </span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/FromDeptApproveTransfer.aspx">3.Mgr. Approve transfer &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <%--<asp:Label ID="lbFromApproveTransfer" runat="server" Text="0"></asp:Label>--%>
+                                    <label style="font-size: 12px; height: 8px" id="lbFromApproveTransfer"></label>
+
+                                </span></a>
+                            </li>
+
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-check-circle-o fa-fw"></i>Transfer To&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                            <%--<asp:Label ID="lbCountAllToTransfer" runat="server" Text="0"></asp:Label>--%>
+                            <label style="font-size: 12px; height: 8px" id="lbCountAllToTransfer"></label>
+                        </span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/ToDeptCheckTransfer.aspx">1.J3Up Check transfer &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <%--<asp:Label ID="lbToCheckTransfer" runat="server" Text="0"></asp:Label>--%>
+                                    <label style="font-size: 12px; height: 8px" id="lbToCheckTransfer"></label>
+                                </span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/ToDeptApproveTransfer.aspx">2.Mgr. Approve transfer &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <%--<asp:Label ID="lbToApproveTransfer" runat="server" Text="0"></asp:Label>--%>
+                                    <label style="font-size: 12px; height: 8px" id="lbToApproveTransfer"></label>
+                                </span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/ToDeptReceiveTransfer.aspx">3.Receive transfer &nbsp;<span class="badge" style="background-color: #930606; color: #ffffff">
+                                    <%--<asp:Label ID="lbToReceiveTransfer" runat="server" Text="0"></asp:Label>--%>
+                                    <label style="font-size: 12px; height: 8px" id="lbToReceiveTransfer"></label>
+                                </span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-search fa-fw"></i>Over All <span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/OverAllTransfer.aspx">1.Over All </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <%--  <li>
+                                <a href="#" style="font-weight: bold"><i class="fa fa-cogs fa-fw"></i>ระบบ Modify Jig/Tool&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label1" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                                <ul class="nav nav-second-level">
+                                    <li>
+                                        <a href="../../View/Modify/ModifyStep1.aspx">1.Input Plan Modify</a>
+                                    </li>
+                                    <li>
+                                        <a href="../../View/Modify/ModifyStep2.aspx">2.Confirm Modify&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label2" runat="server" Text="0"></asp:Label></span> </a>
+                                    </li>
+                                    <li>
+                                        <a href="../../View/Modify/ModifyStep3.aspx">3.J3Up Check Modify&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="Label3" runat="server" Text="0"></asp:Label></span></a>
+                                    </li>
+
+                                </ul>
+                                <!-- /.nav-second-level -->
+                            </li>--%>
+
+                    <%--ระบบ โอนย้าย Jig สำหรับ User--%>
+                    <%--   <li>
+                                <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>ระบบ Tranfer JigTool</a>
+                            </li>
+                            <li>
+                                <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-exchange fa-fw"></i>Tranfer Jig/Tool&nbsp;<span class="fa arrow"></span></a>
+                                <ul class="nav nav-second-level">
+                                    <li>
+                                        <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/Tranfer.aspx">1.โอนย้าย Jig/Tool</a>
+                                    </li>
+                                    <li>
+                                        <a style="color: #000000; font-weight: normal" href="../../View/Tranfer/ReceiveTranfer.aspx">2.ตอบรับการโอนย้าย Jig/Tool</a>
+                                    </li>
+
+                                </ul>
+                                <!-- /.nav-second-level -->
+                            </li>--%>
+
+
+                    <%--ระบบ ทิ้ง Jig --%>
+                    <%-- <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>ระบบ Repair History</a>
+                    </li>
+                 <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-child fa-fw"></i>Repair<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                           <li>
+                                 <a style="color: #000000; font-weight: normal" href="../../View/Repair/RepairInput.aspx">1.Input Repair</a>
+                             </li>
+                          <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Repair/CheckRepair.aspx">1.Check Repair</a>
+                            </li>
+                        </ul>
+                    </li>--%>
+
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Scrap System</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-trash fa-fw"></i>Scrap Jig/Tool&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllScrap" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Scrap/ScrapJig.aspx">1.Scrap Jig/Tool</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Scrap/J3CheckScrap.aspx">2.J3UP Check Scrap&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitCheckScrap" runat="server" Text="0"></asp:Label></span> </a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Scrap/MgnApproveScrap.aspx">3.Mgr Approve Scrap&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitApproveScrap" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Scrap/DataScrap.aspx">4.Data Scrap Jig/Tool&nbsp;</a>
+                            </li>
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+
+                    <%--ระบบ สืบค้นข้อมูล --%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Search system</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-search fa-fw"></i>Search<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level" style="color: #000000">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Design/DataRegister.aspx">1.Data Register</a>
+                            </li>
+                            <% if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString())
+                                {%>
+
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Display/CheckStatusOrder.aspx">2.Data Order(New,REP,MOD,REPAIR,RevUp)</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Display/CheckStatusOrderSpare.aspx">3.Data Order Spare part</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Display/OverAllPartRequest.aspx">4.Data Part request</a>
+                            </li>
+                            <%} %>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Stock/CheckStock.aspx">5.Data Stock Jig/Tool</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Stock/RevNotComplete.aspx">6.Data Rev. Miss</a>
+                            </li>
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+
+                    <%--ระบบ ออกรายงาน --%>
+                    <% if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString() || HttpContext.Current.Session["Brand"].ToString() == "Admin")
+                        {%>
+                    <%--<li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-database fa-fw"></i>Sumary<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Sumary/ReportViewer.aspx">1.Report Over View</a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/Sumary/ReportBudget.aspx">2.Report Budget</a>
+                            </li>
+
+
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>--%>
+                    <%} %>
+
+                    <% if (HttpContext.Current.Session["WC"].ToString() == "5600" || HttpContext.Current.Session["WC"].ToString() == "N560")
+                        {%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Managment Budget</a>
+                    </li>
+                    <%--ระบบ ออกรายงาน --%>
+
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-paypal fa-fw"></i>Budget Control<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/ControlBudget/ViewBudget.aspx">1.View Budget</a>
+                            </li>
+
+                            <% if (HttpContext.Current.Session["WC"].ToString() == ConfigurationManager.ConnectionStrings["CHT"].ToString() || (HttpContext.Current.Session["Brand"].ToString() == "Admin" || HttpContext.Current.Session["Brand"].ToString() == "M1" || HttpContext.Current.Session["Brand"].ToString() == "J4"))
+                                {%>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="../../View/ControlBudget/PlaningBudget.aspx">2.Planing Budget</a>
+                            </li>
+                            <%} %>
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+                    <% if (HttpContext.Current.Session["Brand"].ToString() == "Admin")
+                        {%>
+                    <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>Fixasset input</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-paypal fa-fw"></i>Fixasset Input&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountAllWaitFA" runat="server" Text="0"></asp:Label></span><span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="/View/FixAsset/FixAssetTemp.aspx">1.Input F/A&nbsp;<span class="badge" style="background-color: #930606; color: #ffffff"><asp:Label ID="lbCountWaitFA" runat="server" Text="0"></asp:Label></span></a>
+                            </li>
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="/View/FixAsset/FixAssetOfficial.aspx">2.Edit F/A</a>
+                            </li>
+
+
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>
+                    <%}
+                        } %>
+                    <%--   <li>
+                        <a href="#" style="font-weight: bold; background-color: #337ab7; color: #ffffff"><i></i>ระบบ แนบรูปถ่าย</a>
+                    </li>
+                    <li>
+                        <a href="#" style="font-weight: bold; color: #000000"><i class="fa fa-camera fa-fw"></i>แนบรูปถ่าย<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li>
+                                <a style="color: #000000; font-weight: normal" href="#">1.แนบรูปถ่าย </a>
+                            </li>
+
+
+                        </ul>
+                        <!-- /.nav-second-level -->
+                    </li>--%>
+                </ul>
+            </div>
+            <!-- /.sidebar-collapse -->
+        </div>
+
+        <%}
+            catch (Exception ex)
+            {
+                Page.ClientScript.RegisterStartupScript(this.GetType(), "CallMyFunction", "Alert('หมดเวลาการเข้าใช้งาน กรุณาเข้าใหม่อีกครั้ง!!!')", true);
+
+            } %>
+
+        <br />
+        <br />
+        <div id="page-wrapper" style="height: 100%; overflow: auto;">
+            <br />
+            <div>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+            <br />
+            <br />
+            <div style="height: 40px; color: #726d6d; text-align: center">
+                Copyright &copy; Your Website 2018-2019.Production Engineering (PDE)  
+Canon Hi-Tech (Thailand) Ltd.<br />
+                789 Moo 1  Tambol Naklang Amphur Soongnuen
+Nakornratchasima Province   30380
+                       <br />
+                Software Name : Jig ID Control ,ProductVersion : 2.16 ,TEL. 1332 
+  
+            </div>
+
+        </div>
+
+
+
+        <!-- /#page-wrapper -->
+
+
+        <!-- /#wrapper -->
+
+        <!-- jQuery -->
+        <script src="../Scripts/jquery-3.3.1.min.js"></script>
+        <%--<script src="../dist/tabulator-master/tabulator-master/dist/js/jquery-3.3.1.js"></script>--%>
+        <script src="../js/jquery-3.6.0.js"></script>
+        <!-- Bootstrap Core JavaScript -->
+        <script src="../../vendor/bootstrap/js/bootstrap.min.js"></script>
+
+        <!-- Metis Menu Plugin JavaScript -->
+        <script src="../../vendor/metisMenu/metisMenu.js"></script>
+        <script src="../../vendor/ckeditor/ckeditor.js"></script>
+        <!-- Morris Charts JavaScript -->
+        <script src="../jsgrid-1.5.3/jsgrid-1.5.3/external/qunit/qunit-1.10.0.js"></script>
+        <script src="../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.js"></script>
+        <script src="../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+
+        <link href="../jsgrid-1.5.3/jsgrid-1.5.3/css/jsgrid.css" rel="stylesheet" />
+        <link href="../jsgrid-1.5.3/jsgrid-1.5.3/css/theme.css" rel="stylesheet" />
+        <script src="../Scripts/canvasjs.min.js"></script>
+
+        <link href="../../dist/jquery-loading-master/dist/jquery.loading.min.css" rel="stylesheet" />
+        <script src="../../dist/jquery-loading-master/dist/jquery.loading.min.js"></script>
+        <!-- Custom Theme JavaScript -->
+        <script src="../../dist/js/sb-admin-2.js"></script>
+
+        <link href="../../dist/tabulator-master/tabulator-master/dist/css/tabulator.min.css" rel="stylesheet" />
+        <link href="../../dist/DataTables/Buttons-1.5.4/css/buttons.bootstrap.min.css" rel="stylesheet" />
+        <%--<link href="../../dist/DataTables/Buttons-1.5.4/css/buttons.dataTables.min.css" rel="stylesheet" />--%>
+        <%--<link href="../../dist/DataTables/DataTables-1.10.18/datatables-select/css/select.dataTables.min.css" rel="stylesheet" />--%>
+
+        <script src="../../dist/DataTables/datatables.min.js"></script>
+        <script src="../../dist/DataTables/DataTable___/jquery.dataTables.min.js"></script>
+        <script src="../../dist/DataTables/DataTable___/dataTables.buttons.min.js"></script>
+        <%--<script src="../../dist/DataTables/Buttons-1.5.4/js/dataTables.buttons.min.js"></script>--%>
+
+        <script src="../../dist/DataTables/DataTable___/buttons.flash.min.js"></script>
+        <script src="../../dist/DataTables/DataTable___/jszip.min.js"></script>
+        <%--<script src="../../dist/DataTables/DataTable___/pdfmake.min.js"></script>--%>
+        <script src="../../dist/DataTables/DataTable___/vfs_fonts.js"></script>
+        <script src="../../dist/DataTables/DataTable___/buttons.html5.min.js"></script>
+        <%--<script src="../../dist/DataTables/DataTable___/buttons.html5.min.js"></script>--%>
+        <%--<script src="../../dist/DataTables/Buttons-1.5.4/js/buttons.html5.min.js"></script>--%>
+
+        <script src="../../dist/DataTables/DataTable___/buttons.print.min.js"></script>
+        <script src="../../dist/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js"></script>
+        <script src="../../dist/DataTables/DataTables-1.10.18/js/dataTables.checkboxes.min.js"></script>
+        <script src="../../dist/DataTables/DataTables-1.10.18/js/dataTables.editor.min.js"></script>
+        <script src="../../dist/DataTables/DataTables-1.10.18/datatables-select/js/dataTables.select.js"></script>
+
+        <%--<script src="../../dist/DataTables/DataTables-1.10.18/js/dataTables.editor.min.js"></script>--%>
+        <link href="/dist/ChatJS/Chart.min.css" rel="stylesheet" />
+        <script src="/dist/ChatJS/Chart.min.js"></script>
+        <script src="/dist/ChatJS/chartjs-plugin-labels.min.js"></script>
+        <script src="../../js/moment.js/moment.min.js"></script>
+
+        <script src="../../js/refresh-token.js"></script>
+        <script src="../../js/register/common-adjustScall.js"></script>
+        <script src="../../dist/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="../../js/html2canvas.min.js"></script>
+        <script src="../../js/jspdf.umd.min.js"></script>
+        <script src="../../js/html2pdf.bundle.min.js"></script>
+        <script src="../../js/sweetalert2@11.js"></script>
+        <script src="../../js/jszip.min.js"></script>
+
+
+        <script type="text/javascript" charset="utf-8">
+            function formatDate(_date) {
+                //var dateDue = moment(_date, "DD-MM-YYYY");
+                //return dateDue.format("D/M/YYYY");
+
+                // 1. แยกส่วนประกอบของวันที่ออกจากรูปแบบ "DD-MM-YYYY"
+                const parts = _date.split('-'); // ["31", "12", "2025"]
+
+                // **ข้อควรระวังสำคัญ:** เดือนใน JavaScript Date object เริ่มนับจาก 0 (ม.ค. = 0)
+                const day = parseInt(parts[0], 10);
+                const monthIndex = parseInt(parts[1], 10) - 1; // ลบ 1 เพื่อให้เป็น 0-indexed
+                const year = parseInt(parts[2], 10);
+
+                // 2. สร้างวัตถุ Date ของ JavaScript
+                const dateDue = new Date(year, monthIndex, day);
+
+                // 3. จัดรูปแบบเป็น "D/M/YYYY" (ไม่มีเลขศูนย์นำหน้า)
+                const formattedDay = dateDue.getDate();     // 'D'
+                const formattedMonth = dateDue.getMonth() + 1; // 'M'
+                const formattedYear = dateDue.getFullYear();  // 'YYYY'
+
+                return `${formattedDay}/${formattedMonth}/${formattedYear}`;
+            }
+            function formatCurrency(amount) {
+                const formatter = new Intl.NumberFormat('th-TH', {
+                    style: 'currency',
+                    currency: 'THB',
+                    minimumFractionDigits: 2, // จำนวนทศนิยมขั้นต่ำ
+                    maximumFractionDigits: 2, // จำนวนทศนิยมสูงสุด
+                });
+                return formatter.format(amount).replace('฿', ''); // ลบสัญลักษณ์ ฿
+            }
+
+            function refesh_token() {
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>';
+                var request_refeshToken = null;
+                var token_new = null;
+                let userString = sessionStorage.getItem('user');
+                let user = JSON.parse(userString);
+                request_refeshToken =
+                {
+                    accessToken: user.accessToken,
+                    refreshToken: user.refreshToken,
+                    expiry: user.expiry,
+                    brand: user.brand,
+                    name: user.name
+
+                };
+                $.ajax({
+                    type: "POST", // ส่ง request แบบ POST
+                    url: URLAPI + "login/refresh", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify(request_refeshToken), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    async: false,
+                    success: function (res) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                        // token = res.token; // แสดงผลลัพธ์จาก API ใน console
+                        //  sessionStorage.Token = token;
+
+                        token_new =
+                        {
+                            accessToken: res.accessToken,
+                            refreshToken: res.refreshToken,
+                            expiry: res.expiry
+                        };
+                        let userString = JSON.stringify(token_new);
+                        sessionStorage.setItem('user', userString);
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+                        alert("request api error :" + t + u); // แสดง error message ใน console
+
+                        return false;
+
+                    }
+                });
+
+            }
+            function Alert(Massage) {
+                $('#modalTimeOut').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            }
+
+            function CountAcceptJobTDMByJ4() {
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData = JSON.stringify("7");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+                    url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    async: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                        if (xhr.status != "200") {
+                            alert(status);
+                            alert("Can't read data job request.Please try again or loguot and login again.");
+                            checkApi = false;
+
+                        }
+
+                        $("#lbCountAcceptJobTDMByJ4").text(response.length);
+
+                        // $(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountAcceptJobTDMByJ4").text("0");
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountAcceptJobTDMByMgr() {
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData = JSON.stringify("8");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+                    url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    async: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                        if (xhr.status != "200") {
+                            alert(status);
+                            alert("Can't read data job request.Please try again or loguot and login again.");
+                            checkApi = false;
+
+                        }
+
+                        $("#lbCountAcceptJobTDMByMgr").text(response.length);
+
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountAcceptJobTDMByMgr").text("0");
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountAcceptJobTDMByGM() {
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData = JSON.stringify("9,1004");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+                    url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    async: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                        if (xhr.status != "200") {
+                            alert(status);
+                            alert("Can't read data job request.Please try again or loguot and login again.");
+                            checkApi = false;
+
+                        }
+
+                        $("#lbCountAcceptJobTDMByGM").text(response.length);
+
+
+
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountAcceptJobTDMByGM").text("0");
+                        // $(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountReceiveDeliverySlip() {
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData = JSON.stringify("2,2.5");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    async: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                        if (xhr.status != "200") {
+                            alert(status);
+                            alert("Can't read data job request.Please try again or loguot and login again.");
+                            checkApi = false;
+
+                        }
+
+                        $("#lbCountReceiveDeliverySlip").text(response.length);
+
+
+
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountReceiveDeliverySlip").text("0");
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountAcceptDeliverySlip() {
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData = JSON.stringify("3");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    async: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                        if (xhr.status != "200") {
+                            alert(status);
+                            alert("Can't read data job request.Please try again or loguot and login again.");
+                            checkApi = false;
+
+                        }
+
+                        $("#lbCountAcceptDeliverySlip").text(response.length);
+
+
+
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountAcceptDeliverySlip").text("0");
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+
+            function CountPrepareIntra() {
+                var checkApi = true;
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var dataTemp = {
+                    AccountCode: "",
+                    BudgetCode: "",
+                    ChargWC: "",
+                    ControlNumber: "-",
+                    CurrentStatusId: "0,101",
+                    IssueNo: "-",
+                    JobNumber: "",
+                    Subledger: "",
+                    UserId: "",
+
+                };
+                //URLAPI = "http://localhost:5246/";
+                getCookie('token');
+                checkToken(URLAPI);
+                // var jsonData = JSON.stringify(IntraCompany);
+                $.ajax({
+                    url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json; charset=utf-8 ',
+                    },
+                    //dataType: "json",
+                    sync: true,
+                    data: JSON.stringify(dataTemp),
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountPrepareIntra").text(response.length);
+                        CountCheckIntra();
+
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        if (error.status == "405") {
+                            alert(error.responseText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "404") {
+                            alert(error.statusText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "401") {
+                            alert(error.statusText);
+                            alert("Time out. Please logout and login again.");
+                        }
+                        checkApi = false;
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountCheckIntra() {
+                var checkApi = true;
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var dataTemp = {
+                    AccountCode: "",
+                    BudgetCode: "",
+                    ChargWC: "",
+                    ControlNumber: "-",
+                    CurrentStatusId: "1",
+                    IssueNo: "-",
+                    JobNumber: "",
+                    Subledger: "",
+                    UserId: "",
+
+                };
+                // URLAPI = "http://localhost:5246/";
+                getCookie('token');
+                checkToken(URLAPI);
+                // var jsonData = JSON.stringify(IntraCompany);
+                $.ajax({
+                    url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json; charset=utf-8 ',
+                    },
+                    //dataType: "json",
+                    sync: true,
+                    data: JSON.stringify(dataTemp),
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountCheckIntra").text(response.length);
+                        CountApproveIntra();
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        if (error.status == "405") {
+                            alert(error.responseText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "404") {
+                            alert(error.statusText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "401") {
+                            alert(error.statusText);
+                            alert("Time out. Please logout and login again.");
+                        }
+                        checkApi = false;
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountApproveIntra() {
+                var checkApi = true;
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var dataTemp = {
+                    AccountCode: "",
+                    BudgetCode: "",
+                    ChargWC: "",
+                    ControlNumber: "-",
+                    CurrentStatusId: "2",
+                    IssueNo: "-",
+                    JobNumber: "",
+                    Subledger: "",
+                    UserId: "",
+
+                };
+                // URLAPI = "http://localhost:5246/";
+                getCookie('token');
+                checkToken(URLAPI);
+                // var jsonData = JSON.stringify(IntraCompany);
+                $.ajax({
+                    url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json; charset=utf-8 ',
+                    },
+                    //dataType: "json",
+                    sync: true,
+                    data: JSON.stringify(dataTemp),
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountApproveIntra").text(response.length);
+                        $("#lbCountAllIntra").text(
+                            parseInt($("#lbCountPrepareIntra").text()) +
+                            parseInt($("#lbCountCheckIntra").text()) +
+                            parseInt($("#lbCountApproveIntra").text()));
+                        // $(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        if (error.status == "405") {
+                            alert(error.responseText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "404") {
+                            alert(error.statusText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "401") {
+                            alert(error.statusText);
+                            alert("Time out. Please logout and login again.");
+                        }
+                        checkApi = false;
+                        // $(':loading').loading('stop');
+                    }
+                });
+            }
+
+            function downloadDrawingMR(orderId) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData1 = JSON.stringify(orderId);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadDrawingForModify', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'drawing.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        $(':loading').loading('stop');
+                    });
+
+            }
+            function downloadInspectionMR(orderId) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData1 = JSON.stringify(orderId);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadInspectionForModify', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'inspection-standard.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        $(':loading').loading('stop');
+                    });
+
+            }
+            function downloadEstimateCostMR(orderId) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/"
+
+                var jsonData1 = JSON.stringify(orderId);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadEstimatcostForModify', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'estimate-cost.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        $(':loading').loading('stop');
+                    });
+
+            }
+
+
+            function DownloadDrawing(JigCode) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData1 = JSON.stringify(JigCode);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadDrawing', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'drawing.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        $(':loading').loading('stop');
+                    });
+
+            }
+            function DownloadInspection(JigCode) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData1 = JSON.stringify(JigCode);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadInspectionFile', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'inspection-standard.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        $(':loading').loading('stop');
+                    });
+
+            }
+            function DownloadEstimateCost(JigCode) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData1 = JSON.stringify(JigCode);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadEstimateCostFile', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'estimate-cost.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        $(':loading').loading('stop');
+                    });
+
+            }
+
+            function DownloadOtherFile(orderId) {
+                //   วิธีเรียกใช้ Api download drawing
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                var jsonData1 = JSON.stringify(orderId);
+                // ตั้งค่า options สำหรับการ fetch
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                };
+                $("#modalDetailOrder").loading({
+                    theme: 'dark',
+                    message: 'Please wait...',
+                    start: true
+                });
+                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                fetch(URLAPI + 'Process2/DownloadOtherFile', options)
+                    .then(response => response.blob()) // แปลง response เป็น blob
+                    .then(blob => {
+                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                        const url = window.URL.createObjectURL(blob);
+
+                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = url;
+                        downloadLink.download = 'more-attach.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                        document.body.appendChild(downloadLink);
+
+                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                        downloadLink.click();
+
+                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                        document.body.removeChild(downloadLink);
+
+                        // ลบ URL object ออกจากหน่วยความจำ
+                        window.URL.revokeObjectURL(url);
+                        $(':loading').loading('stop');
+                    })
+                    .catch(error => {
+                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                        alert("File not found !!!");
+                        $(':loading').loading('stop');
+                    });
+            }
+
+            function CountFromDeptCheckTransfer() {
+
+
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "1",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Transfer/GetDataFromDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    //sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+
+                        $("#lbFromCheckTransfer").text(response.length);
+                        CountFromDeptApproveTransfer();
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+            function CountFromDeptApproveTransfer() {
+
+
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "2",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Transfer/GetDataFromDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    // sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+                        var CountNo = 1;
+                        $("#lbFromApproveTransfer").text(response.length);
+
+                        var count1 = $("#lbFromApproveTransfer").text();
+                        var count2 = parseFloat($("#lbFromCheckTransfer").text());
+
+
+
+                        $("#lbCountAllFromTransfer").text(parseFloat(count1) + parseFloat(count2));
+
+                        CountToDeptCheckTransfer();
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+            function CountToDeptCheckTransfer() {
+                var result = "";
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "3",
+                    ToDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    //sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+                        var CountNo = 1;
+
+                        $("#lbToCheckTransfer").text(response.length);
+                        CountToDeptApproveTransfer();
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+            function CountToDeptApproveTransfer() {
+
+
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "4",
+                    ToDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    //sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+                        $("#lbToApproveTransfer").text(response.length);
+                        CountToDeptReceiveTransfer();
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+            function CountToDeptReceiveTransfer() {
+                var result = "";
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "5",
+                    ToDept: sessionStorage.DivCls
+                };
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    //sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+                        $("#lbToReceiveTransfer").text(response.length);
+
+                        var count = $("#lbToReceiveTransfer").text();
+                        var count1 = $("#lbToCheckTransfer").text();
+                        var count2 = $("#lbToApproveTransfer").text();
+                        $("#lbCountAllToTransfer").text(parseFloat(count) + parseFloat(count1) + parseFloat(count2));
+                        CountWaitPdeReceive();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+
+
+
+
+            function CountWaitPdeReceive() {
+                var result = "";
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "1",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json; charset=utf-8 ',
+                    },
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify("3"), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    //sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+
+                        $("#lbCountReceiveDeliverySlip").text(response.length);
+                        CountWaitPdeInspection();
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+            function CountWaitPdeInspection() {
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+                $.ajax({
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    data: JSON.stringify("4"), // ส่งข้อมูลแบบ JSON
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    //sync: false,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response) {
+
+                        $("#lbCountAcceptDeliverySlip").text(response.length);
+                        CountWaitPdeJ4Check();
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+
+                    }
+                });
+            }
+
+
+            function CountWaitPdeJ4Check() {
+
+                var checkApi = true;
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+                var jsonData = JSON.stringify("5,102");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    //  sync: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountJ4CheckDeliverySlip").text(response.length);
+                        CountWaitGmApprove();
+                        // $(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        if (error.status == "405") {
+                            alert(error.responseText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "404") {
+                            alert(error.statusText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "401") {
+                            alert(error.statusText);
+                            alert("Time out. Please logout and login again.");
+                        }
+                        checkApi = false;
+                        //$(':loading').loading('stop');
+                    }
+                });
+
+
+            }
+
+            function CountWaitGmApprove() {
+
+                var checkApi = true;
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+                var jsonData = JSON.stringify("2.2");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+
+                    url: URLAPI + "Process5/GetGMPDEApproveCostDif", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    //sync: false,
+                    data: jsonData,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                        $("#lbCountGMApproveDeliverySlip").text(response.length);
+                        CountWaitMgrApprove();
+                        //$(':loading').loading('stop');
+
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        if (error.status == "405") {
+                            alert(error.responseText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "404") {
+                            alert(error.statusText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "401") {
+                            alert(error.statusText);
+                            alert("Time out. Please logout and login again.");
+                        }
+                        checkApi = false;
+                        //$(':loading').loading('stop');
+                    }
+                });
+
+            }
+
+            function CountWaitMgrApprove() {
+
+                var checkApi = true;
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+                var jsonData = JSON.stringify("5.1");
+                getCookie('token');
+                checkToken(URLAPI);
+                $.ajax({
+
+                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + valAccess,
+                        'Content-Type': 'application/json',
+                    },
+                    dataType: "json",
+                    //  sync: false,
+                    data: jsonData,
+                    beforeSend: function () {
+
+                    },
+                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+
+                        $("#lbCountMgrApproveDeliverySlip").text(response.length);
+                        CountAllDeliverySlip();
+                    },
+                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                        if (error.status == "405") {
+                            alert(error.responseText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "404") {
+                            alert(error.statusText); // แสดง error message ใน console''
+
+                        }
+                        if (error.status == "401") {
+                            alert(error.statusText);
+                            alert("Time out. Please logout and login again.");
+                        }
+                        checkApi = false;
+                       // $(':loading').loading('stop');
+                    }
+                });
+
+            }
+
+            function CountAllDeliverySlip() {
+                $("#lbCountAllAcceptJobTDM").text(parseInt($("#lbCountAcceptJobTDMByGM").text()) + parseInt($("#lbCountAcceptJobTDMByMgr").text()) + parseInt($("#lbCountAcceptJobTDMByJ4").text()));
+                $("#lbCountAllDeliverySlip").text(parseInt($("#lbCountReceiveDeliverySlip").text())
+                    + parseInt($("#lbCountAcceptDeliverySlip").text())
+                    + parseInt($("#lbCountGMApproveDeliverySlip").text())
+                    + parseInt($("#lbCountJ4CheckDeliverySlip").text())
+                    + parseInt($("#lbCountMgrApproveDeliverySlip").text())
+                );
+            }
+
+
+            function CountOnProcessMaking() {
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "1",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Incoming/GetDataOnProcessMaking", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    sync: false,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response) {
+
+                        $("#lbCountOnProcessMarking").text(response.length);
+                        //$(':loading').loading('stop');
+                        CountWaitReceive();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountWaitReceive() {
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "1",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Incoming/GetDataWaitReceive", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    sync: false,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response) {
+
+                        $("#lbCountWaitReceive").text(response.length);
+                        CountDebugFinish();
+                        //$(':loading').loading('stop');
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountDebugFinish() {
+                var result = "";
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "1",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Incoming/GetDataDebugFinish", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    sync: false,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response) {
+
+                        $("#lbCountDebugFinish").text(response.length);
+                        CountWaitIssueDocument();
+                        //$(':loading').loading('stop');
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountWaitIssueDocument() {
+                var result = "";
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                const data = {
+                    StockId: "4",
+                    Times: "5",
+                    StatusTransfer: "1",
+                    FromDept: sessionStorage.DivCls
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: URLAPI + "Incoming/GetDataWaitIssueDocument", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                    contentType: "application/json; charset=utf-8", // ระบุ content type
+                    data: JSON.stringify(""), // ส่งข้อมูลแบบ JSON
+                    sync: false,
+                    beforeSend: function () {
+                        //$('body ').loading({
+                        //    theme: 'dark',
+                        //    message: 'Please wait...',
+                        //    start: true
+                        //});
+                    },
+                    success: function (response) {
+
+                        $("#lbCountWaitIssueDocument").text(response.length);
+                       // $(':loading').loading('stop');
+                        CountWaitJudement();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(errorThrown);
+                        //$(':loading').loading('stop');
+                    }
+                });
+            }
+            function CountWaitJudement() {
+                var data = {
+                    "controlNumber": "2",
+                    "createBy": sessionStorage.Empno,
+                    "currentStaus": "100",
+
+                };
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                fetch(URLAPI + 'Incoming/GetDataWaitJudement', {
+                    method: 'POST', // ระบุ Method เป็น POST
+                    headers: {
+                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                    },
+                    // body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(dataJson => {
+
+                        $("#lbCountWaitCheckDocument").text(dataJson.length);
+                        CountWaitSendToUser();
+                    })
+                    .catch(error => {
+                        console.error('GetDataWaitJudement:', error);
+                    });
+            }
+            function CountWaitSendToUser() {
+                var data = {
+                    "controlNumber": "2",
+                    "createBy": sessionStorage.Empno,
+                    "currentStaus": "100",
+
+                };
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                fetch(URLAPI + 'Incoming/GetDataWaitSendToUser', {
+                    method: 'POST', // ระบุ Method เป็น POST
+                    headers: {
+                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                    },
+                    body: JSON.stringify(""), // แปลง JavaScript object เป็น JSON string
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(dataJson => {
+
+                        $("#lbCountSendToUser").text(dataJson.length);
+                        var countAll = parseInt($("#lbCountSendToUser").text())
+                            + parseInt($("#lbCountOnProcessMarking").text())
+                            + parseInt($("#lbCountWaitReceive").text())
+                            + parseInt($("#lbCountDebugFinish").text())
+                            + parseInt($("#lbCountWaitIssueDocument").text())
+                            + parseInt($("#lbCountWaitCheckDocument").text());
+                        $("#lbCountAllIncoming").text(countAll);
+                    })
+                    .catch(error => {
+                        console.error('GetDataWaitSendToUser:', error);
+                    });
+            }
+
+
+            // Confirmation sheet
+            function CountWaitCheckConfirmationSheet() {
+                var data = {
+                    "controlNumber": "2",
+                    "approveNext": sessionStorage.Empno,
+                    "currentStaus": "1",
+
+                };
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
+                    method: 'POST', // ระบุ Method เป็น POST
+                    headers: {
+                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                    },
+                    body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(dataJson => {
+                        $("#lbCountWaitCheckConfirmationSheet").text(dataJson.length);
+                        CountWaitApproveConfirmationSheet();
+
+                        if (dataJson.length == 0) {
+
+                            var data = {
+                                "controlNumber": "2",
+                                "approveNext": "",
+                                "currentStaus": "1",
+
+                            };
+
+                            var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                            //URLAPI = "http://localhost:5246/";
+                            fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
+                                method: 'POST', // ระบุ Method เป็น POST
+                                headers: {
+                                    'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                                },
+                                body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                            })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error(`HTTP error! status: ${response.status}`);
+                                    }
+                                    return response.json();
+                                })
+                                .then(dataJson => {
+                                    $("#lbCountWaitCheckConfirmationSheet").text(dataJson.length);
+                                    CountWaitApproveConfirmationSheet();
+
+                                })
+                                .catch(error => {
+                                    console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                                });
+                        }
+
+                    })
+                    .catch(error => {
+                        console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                    });
+            }
+            function CountWaitApproveConfirmationSheet() {
+                var data = {
+                    "controlNumber": "2",
+                    "approveNext": "",
+                    "currentStaus": "2",
+
+                };
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
+                    method: 'POST', // ระบุ Method เป็น POST
+                    headers: {
+                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                    },
+                    body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(dataJson => {
+                        $("#lbCountWaitApproveConfirmationSheet").text(dataJson.length);
+                        CountReturnConfirmationSheet();
+                    })
+                    .catch(error => {
+                        console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                    });
+            }
+            function CountReturnConfirmationSheet() {
+                var data = {
+                    "controlNumber": "2",
+                    "createBy": sessionStorage.Empno,
+                    "currentStaus": "100",
+
+                };
+
+                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                //URLAPI = "http://localhost:5246/";
+                fetch(URLAPI + 'Incoming/GetDatReturnConfirmationSheet', {
+                    method: 'POST', // ระบุ Method เป็น POST
+                    headers: {
+                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                    },
+                    body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(dataJson => {
+                        $("#lbCountReturnConfirmationSheet").text(dataJson.length);
+                        var _return = parseInt($("#lbCountReturnConfirmationSheet").text());
+                        var _waitCheck = parseInt($("#lbCountWaitCheckConfirmationSheet").text());
+                        var _waitApprove = parseInt($("#lbCountWaitApproveConfirmationSheet").text());
+                        $("#lbCountAllConfirmationSheet").text(_return + _waitCheck + _waitApprove);
+                    })
+                    .catch(error => {
+                        console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                    });
+            }
+            function unselectRadioByName(name) {
+                const radios = document.getElementsByName(name);
+                radios.forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+            $(document).ready(function () {
+
+
+                //document.head.querySelectorAll('script').forEach(function (item, i) {
+                //    if (item.src.indexOf('$$REVISION$$') > 0) {
+                //        let src = item.src.replace('?$$REVISION$$', '');
+                //        let scriptElem = document.createElement('script');
+                //        scriptElem.type = "text/javascript";
+                //        scriptElem.src = src + '?v=' + fileVersion;
+                //        document.head.appendChild(scriptElem);
+                //        document.head.removeChild(item);
+                //    }
+                //})
+
+
+                if (sessionStorage.Empno == undefined) {
+                    $('#modalAccess').modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                }
+                else {
+                    CountAcceptJobTDMByJ4();
+                    CountAcceptJobTDMByMgr();
+                    CountAcceptJobTDMByGM();
+                    CountReceiveDeliverySlip();
+                    CountAcceptDeliverySlip();
+                    //CountPrepareIntra();
+
+                    CountFromDeptCheckTransfer();
+                    CountWaitPdeReceive();
+
+
+                    CountOnProcessMaking();
+                    CountWaitCheckConfirmationSheet();
+                    $("#lbWelcom").append(sessionStorage.Welcome);
+                    $("#imgPic").attr("src", sessionStorage.Picture);
+                }
+
+                $('body').on('click', '#btngotoLogin', function () {
+
+                    window.location = '../../View/Login.aspx';
+                });
+                $('body').on('click', '#btngotoTimeOut', function () {
+                    window.location = '../../View/Login.aspx';
+                });
+                $('body').on('click', '#Logout', function () {
+                    window.location = '../../View/Login.aspx';
+                });
+            });
+        </script>
+
+    </form>
+</body>
+</html>
