@@ -1,0 +1,177 @@
+﻿ 
+html {
+  font-family: sans-serif;
+  -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+}
+body {
+  background: #F1F3FA;
+}
+.thumbnail {
+    position: relative;
+}
+.image {
+        position: relative;
+        margin-bottom: 20px;
+       /*// width: 100%; 
+        color: white;*/
+       
+         
+    }
+.caption {
+    position: absolute;
+    top: 45%;
+    left: 0;
+    width: 100%;
+}
+
+ 
+.no-js #loader { display: none;  }
+.js #loader { display: block; position: absolute; left: 100px; top: 0; }
+.se-pre-con {
+	position: fixed;
+	left: 0px;
+	top: 0px;
+	width: 100%;
+	height: 100%;
+	z-index: 9999;
+	background: url(../loading/Preloader_2.gif) center no-repeat #fff;
+}
+ div.wrapper{
+    
+	float:none; /* important */
+	position:relative; /* important(so we can absolutely position the description div */
+    
+}
+div.description{
+	position:absolute; /* absolute position (so we can position it where we want)*/
+	bottom:3px; /* position will be on bottom */
+	left:0px;
+	width:100%;
+	/* styling bellow */
+	background-color:black;
+	color:white;
+	opacity:0.6; /* transparency */
+	filter:alpha(opacity=60); /* IE transparency */
+}
+div.descriptionTop{
+	position:absolute; /* absolute position (so we can position it where we want)*/
+	top:3px; /* position will be on bottom */
+	left:0px;
+	width:100%;
+	/* styling bellow */
+	background-color:black;
+	color:white;
+	opacity:1; /* transparency */
+	filter:alpha(opacity=50); /* IE transparency */
+}
+p.description_content{
+	padding:10px;
+	margin:0px;
+	font-size: 12px;
+    font-weight:bold;
+}
+
+/* Profile container */
+.profile {
+  margin: 20px 0;
+}
+
+/* Profile sidebar */
+.profile-sidebar {
+  padding: 20px 0 10px 0;
+  background: #fff;
+}
+
+
+.profile-userpic img {
+  float: none;
+  margin: 0 auto;
+  /*-webkit-border-radius: 10% !important;
+  -moz-border-radius: 10% !important;
+  border-radius: 10% !important;*/
+}
+
+.profile-usertitle {
+  text-align: center;
+  margin-top: 20px;
+ 
+}
+
+.profile-usertitle-name {
+ color:black;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.profile-usertitle-job {
+  text-transform: uppercase;
+  color:black;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.profile-userbuttons {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.profile-userbuttons .btn {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 15px;
+  margin-right: 5px;
+}
+
+.profile-userbuttons .btn:last-child {
+  margin-right: 0px;
+}
+    
+.profile-usermenu {
+  margin-top: 30px;
+}
+
+.profile-usermenu ul li {
+  border-bottom: 1px solid #f0f4f7;
+}
+
+.profile-usermenu ul li:last-child {
+  border-bottom: none;
+}
+
+.profile-usermenu ul li a {
+  color: #93a3b5;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.profile-usermenu ul li a i {
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.profile-usermenu ul li a:hover {
+  background-color: #fafcfd;
+  color: #5b9bd1;
+}
+
+.profile-usermenu ul li.active {
+  border-bottom: none;
+}
+
+.profile-usermenu ul li.active a {
+  color: #5b9bd1;
+  background-color: #f6f9fb;
+  border-left: 2px solid #5b9bd1;
+  margin-left: -2px;
+}
+
+/* Profile Content */
+.profile-content {
+  padding: 20px;
+  background: #fff;
+  min-height: 460px;
+}

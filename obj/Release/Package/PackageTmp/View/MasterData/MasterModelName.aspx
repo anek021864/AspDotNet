@@ -1,0 +1,622 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/View/Site1.Master" AutoEventWireup="true" CodeBehind="MasterModelName.aspx.cs" Inherits="JIGCTRLONLINE_PHASE2_NEW.View.MasterData.MasterModelName" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <link href="../../vendor/animate/animate.css" rel="stylesheet" />
+    <link href="../../content/toastr.css" rel="stylesheet" />
+    <link href="../../vendor/bootstrap/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="../../jsgrid-1.5.3/jsgrid-1.5.3/css/jsgrid.css" rel="stylesheet" />
+    <link href="../../jsgrid-1.5.3/jsgrid-1.5.3/css/theme.css" rel="stylesheet" />
+    <script src="../../Scripts/jquery-3.3.1.min.js"></script>
+    <link href="../../css/sweetalert.css" rel="stylesheet" />
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/external/qunit/qunit-1.10.0.js"></script>
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.js"></script>
+    <script src="../../jsgrid-1.5.3/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+    <script src="../../Scripts/toastr.min.js"></script>
+    <script src="../../Scripts/toastr.js"></script>
+    <script src="../../Scripts/numeral.min.js"></script>
+    <script src="../../Scripts/moment-with-locales.min.js"></script>
+    <script src="../../vendor/bootstrap/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../../Scripts/sweetalert.js"></script>
+    <link href="../../css/sweetalert.css" rel="stylesheet" />
+    <link href="../../css/Popup.css" rel="stylesheet" />
+    <script type="text/javascript" charset="utf-8">
+        var Search = [];
+        var infoPage;
+        var pageLength;
+        function CheckInput() {
+
+            if ($("#txtAddModelID").val() == "") {
+                $("#txtAddModelID").focus();
+                toastr.error("กรุณาป้อน Model ID!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+            if ($("#txtAddModelName").val() == "") {
+                $("#txtAddModelName").focus();
+                toastr.error("กรุณาป้อน Model Name!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                    "closeButton": false,
+                    "debug": false,
+                    "newestOnTop": false,
+                    "progressBar": true,
+                    "positionClass": "toast-top-left",
+                    "preventDuplicates": false,
+                    "onclick": null,
+                    "showDuration": "300",
+                    "hideDuration": "1000",
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+
+                });
+                return false;
+            }
+
+            if (!confirm("Are you sure!!!")) {
+                return false;
+            }
+            return true;
+
+        }
+        function bindData() {
+            $.ajax({
+                type: "POST",
+                url: "MasterModelName.aspx/AjaxGetDataModel",
+                contentType: "application/json; charset=utf-8",
+                sync: false,
+                dataType: "json",
+                beforeSend: function () {
+                    $('body ').loading({
+                        theme: 'dark',
+                        message: 'Please wait...',
+                        start: true
+                    });
+                },
+                success: function (response) {
+                    var CountNo = 1;
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+
+                    var table = $('#example').DataTable({
+
+                        deferRender: true,
+                        dom:
+                            "<'row'<'col-sm-4'l><'col-sm-2'><'col-sm-2'><'col-sm-4'Bf>>" +
+                            "<'row'<'col-sm-12'tr>>" +
+                            "<'row'<'col-sm-6'i><'col-sm-6'p>>",
+                        buttons: [{
+                            extend: 'excelHtml5',
+                            title: 'List_HDD_PC',
+                            exportOptions: {
+                                columns: ':not(.notexport)'
+                            }
+                        }],
+                        data: _data,
+                        columns: [
+                            {
+                                "data": "id",
+                                render: function (data, type, row, meta) {
+                                    return meta.row + meta.settings._iDisplayStart + 1;
+                                }
+                            },
+                            { "data": "MODEL_ID" },
+                            { "data": "MODEL_NAME" },
+
+                            {
+                                "targets": 0,
+                                "data": function (row, type, val, meta) {
+                                    return "<button type='button' class='btn btn-primary btn-xs'  onclick='EditModel(" + '"' + row.MODEL_ID + '"' + "," + '"' + row.MODEL_NAME + '"' + ");'   ><i class='fa fa-edit'></i> แก้ไข</button>";
+                                }
+                            },
+
+                            {
+                                "targets": 0,
+                                "data": function (row, type, val, meta) {
+                                    return "<button type='button' class='btn btn-danger btn-xs'  onclick='DeleteModel(" + '"' + row.MODEL_ID + '"' + ");'   ><i class='fa fa-trash'></i> ลบ</button>";
+                                }
+                            },
+                        ]
+                    });
+                    $('#example thead tr:eq(0) th').each(function (i) {
+                        var title = $(this).text();
+                        $(this).html('<div><input type="text" placeholder="' + title + '" style="width:100%;font-size:13px" class="form-control input-sm" /></div>');
+
+                        $('input', this).on('keyup change', function () {
+                            if (table.column(i).search() !== this.value) {
+                                table
+                                    .column(i)
+                                    .search(this.value)
+                                    .draw();
+                                Search[i] = this.value;
+                            }
+                        });
+                    });
+
+                    $(':loading').loading('stop');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert(errorThrown);
+                    $(':loading').loading('stop');
+                }
+            });
+        }
+        function bindDataReload() {
+            $.ajax({
+                type: "POST",
+                url: "MasterModelName.aspx/AjaxGetDataModel",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                beforeSend: function () {
+                    $('body ').loading({
+                        theme: 'dark',
+                        message: 'Please wait...',
+                        start: true
+                    });
+                },
+                success: function (response) {
+                    var CountNo = 1;
+                    _data = response.d;
+                    _data = $.parseJSON(_data);
+                    var table = $('#example').DataTable();
+                    var info = table.page.info();
+                    var table = $('#example').DataTable({
+                        responsive: true,
+                        destroy: true,
+                        deferRender: true,
+                        dom:
+                            "<'row'<'col-sm-4'l><'col-sm-2'><'col-sm-2'><'col-sm-4'Bf>>" +
+                            "<'row'<'col-sm-12'tr>>" +
+                            "<'row'<'col-sm-6'i><'col-sm-6'p>>",
+                        buttons: [{
+                            extend: 'excelHtml5',
+                            title: 'List_HDD_PC',
+                            exportOptions: {
+                                columns: ':not(.notexport)'
+                            }
+                        }],
+                        data: _data,
+                        columns: [
+                            {
+                                "data": "id",
+                                render: function (data, type, row, meta) {
+                                    return meta.row + meta.settings._iDisplayStart + 1;
+                                }
+                            },
+                            { "data": "MODEL_ID" },
+                            { "data": "MODEL_NAME" },
+
+                            {
+                                "targets": 0,
+                                "data": function (row, type, val, meta) {
+                                    return "<button type='button' class='btn btn-primary btn-xs'  onclick='EditModel(" + '"' + row.MODEL_ID + '"' + "," + '"' + row.MODEL_NAME + '"' + ");'   ><i class='fa fa-edit'></i> แก้ไข</button>";
+                                }
+                            },
+
+                            {
+                                "targets": 0,
+                                "data": function (row, type, val, meta) {
+                                    return "<button type='button' class='btn btn-danger btn-xs'  onclick='DeleteModel(" + '"' + row.MODEL_ID + '"' + ");'   ><i class='fa fa-trash'></i> ลบ</button>";
+                                }
+                            },
+                        ]
+                    });
+                    infoPage = table.page.info();
+                    $('#example thead tr:eq(0) th').each(function (i) {
+                        var title = $(this).text();
+                        if (Search[i] == undefined) {
+                            Search[i] = "";
+                        }
+                        $(this).html('<div><input type="text" placeholder="' + title + '" value = "' + Search[i] + '"  style="width:100%;font-size:13px" class="form-control input-sm" /></div>');
+
+                        $('input', this).on('keyup change', function () {
+                            if (table.column(i).search() !== this.value) {
+                                table
+                                    .column(i)
+                                    .search(this.value)
+                                    .draw();
+                                Search[i] = this.value;
+                            }
+                        });
+
+                        if (i > Search.length - 1) {
+                            //$(this).html('<div><input type="text" id="' + title + '" placeholder="' + title + '" value="' + " " + '"  style="width:100%" class="form-control input-sm" /></div>');
+                        }
+                        else {
+                            // $(this).html('<div><input type="text" id="' + title + '" placeholder="' + title + '" value="' + Search[i] + '"  style="width:100%" class="form-control input-sm" /></div>');
+
+                            if (table.column(i).search() !== this.value) {
+                                table
+                                    .column(i)
+                                    .search(Search[i])
+                                    .draw();
+
+
+                            }
+                        }
+
+                        table.page(info.page).draw('page');
+
+                    });
+                    $(':loading').loading('stop');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert(errorThrown);
+                    $(':loading').loading('stop');
+                }
+            });
+        }
+        function EditModel(ModelID, ModelName) {
+
+            $("#modalEditModel").modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+
+
+            $("#txtEditModelID").val(ModelID);
+            $("#txtEditModelName").val(ModelName);
+          //  bindDataReload();
+        }
+        function DeleteModel(ModelID) {
+            if (!confirm("Are you sure!!!")) {
+                return false;
+            }
+            $.ajax({
+                type: "POST",
+                url: "MasterModelName.aspx/AjaxDeleteDataModel",
+                data: '{ModelID: "' + ModelID + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                sync: false,
+                beforeSend: function () {
+                    $("#modalMsgLoading").modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                },
+                success: function (response) {
+                    _data = response.d;
+                    if (_data == "true") {
+                        swal.fire({
+                            title: "System notification message",
+                            text: "Successfully",
+                            icon: "success",
+                            dangerMode: true,
+                            confirmButtonClass: "btn-success",
+                            confirmButtonText: "OK",
+                            customClass: {
+                                popup: 'my-custom-popup-class',
+                                title: 'my-custom-title-class',
+                                htmlContainer: 'my-custom-content-class'
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                bindDataReload();
+                            }
+                        }); 
+                    }
+                    else {
+                        toastr.error(_data + "กรุณาลองใหม่อีกครั้ง หรือติดต่อ Admin!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                            "closeButton": false,
+                            "debug": false,
+                            "newestOnTop": false,
+                            "progressBar": true,
+                            "positionClass": "toast-top-left",
+                            "preventDuplicates": false,
+                            "onclick": null,
+                            "showDuration": "300",
+                            "hideDuration": "1000",
+                            "timeOut": "3000",
+                            "extendedTimeOut": "1000",
+                            "showEasing": "swing",
+                            "hideEasing": "linear",
+                            "showMethod": "fadeIn",
+                            "hideMethod": "fadeOut"
+
+                        });
+                    }
+
+
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+           // bindDataReload();
+        }
+        $(document).ready(function () {
+            bindData();
+            if (sessionStorage.Brand != "Admin") {
+                $('#modalAccess').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            }
+
+            $('body').on('click', '#btnShowModalAddModel', function () {
+                $("#modalAddModel").modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            });
+
+            $('body').on('click', '#btnAdd', function () {
+                if (CheckInput()) {
+                    var tempData = {};
+
+                    $.ajax({
+                        type: "POST",
+                        url: "MasterModelName.aspx/AjaxSetDataModel",
+                        data: '{ModelID: "' + $("#txtAddModelID").val() + '",ModelName: "' + $("#txtAddModelName").val() + '"}',
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        sync: false,
+                        beforeSend: function () {
+                            $("#modalMsgLoading").modal({
+                                backdrop: 'static',
+                                keyboard: false
+                            });
+                            //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                        },
+                        success: function (response) {
+                            _data = response.d;
+                            if (_data == "true") {
+                                $("#modalAddModel").modal('toggle');
+                                swal.fire({
+                                    title: "System notification message",
+                                    text: "Successfully",
+                                    icon: "success",
+                                    dangerMode: true,
+                                    confirmButtonClass: "btn-success",
+                                    confirmButtonText: "OK",
+                                    customClass: {
+                                        popup: 'my-custom-popup-class',
+                                        title: 'my-custom-title-class',
+                                        htmlContainer: 'my-custom-content-class'
+                                    }
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        bindDataReload();
+                                    }
+                                });
+                            }
+                            else {
+                                toastr.error(_data + "กรุณาลองใหม่อีกครั้ง หรือติดต่อ Admin!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                                    "closeButton": false,
+                                    "debug": false,
+                                    "newestOnTop": false,
+                                    "progressBar": true,
+                                    "positionClass": "toast-top-left",
+                                    "preventDuplicates": false,
+                                    "onclick": null,
+                                    "showDuration": "300",
+                                    "hideDuration": "1000",
+                                    "timeOut": "3000",
+                                    "extendedTimeOut": "1000",
+                                    "showEasing": "swing",
+                                    "hideEasing": "linear",
+                                    "showMethod": "fadeIn",
+                                    "hideMethod": "fadeOut"
+
+                                });
+                            }
+
+
+
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                        }
+                    });
+                }
+            });
+
+            $('body').on('click', '#btnEdit', function () {
+
+
+                if (!confirm("Are you sure!!!")) {
+                    return false;
+                }
+                $.ajax({
+                    type: "POST",
+                    url: "MasterModelName.aspx/AjaxUpdateDataModel",
+                    data: '{ModelID: "' + $("#txtEditModelID").val() + '",ModelName: "' + $("#txtEditModelName").val() + '"}',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    sync: false,
+                    beforeSend: function () {
+                        $("#modalMsgLoading").modal({
+                            backdrop: 'static',
+                            keyboard: false
+                        });
+                        //  obj.innerHTML = " <div  style='width:100%;text-align:center;height:500px; color:#8b0707;font-weight:bold'><img src='../../images/loading/Preloader_1.gif'  /><br>Loading</div> ";
+                    },
+                    success: function (response) {
+                        _data = response.d;
+                        if (_data == "true") {
+                            $("#modalEditModel").modal('toggle');
+                            swal.fire({
+                                title: "System notification message",
+                                text: "Successfully",
+                                icon: "success",
+                                dangerMode: true,
+                                confirmButtonClass: "btn-success",
+                                confirmButtonText: "OK",
+                                customClass: {
+                                    popup: 'my-custom-popup-class',
+                                    title: 'my-custom-title-class',
+                                    htmlContainer: 'my-custom-content-class'
+                                }
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    bindDataReload();
+                                }
+                            });
+
+                            
+                        }
+                        else {
+                            toastr.error(_data + "กรุณาลองใหม่อีกครั้ง หรือติดต่อ Admin!!!", "ข้อความแจ้งเตือนจากระบบ", {
+                                "closeButton": false,
+                                "debug": false,
+                                "newestOnTop": false,
+                                "progressBar": true,
+                                "positionClass": "toast-top-left",
+                                "preventDuplicates": false,
+                                "onclick": null,
+                                "showDuration": "300",
+                                "hideDuration": "1000",
+                                "timeOut": "3000",
+                                "extendedTimeOut": "1000",
+                                "showEasing": "swing",
+                                "hideEasing": "linear",
+                                "showMethod": "fadeIn",
+                                "hideMethod": "fadeOut"
+
+                            });
+                        }
+
+
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+
+            });
+        });
+    </script>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <br />
+    <div style="width: 80%">
+
+
+        <button type="button" id="btnShowModalAddModel" class="btn btn-primary"><i class="fa fa-plus-circle"></i>ต้องการเพิ่ม Model Click</button>
+        <br />
+        <br />
+        <table id="example" class="table table-striped table-bordered" style="font-size: 12px; width: 100%">
+            <thead>
+                <tr>
+                    <th style="width: 3%">#</th>
+                    <th style="width: 20%">ModelID<i class="fa fa-sort"></i></th>
+                    <th>Model Name</th>
+                    <th style="width: 5%"></th>
+                    <th style="width: 5%"></th>
+                </tr>
+                <tr id="tbl_header1">
+                    <th style="width: 3%">#</th>
+                    <th style="width: 20%">ModelID<i class="fa fa-sort"></i></th>
+                    <th>Model Name</th>
+                    <th style="width: 5%"></th>
+                    <th style="width: 5%"></th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+    <div id="modalAddModel" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="button" id="btnAdd" class="btn btn-primary">เพิ่ม Model</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="modal-content">
+
+                        <div class="modal-body">
+                            <div class="form-horizontal ">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-2 control-label">Model ID :</label>
+                                    <div class="col-sm-10">
+                                        <input id="txtAddModelID" type="text" class="form-control" />
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-2 control-label">Model Name :</label>
+                                    <div class="col-sm-10">
+                                        <input id="txtAddModelName" type="text" class="form-control" />
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="modalEditModel" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="button" id="btnEdit" class="btn btn-primary">แก้ไข Model</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="modal-content">
+
+                        <div class="modal-body">
+                            <div class="form-horizontal ">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-2 control-label">Pay WC :</label>
+                                    <div class="col-sm-10">
+                                        <input id="txtEditModelID" type="text" class="form-control" readonly />
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-2 control-label">Pay Name :</label>
+                                    <div class="col-sm-10">
+                                        <input id="txtEditModelName" type="text" class="form-control" />
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+</asp:Content>
