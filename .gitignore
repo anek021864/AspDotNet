@@ -1,17 +1,18 @@
 # [Bb]in/
 # [Oo]bj/
-FileCPQ/
-FileCRNS/
-FileDesignReview/
-FileDesignSpecSheet/
-FileDrawing/
-FileEstCost/
-FileExport/
-FileInspection/
-FilePicture/
-FileReqSpecSheet/
-FileRNE/
-FileTemplete/
-Format/
-RepairHistory/
-TempFile/
+# FileCPQ/*.pdf
+# FileCRNS/*.pdf
+# FileDesignReview/*.pdf
+# FileDesignSpecSheet/*.pdf
+# FileDrawing/*.pdf
+# FileEstCost/*.pdf
+# FileExport/*.pdf
+# FileInspection/*.pdf
+# FilePicture/*.pdf
+# FileReqSpecSheet/*.pdf
+# FileRNE/*.pdf
+# FileTemplete/*.pdf
+# Format/*.pdf
+# RepairHistory/*.pdf
+# TempFile/*.pdf
+content/**/*.pdf
