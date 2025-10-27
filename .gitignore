@@ -16,3 +16,5 @@
 # RepairHistory/*.pdf
 # TempFile/*.pdf
 content/**/*.pdf
+content/**/*.jpg
+content/**/*.png
