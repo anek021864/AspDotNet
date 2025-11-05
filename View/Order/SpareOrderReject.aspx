@@ -18,6 +18,7 @@
     <script src="../../vendor/bootstrap/js/bootstrap-datetimepicker.min.js"></script>
     <script src="../../Scripts/sweetalert.js"></script>
     <link href="../../css/sweetalert.css" rel="stylesheet" />
+
     <script> 
         function checkBG() {
             if ($("#txtSubledger").val() == "001000") {
@@ -107,7 +108,6 @@
 
             return true;
         }
-
         function isNumberKeyQty(evt) {
             var charCode = (evt.which) ? evt.which : evt.keyCode;
             if (charCode > 31
@@ -233,7 +233,6 @@
                 }
             });
         }
-
         function setCurrency() {
 
             $("#DDLCurrency").empty();
@@ -656,7 +655,6 @@
 
 
         }
-
         function getDataRegisterJig() {
             var _data;
             $.ajax({
@@ -1444,8 +1442,6 @@
                 }
             });
         }
-
-
         function bindDataNoRefreh() {
             $.ajax({
                 type: "POST",
@@ -1668,8 +1664,260 @@
                 bindDataNoRefreh();
             }
         }
-       
-        var CountNo = 0;
+        var table;
+        var isNotModifyClicked = false;
+        function test(index, id) {
+            isNotModifyClicked = true; // ตั้งค่า flag เป็น true
+            table = $('#tbChoose').DataTable();
+            var remark = $("#" + id).val();
+            if (remark == "") {
+                alert("Please input remark !!!!");
+                return false;
+            }
+            else {
+
+                remark += " by " + sessionStorage.Welcome;
+                $.ajax({
+                    type: "POST",
+                    url: "ModifyOrder.aspx/AjaxSetNotModify",
+                    data: '{StockID: "' + id + '",Remark: "' + remark + '"}',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    async: false,
+                    success: function (response) {
+                        _data = response.d;
+
+                        // ระงับการทำงานของ selectCallback ชั่วคราว
+                        table.off('select.dt.dtCheckboxes');
+
+                        table.rows().nodes().each(function (node, index) {
+                            const rowData = table.row(node).data();
+                            if (rowData && rowData.STOCK_ID === id) {
+                                // ไม่ต้องใช้ .deselect() อีกต่อไป
+                                table.row(node).remove();
+                            }
+                        });
+
+                        // วาดตารางใหม่
+                        table.draw();
+
+                        // เปิดใช้งาน selectCallback กลับมา
+                        table.on('select.dt.dtCheckboxes', function (e, dt, type, indexes) {
+                            // โค้ด selectCallback เดิมของคุณ
+
+                            // ดึงข้อมูลแถวจาก indexes
+                            var nodes = dt.rows(indexes).nodes();
+                            var selected = $(nodes[0]).find('input[type="checkbox"]').prop('checked');
+
+                            // ...โค้ดทั้งหมดใน selectCallback เดิมของคุณ
+                        });
+
+                        isNotModifyClicked = false; // ตั้งค่า flag กลับเป็น false
+
+
+
+
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+
+
+
+
+
+            }
+
+        }
+        async function bindDataFirstJig(JigCode) {
+            var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+            //URLAPI = "http://localhost:5246/";
+            try {
+                const response = await fetch(URLAPI + 'PR/GetDataFirstJig/' + JigCode);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const dataJson = await response.json();
+
+
+                const firstRow = dataJson.length > 0 ? [dataJson[0]] : [];
+
+                // ✅ รอให้ getCurrency ทำงานเสร็จก่อน
+
+                var pCurrencyActual = dataJson[0].currencyActual || "THB";
+                var pActucPrice = dataJson[0].actucPrice || 0;
+                actualPrice = await getCurrency(pCurrencyActual, pActucPrice);
+
+                // ✅ ค่อยทำ DataTable หลังจากได้ actualPrice แล้ว
+                var tbWaitCheck = $('#tbMainJig').DataTable({
+                    responsive: true,
+                    orderable: false,
+                    destroy: true,
+                    autoWidth: false,
+                    deferRender: true,
+                    stateSave: true,
+                    dom:
+                        "<'row'<'col-sm-4'><'col-sm-2'><'col-sm-2'><'col-sm-4'>>" +
+                        "<'row'<'col-sm-12'tr>>" +
+                        "<'row'<'col-sm-6'><'col-sm-6'>>",
+                    buttons: [{
+                        extend: 'excelHtml5',
+                        title: 'OnProcess-list',
+                    }],
+                    data: firstRow,
+                    columns: [
+                        { "data": row => row.stockId },
+                        { "data": row => row.jigName },
+                        { "data": row => row.jigCode },
+                        { "data": row => row.use },
+                        { "data": row => row.fixassetOfficial },
+                        { "data": row => row.fixassetTemp },
+                        { "data": row => row.prnumber },
+                        { "data": row => row.actucPrice },
+                        { "data": row => row.currencyActual },
+                    ]
+                });
+
+                // ✅ เช็ค actualPrice หลังจากได้ค่าแล้ว
+
+
+
+                if (actualPrice >= 20000) {
+
+                    var fixassetOfficial = dataJson[0].fixassetOfficial || "";
+                    if (fixassetOfficial.length > 4) {
+                        //ตัวแรก มากกว่า 20000 และ ลงทะเบียนแล้ว
+                        $("#lbStatus").text("Registering the fixed asset is a success.")
+                        $("#lbStatus").css("color", "green");
+                        $("#hdnStatusRegister").val("yes");
+                        if (parseFloat($("#txtPrice").val()) >= 20) {
+                            $("#txtSubledger").val("001000");
+                            checkBG();
+                        }
+                        else {
+                            $("#txtSubledger").val("307800");
+                        }
+
+
+                    }
+                    else {
+                        //ตัวที่สอง น้อยกว่า 20000 และ ไม่ได้ลงทะเบียน
+                        $("#lbStatus").text("Does not register the fixed asset")
+                        $("#lbStatus").css("color", "red");
+                        $("#hdnStatusRegister").val("no");
+                        $("#txtSubledger").val("001000");
+
+                    }
+                    $("#hdnStatusModify").val("yes");
+                    $("#hdnStstusFixed").val("yes");
+                }
+                else if (actualPrice > 0 && actualPrice < 20000) {
+                    $("#lbStatus").text("No registration required.")
+                    $("#lbStatus").css("color", "blue");
+
+                    $("#hdnStatusRegister").val("not");
+                    $("#hdnStstusFixed").val("no");
+                    $("#hdnStatusModify").val("yes");
+                }
+                else {
+                    var fixassetOfficial = dataJson[0].fixassetOfficial || "";
+                    if (fixassetOfficial.length > 4) {
+                        $("#lbStatus").text("Registering the fixed asset is a success.")
+                        $("#lbStatus").css("color", "green");
+                        $("#hdnStatusRegister").val("yes");
+                        if (parseFloat($("#txtPrice").val()) >= 20) {
+                            $("#txtSubledger").val("001000");
+                        }
+                        else {
+                            $("#txtSubledger").val("307800");
+                        }
+                    }
+                    else {
+                        $("#lbStatus").text("Does not modify the fixed asset")
+                        $("#lbStatus").css("color", "red");
+
+                        $("#hdnStatusRegister").val("not");
+                        $("#hdnStstusFixed").val("no");
+                        $("#hdnStatusModify").val("no");
+                    }
+
+                }
+
+
+            } catch (error) {
+                alert("ไม่สามารถเชื่อมต่อ API " + URLAPI + 'PR/GetDataFirstJig/' + JigCode + " ได้ :" + error);
+            }
+        }
+        async function setActualPrice(type, statusRegister, fixed) {
+
+            try {
+
+                actualPrice = await getCurrency($("#DDLCurrency").val(), parseFloat($("#txtPrice").val()));
+                // setSubledger(type, actualPrice, statusRegister, fixed);
+
+            } catch (err) {
+                console.log(err)
+            }
+        }
+        let actualPrice = 0;
+        async function getCurrency(currency, _actualPrice) {
+            var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+            //URLAPI = "http://localhost:5246/";
+
+            try {
+                const response = await fetch(URLAPI + 'PR/GetCurrency/' + currency);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const dataJson = await response.json();
+                const exchange = parseFloat(dataJson.exchangeRate);
+
+                if (dataJson.currency === "THB") {
+                    actualPrice = parseFloat(_actualPrice) * exchange * 1000;
+                }
+                else if (dataJson.currency === "USD") {
+                    actualPrice = parseFloat(_actualPrice) * exchange;
+
+                } else if (dataJson.currency === "JPY") {
+                    actualPrice = parseFloat(_actualPrice) / exchange;
+                }
+
+                return actualPrice;
+
+            } catch (error) {
+                console.error("ไม่สามารถเชื่อมต่อ API ได้ : " + error);
+                return null;
+            }
+        }
+        async function improveFixedAsset(imporve) {
+            var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+            //URLAPI = "http://localhost:5246/";
+
+            try {
+                const response = await fetch(URLAPI + 'PR/SpareImproveFixedAsset', {
+
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(imporve)
+
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const dataJson = await response.json();
+
+
+            } catch (error) {
+                console.error("ไม่สามารถเชื่อมต่อ API ได้ : " + error);
+                return null;
+            }
+        }
         $(document).ready(function () {
             bindData();
             $("#txtSubledger").prop('disabled', true);
@@ -1683,68 +1931,7 @@
                 if ($("#DDLCurrency").val() == "THB") {
                     $("#DDLOrderBy").attr("disabled", true);
                 }
-                //if (parseFloat($("#txtPrice").val()) <= 19.99) {
-                //    if (supType == "MOD_REPAIR") {
-
-                //    }
-                //    else {
-                //        if ($("#DDLCurrency").val() == "THB") {
-                //            $("#txtCountry").val("THAI");
-                //            if (parseFloat($("#txtPrice").val()) >= 20) {
-                //                $("#txtSubledger").val("001000");
-                //                $("#ddlPay").val("5100");
-
-                //            }
-                //            else if (parseFloat($("#txtPrice").val()) >= 0.001 && parseFloat($("#txtPrice").val()) <= 1.999) {
-                //                $("#txtSubledger").val("103000");
-                //                $("#ddlPay").val("0");
-                //            }
-                //            else if (parseFloat($("#txtPrice").val()) >= 2 && parseFloat($("#txtPrice").val()) <= 19.999) {
-                //                $("#txtSubledger").val("104010");
-                //                $("#ddlPay").val("0");
-                //            }
-
-                //        }
-                //        else if ($("#DDLCurrency").val() == "USD") {
-                //            var EXCHANGE_RATE = setExchaneRate($("#DDLCurrency").val());
-                //            $("#txtCountry").val("USD");
-                //            if (parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) >= 20000) {
-                //                $("#txtSubledger").val("001000");
-                //                $("#ddlPay").val("5100");
-                //            }
-                //            else if (parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) >= 2000 && parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) <= 19999) {
-                //                $("#txtSubledger").val("104010");
-                //                $("#ddlPay").val("0");
-                //            }
-                //            else if (parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) >= 1 && parseFloat($("#txtPrice").val()) * parseFloat(EXCHANGE_RATE) <= 1999) {
-                //                $("#txtSubledger").val("103000");
-                //                $("#ddlPay").val("0");
-                //            }
-
-                //        }
-                //        else if ($("#DDLCurrency").val() == "JPY") {
-                //            $("#txtCountry").val("JPY");
-                //            var EXCHANGE_RATE = setExchaneRate($("#DDLCurrency").val());
-                //            if (parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) >= 20000) {
-                //                $("#txtSubledger").val("001000");
-                //                $("#ddlPay").val("5100");
-                //            }
-                //            else if (parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) >= 2000 && parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) <= 19999) {
-                //                $("#txtSubledger").val("104010");
-                //                $("#ddlPay").val("0");
-                //            }
-                //            else if (parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) >= 1 && parseFloat($("#txtPrice").val()) / parseFloat(EXCHANGE_RATE) <= 1999) {
-                //                $("#txtSubledger").val("103000");
-                //                $("#ddlPay").val("0");
-                //            }
-                //        }
-                //    }
-                //}
-                //else {
-                //    $("#DDLCurrency").val("0");
-                //    alert("ราคาต้องไม่เกิน 20 KTHB ครับ !!!!!!!!!!!!!!!!!!!!!!");
-                //    $("#txtPrice").val("");
-                //}
+              
 
 
 
@@ -1762,7 +1949,6 @@
                     $("#txtRemark").val(currentText);
                 }
             });
-
             $(function () {
                 $("#txtDelDate").datetimepicker({ format: 'YYYY-MM-DD' });
                 $("#txtDebugDate").datetimepicker({ format: 'YYYY-MM-DD' });
@@ -1772,7 +1958,6 @@
                 $("#modalEditSubledger").modal();
                 $("#modalDetailOrder").modal('toggle');
             });
-
             $('body').on('click', '#btnCheckJ4', function () {
 
                 $.ajax({
@@ -1828,8 +2013,6 @@
 
                 });
             });
-
-
             $('body').on('click', '#lbtnOrder', function () {
                 if (!ValidFrom()) {
                     return false;
@@ -1979,6 +2162,559 @@
                     }
                 }
             });
+            $('body').on('click', '#btnChoose', function () {
+
+                if ($("#txtPrice").val() == "") {
+                    $("#txtPrice").focus();
+                    alert("Please input price.");
+                    return false;
+                }
+                if ($("#DDLCurrency").val() == "0") {
+                    alert("Please select currency.");
+                    $("#DDLCurrency").focus();
+                    return false;
+                }
+
+                $("#modalDetailOrder").modal('toggle');
+                Swal.fire({
+                    title: "Please input the jig code to select.  ",
+                    input: "text",
+                    inputAttributes: {
+                        autocapitalize: "off"
+                    },
+                    //showCancelButton: true,
+                    confirmButtonText: "Submit",
+                    showLoaderOnConfirm: true,
+                    customClass: {
+                        popup: 'my-custom-popup-class',
+                        title: 'my-custom-title-class',
+                        htmlContainer: 'my-custom-content-class'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+
+                        //ต้องมีหลาย สกุลเงินด้วย
+
+
+                        // bindDataFirstJig(result.value);
+                        selectedDept = [];
+                        $.ajax({
+                            type: "POST",
+                            url: "InhouseOrder.aspx/AjaxGetIDSpare",
+                            data: '{column: "' + "JIG_CODE" + '",jigcode: "' + result.value + '"}',
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+                            async: false,
+                            success: function (response) {
+                                _data = response.d;
+                                _data = $.parseJSON(_data);
+                                //for (i = 0; i < _data.length; i++) {
+                                //    var tempData = {};
+
+                                //    $.extend(tempData, {
+                                //        STOCK_ID: (_data[i]["STOCK_ID"]),
+                                //        ORDER_ID: ($("#txtOrderID").html()),
+
+                                //    });
+                                //    data1.push(tempData);
+                                //}
+
+                                table = $('#tbChoose').DataTable({
+                                    responsive: true,
+                                    orderable: false,
+                                    destroy: true,
+                                    autoWidth: false,
+                                    deferRender: true,
+                                    pageLength: -1,
+                                    dom:
+                                        "<'row'<'col-sm-4'<'toolbar'>><'col-sm-2'><'col-sm-2'><'col-sm-4'f>>" +
+                                        "<'row'<'col-sm-12'tr>>" +
+                                        "<'row'<'col-sm-6'i><'col-sm-6'p>>",
+                                    // "dom": '<"toolbar">rtip',
+                                    data: _data,
+                                    'columnDefs': [
+                                        {
+                                            'targets': 0,
+                                            'checkboxes': {
+                                                'selectRow': true,
+                                                'selectAll': false,
+                                                select: { // <--- ตรวจสอบให้แน่ใจว่ามีส่วนนี้
+                                                    class: 'os', // หรือ 'multi', 'single', 'api'
+                                                    selector: 'td:first-child' // หาก Checkbox อยู่ใน td แรก หรือ selector อื่นๆ ที่ถูกต้อง
+                                                },
+                                                'selectCallback': async function (nodes, selected) {
+                                                    console.log("start")
+                                                    table = $('#tbChoose').DataTable();
+
+                                                    var rows_selected = table.column(0).checkboxes.selected();
+                                                    const isCheckboxClick = $(nodes[0]).find('input[type="checkbox"]').is(':focus');
+
+
+
+
+
+
+
+                                                    if (isNotModifyClicked) {
+                                                        console.log("Not Modify button was clicked, selectCallback is skipped.");
+                                                        return;
+                                                    }
+
+                                                    const currentRowData = table.row($(nodes[0]).closest('tr')).data(); // ดึงข้อมูลแถวจาก DataTables instance
+                                                    var currentDept = currentRowData.WC_INSTOCK;
+                                                    if (currentRowData.WC_INSTOCK == "" || currentRowData.WC_INSTOCK == null) {
+                                                        currentDept = currentRowData.USE
+                                                    }
+
+
+                                                    const currentStockId = currentRowData.STOCK_ID === null ? "" : currentRowData.STOCK_ID;
+                                                    const currentFixed = currentRowData.FIXASSET_OFFICIAL === null ? "" : currentRowData.FIXASSET_OFFICIAL;;
+                                                    const currentTemp = currentRowData.FIXASSET_TEMP === null ? "" : currentRowData.FIXASSET_TEMP;;
+                                                    const currentPR = currentRowData.PRNUMBER === null ? "" : currentRowData.PRNUMBER;
+                                                    const currentPrice = currentRowData.ACTUC_PRICE === null ? "" : currentRowData.ACTUC_PRICE;
+                                                    const currentCurrency = currentRowData.CURRENCY_ACTUAL === null ? "" : currentRowData.CURRENCY_ACTUAL;
+                                                    const currentStatus = currentRowData.STATUS_STOCK === null ? "" : currentRowData.STATUS_STOCK;
+
+                                                    if ($("#txtQty" + currentStockId).val() === "") {
+                                                        alert("Please input Qty ");
+                                                        $("#txtQty" + currentStockId).focus();
+                                                        $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                        table.row($(nodes[0]).closest('tr')).deselect();
+                                                        return false;
+                                                    }
+
+
+
+                                                    const currentQty = $("#txtQty" + currentStockId).val()
+
+                                                    var budget = "";
+
+
+                                                    if (currentFixed.length < 4 && currentTemp.length < 4) {
+                                                        budget = "Expense"
+                                                    }
+                                                    else {
+                                                        budget = "Equipment";
+                                                    }
+
+                                                    await setActualPrice('', '', true);
+                                                    if (selected == true) {
+                                                        if (selectedDept.length === 0) {
+                                                            if (actualPrice >= 20000) {
+                                                                //Equipment
+                                                                if (budget == "Equipment") {
+                                                                    if (currentFixed.length > 4 != "") {
+                                                                        //Current is improve Fixed
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentFixed, type: "Fixed", subledger: "001000", modifySheet: "y", qty: currentQty });
+                                                                    }
+                                                                    else if (currentTemp.length > 4 != "") {
+                                                                        //New is improve Temp
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentTemp, type: "Temp", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else if (currentPR.length > 4 != "") {
+                                                                        //New is improve PR
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                }
+                                                                else {//Expense
+                                                                    if (currentStatus == "InLine") {
+                                                                        //Current not improve
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "PR", subledger: "307800", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else {
+                                                                        //New is improve PR
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                }
+                                                            }
+                                                            else {
+                                                                if (budget == "Equipment") {
+                                                                    if (currentFixed.length > 4 != "") {
+                                                                        //Current is not impprove
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "Fixed", subledger: "307800", modifySheet: "y", qty: currentQty });
+                                                                    }
+                                                                    else if (currentTemp.length > 4 != "") {
+                                                                        //New is improve Temp
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentTemp, type: "Temp", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else if (currentPR.length > 4 != "") {
+                                                                        //New is improve PR
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                }
+                                                                else {//Expense
+                                                                    if (currentStatus == "InLine") {
+                                                                        //Current not improve
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "PR", subledger: "307800", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else {
+                                                                        //New is improve PR
+                                                                        if (actualPrice > 0 && actualPrice < 2000) {
+                                                                            selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "103000", modifySheet: "n", qty: currentQty });
+                                                                        }
+                                                                        else {
+                                                                            selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "104010", modifySheet: "n", qty: currentQty });
+                                                                        }
+
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        else {// second list
+                                                            var firstSelectedDept = selectedDept[0].dept;
+                                                            var firstImprove = selectedDept[0].improve;
+                                                            var firstType = selectedDept[0].type;
+                                                            var firstSubledger = selectedDept[0].subledger;
+                                                            if (currentDept !== firstSelectedDept) {
+                                                                alert("Please select the same department.!");
+                                                                $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                table.row($(nodes[0]).closest('tr')).deselect();
+                                                                return false;
+                                                            }
+                                                            if (actualPrice >= 20000) {
+                                                                //Equipment
+                                                                if (budget == "Equipment") {
+                                                                    if (firstSubledger != "001000") {
+                                                                        alert("Can't be modify in the same order.");
+                                                                        $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                        table.row($(nodes[0]).closest('tr')).deselect();
+                                                                        return false;
+                                                                    }
+
+                                                                    if (currentFixed.length > 4 != "") {
+                                                                        //Current is improve Fixed
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentFixed, type: "Fixed", subledger: "001000", modifySheet: "y", qty: currentQty });
+                                                                    }
+                                                                    else if (currentTemp.length > 4 != "") {
+                                                                        //New is improve Temp
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentTemp, type: "Temp", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else if (currentPR.length > 4 != "") {
+                                                                        //New is improve PR
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                }
+                                                                else {//Expense
+                                                                    if (currentStatus == "InLine") {
+                                                                        //Current not improve
+                                                                        if (firstSubledger != "307800") {
+                                                                            alert("Can't be modify in the same order.");
+                                                                            $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                            table.row($(nodes[0]).closest('tr')).deselect();
+                                                                            return false;
+                                                                        }
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "PR", subledger: "307800", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else {
+                                                                        //New is improve PR
+                                                                        if (firstSubledger != "001000") {
+                                                                            alert("Can't be modify in the same order.");
+                                                                            $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                            table.row($(nodes[0]).closest('tr')).deselect();
+                                                                            return false;
+                                                                        }
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                }
+                                                            }
+                                                            else {
+                                                                if (budget == "Equipment") {
+                                                                    if (currentFixed.length > 4 != "") {
+                                                                        //Current is not impprove
+                                                                        if (firstSubledger != "307800") {
+                                                                            alert("Can't be modify in the same order.");
+                                                                            $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                            table.row($(nodes[0]).closest('tr')).deselect();
+                                                                            return false;
+                                                                        }
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "Fixed", subledger: "307800", modifySheet: "y", qty: currentQty });
+                                                                    }
+                                                                    else if (currentTemp.length > 4 != "") {
+                                                                        //New is improve Temp
+                                                                        if (firstSubledger != "001000") {
+                                                                            alert("Can't be modify in the same order.");
+                                                                            $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                            table.row($(nodes[0]).closest('tr')).deselect();
+                                                                            return false;
+                                                                        }
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentTemp, type: "Temp", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else if (currentPR.length > 4 != "") {
+                                                                        //New is improve PR
+                                                                        if (firstSubledger != "001000") {
+                                                                            alert("Can't be modify in the same order.");
+                                                                            $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                            table.row($(nodes[0]).closest('tr')).deselect();
+                                                                            return false;
+                                                                        }
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: currentPR, type: "PR", subledger: "001000", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                }
+                                                                else {//Expense
+                                                                    if (currentStatus == "InLine") {
+                                                                        //Current not improve
+                                                                        if (firstSubledger != "307800") {
+                                                                            alert("Can't be modify in the same order.");
+                                                                            $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                            table.row($(nodes[0]).closest('tr')).deselect();
+                                                                            return false;
+                                                                        }
+                                                                        selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "PR", subledger: "307800", modifySheet: "n", qty: currentQty });
+                                                                    }
+                                                                    else {
+                                                                        //New is improve PR
+                                                                        if (actualPrice > 0 && actualPrice < 2000) {
+                                                                            if (firstSubledger != "103000") {
+                                                                                alert("Can't be modify in the same order.");
+                                                                                $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                                table.row($(nodes[0]).closest('tr')).deselect();
+                                                                                return false;
+                                                                            }
+                                                                            selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "PR", subledger: "103000", modifySheet: "n", qty: currentQty });
+                                                                        }
+                                                                        else {
+
+                                                                            if (firstSubledger != "104010") {
+                                                                                alert("Can't be modify in the same order.");
+                                                                                $(nodes[0]).find('input[type="checkbox"]').prop('checked', false);
+                                                                                table.row($(nodes[0]).closest('tr')).deselect();
+                                                                                return false;
+                                                                            }
+                                                                            selectedDept.push({ dept: currentDept, stockId: currentStockId, improve: null, type: "PR", subledger: "104010", modifySheet: "n", qty: currentQty });
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    else {
+                                                        selectedDept = selectedDept.filter(item => {
+                                                            return !(item.stockId === currentStockId.toString());
+                                                        });
+                                                    }
+
+
+
+
+
+                                                },
+
+
+                                            }
+                                        }
+                                    ],
+                                    columns: [
+
+                                        {
+                                            // "targets": 0,
+                                            "data": function (row, type, val, meta) {
+                                                return row.STOCK_ID;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.STOCK_ID;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.JIG_NAME;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.JIG_CODE;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                if (row.WC_INSTOCK == "" || row.WC_INSTOCK == null) {
+                                                    return row.USE;
+                                                }
+                                                else {
+                                                    return row.WC_INSTOCK;
+                                                }
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.FIXASSET_OFFICIAL;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.FIXASSET_TEMP;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.PRNUMBER;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return '<input class="form-control" name = "text"  type="number" id="txtQty' + row.STOCK_ID + '"/>';
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+                                                return row.ACTUC_PRICE;
+                                            }
+                                        },
+                                        {
+                                            /*"targets": 0,*/
+                                            "data": function (row, type, val, meta) {
+
+
+                                                return row.CURRENCY_ACTUAL;
+                                            }
+                                        },
+
+                                        {
+
+                                            "data": function (row, type, val, meta) {
+                                                return '<input class="form-control" name = "text"  type="text" id="' + row.STOCK_ID + '"/>';
+                                            }
+                                        },
+                                        {
+
+                                            "data": function (row, type, val, meta) {
+                                                return "<button type='button' class='btn btn-primary btn-xs'  onclick='test(" + '"' + meta.row + '"' + "," + '"' + row.STOCK_ID + '"' + ");'><i class='fa fa-check'></i> Not Modify</button>";
+                                            }
+                                        },
+
+                                    ]
+                                });
+
+
+                                //$('#tbChoose').on('click', 'input[type="checkbox"]', function () {
+                                //    alert("dd");
+                                //}); 
+                                $('#modalOrder').modal('toggle');
+                                $('#modalChooseID').modal({ show: true })
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                            }
+                        });
+                        swal.close()
+                    }
+                    else {
+                        $("#modalDetailOrder").modal({
+                            backdrop: 'static',
+                            keyboard: false
+                        });
+                    }
+                });
+
+
+
+            });
+            var listImprove2 = [];
+            $('body').on('click', '#btnSelectID', async function () {
+                var check = true;
+                var ic = 0
+                $('input[type="checkbox"]').each(function () {
+
+                    if (ic > 1) {
+                        if (!this.checked) {
+
+                            check = false;
+                        }
+                    }
+                    ic++;
+                });
+
+
+                if (!check) {
+                    alert("Please select all id if not modify all then input remark !!!");
+                    return false;
+                }
+
+                // var r = confirm("Are you sure !!!!!!!!!!!!!!!!");
+                table = $('#tbChoose').DataTable();
+
+                var rows_selected = table.column(0).checkboxes.selected();
+                listData = [];
+                // Iterate over all selected checkboxes
+                //$.each(rows_selected, function (index, rowId) {
+                //    var tempData = {};
+
+                //    $.extend(tempData, {
+                //        STOCK_ID: (rowId),
+                //        ORDER_ID: ($("#txtOrderID").html()),
+
+                //    });
+                //    listData.push(tempData)
+
+                //});
+
+
+                var improvFixed = "";
+                let listImprove = [];
+
+                var qty = 0;
+                await $.each(selectedDept, function (data, value) {
+
+                    listImprove.push(value.improve);
+                    var improve = {
+                        "OrderId": $("#txtOrderID").html(),
+                        "Improve": value.improve,
+                        "Qty": value.qty,
+
+                    };
+                    listImprove2.push(improve);
+                    qty += parseInt(value.qty);
+                });
+
+                const uniqueArray = listImprove.filter((value, index, self) => {
+                    // .indexOf(value) จะค้นหา index แรกที่พบค่านั้น
+                    // ถ้า index ปัจจุบัน (index) เท่ากับ index แรกที่พบ 
+                    // แสดงว่าเป็นรายการที่ไม่ซ้ำ (เก็บไว้)
+                    return self.indexOf(value) === index;
+                });
+
+
+
+                if (uniqueArray.length > 0) {
+                    $("#txtFixAsset").val(uniqueArray.join(','));
+                }
+
+
+                //console.log(listImprove2);
+                //if (listImprove.length > 0) {
+                //    $("#txtFixAsset").val(listImprove.join(','));
+                //}
+
+                // if (listImprove2.length > 0) {
+                $("#txtQty").val(qty);
+                //}
+                //else {
+                //    alert("Please select id for modify.");
+                //}
+
+                $("#modalChooseID").modal('toggle');
+
+                var price = parseFloat($("#txtPrice").val());
+                var qty = parseFloat($("#txtQty").val());
+                var amount = price * qty;
+
+                $("#txtAmount").val(amount);
+                $("#modalDetailOrder").modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            });
         });
     </script>
 </asp:Content>
@@ -1987,7 +2723,6 @@
         <i class="glyphicon glyphicon-send"></i>System : Spare part Order <i class="glyphicon glyphicon-send"></i>
     </div>
     <div style="width: 100%; height: 5px; background-color: #337ab7"></div>
-
     <div style="color: #8b0707" id="countListOrder"></div>
     <div id="jsGrid"></div>
     <div id="modalAccess" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
@@ -2008,7 +2743,6 @@
 
         </div>
     </div>
-
     <div id="modalEditSubledger" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -2068,12 +2802,12 @@
                                     <option value="0">--- กรุณาเลือก ---</option>
                                     <option value="AIR">AIR</option>
                                     <option value="OCEAN">OCEAN</option>
-                                     <option value="TRUCK">TRUCK</option>
+                                    <option value="TRUCK">TRUCK</option>
                                 </select>
                             </div>
                             <div style="border-width: 1px; border-color: #C0C0C0; border-bottom-style: dashed; width: 95%; border-top-style: dashed;">
                                 <b style="font-size: 14px">Subledger : </b>
-                                <input id="txtSubledger" style="width: 100px" type="text" onkeyup="checkBG();"/>
+                                <input id="txtSubledger" style="width: 100px" type="text" onkeyup="checkBG();" />
                                 <a id="btnEditSubledger" class="btn btn-default btn-sm" href="#"><i class="fa fa-edit"></i>Edit</a>
                             </div>
 
@@ -2091,7 +2825,7 @@
                             </div>
                             <div class="DivOrder">
                                 <b style="font-size: 14px">Modify Fixasset : </b>
-                                <input id="txtFixAsset" type="text" />
+                                <textarea id="txtFixAsset" type="text" style="width:100%" ></textarea>
 
                             </div>
                             <div class="DivOrder">
@@ -2191,15 +2925,11 @@
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Type : </b>
                                 <select id="ddlType">
                                     <option>SPARE</option>
-                                    <option>Instrument</option>
+                                    <%--<option>Instrument</option>--%>
                                 </select>
 
                             </div>
-                            <div class="DivOrder">
-                                <b style="font-size: 14px"><span style="color: #ff0000">*</span> Qty : </b>
-                                <input id="txtQty" onkeypress="return isNumberKeyQty(event)" maxlength="4" type="text" style="width: 150px">&nbsp;
-                                        <%--/   <input id="txtsubQty" onkeypress="return isNumberKey(event)" maxlength="4" value="1" type="text" style="width: 50px">Piece กรุณากรอกตัวเลขเท่านั้น--%>
-                            </div>
+
 
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Classifier : </b>
@@ -2226,6 +2956,18 @@
                                 <span class="glyphicon glyphicon-hand-left w3-animate-fading" style="color: #ff0000"></span><span style="color: #ff0000" class="w3-animate-fading">Please select currency</span>
                             </div>
 
+                            <div class="DivOrder">
+                                <b><span style="color: #ff0000">*</span> Choose ID for modify : </b>
+                                <button type="button" id="btnChoose" class="btn btn-primary btn-sm"><i class="fa fa-search"></i>Select</button>
+                                <br />
+                                <span style="font-size: 10px; height: 200px" id="lbIDSelect"></span>
+
+                            </div>
+                            <div class="DivOrder">
+                                <b style="font-size: 14px"><span style="color: #ff0000">*</span> Qty : </b>
+                                <input id="txtQty" onkeypress="return isNumberKeyQty(event)" maxlength="4" type="text" style="width: 150px">&nbsp;
+              <%--/   <input id="txtsubQty" onkeypress="return isNumberKey(event)" maxlength="4" value="1" type="text" style="width: 50px">Piece กรุณากรอกตัวเลขเท่านั้น--%>
+                            </div>
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Amount : </b>
                                 <input id="txtAmount" type="text" readonly="readonly" />
@@ -2304,5 +3046,101 @@
             </div>
         </div>
     </div>
+    <div id="modalChooseID" class="modal" data-backdrop="static">
+        <div class="modal-dialog modal-lg" style="width: 85%">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
 
+                <div class="modal-body">
+                    <div class="row">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li id="tabNormal" role="presentation" class="active"><a href="#normal" aria-controls="home" id="menuNormal" role="tab" data-toggle="tab">Modify</a></li>
+
+                        </ul>
+                        <div class="tab-content">
+                            <div role="tabpanel" class="tab-pane active" style="margin: 10px 10px 10px 10px" id="normal">
+                                <div class="row" style="display: none">
+                                    <br />
+                                    <div class="col-md-12 mt-30">
+                                        <label style="font-size: 14px">Detail of main Jig/Tool </label>
+                                        :
+                                     <label id="lbStatus"></label>
+                                    </div>
+
+
+                                    <div class="col-md-12">
+
+
+                                        <table id="tbMainJig" class="table table-striped table-bordered" style="font-size: 12px; width: 100%">
+                                            <thead>
+                                                <tr>
+
+                                                    <th style="width: 10%">ID</th>
+                                                    <th style="width: 15%">JigName</th>
+                                                    <th style="width: 10%">JigCode</th>
+                                                    <th>Use</th>
+                                                    <th>Fixed</th>
+                                                    <th>Temp</th>
+                                                    <th>PR</th>
+                                                    <th>Actual Price</th>
+
+                                                    <th>Currency</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                                <br />
+                                <table id="tbChoose" class="table table-striped table-bordered" style="font-size: 12px; width: 100%">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="5"></th>
+                                            <th colspan="2">Fixed asset</th>
+                                            <th>PR Number</th>
+                                            <th colspan="4"></th>
+                                        </tr>
+                                        <tr>
+                                            <th style="width: 3%">#</th>
+                                            <th style="width: 10%">ID</th>
+                                            <th style="width: 15%">JigName</th>
+                                            <th style="width: 10%">JigCode</th>
+                                            <th>Use</th>
+                                            <th>Fixed</th>
+                                            <th>Temp</th>
+                                            <th>PR</th>
+                                            <th style="width: 8%">Qty</th>
+                                            <th style="width: 5%">Actual Price</th>
+                                            <th style="width: 5%">Actual Currency</th>
+                                            <th style="width: 15%"></th>
+                                            <th style="width: 10%"></th>
+                                        </tr>
+                                        <%--  <tr id="tbl_header1">
+                                         <th>#</th>
+                                         <th>ID</th>
+                                         <th>JigName</th>
+                                         <th>JigCode</th>
+                                         <th>Dept</th>
+                                         <th>Fixed</th>
+                                         <th>Temp</th>
+                                          <th>PR</th>
+                                         <th></th>
+                                         <th></th>
+
+                                     </tr>--%>
+                                    </thead>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSelectID" type="button" class="btn btn-primary">Save </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </asp:Content>

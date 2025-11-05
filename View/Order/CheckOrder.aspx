@@ -3305,7 +3305,7 @@
                                     </div>
                                     <div class="DivOrder" style="display: none">
                                         <b style="font-size: 14px">Modify Fixasset : </b>
-                                        <input id="txtFixAsset" type="text" />
+                                        <textarea id="txtFixAsset" type="text" style="width:100%" ></textarea>
 
                                     </div>
                                     <div class="DivOrder">

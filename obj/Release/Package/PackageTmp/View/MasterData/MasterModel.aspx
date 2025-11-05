@@ -757,7 +757,7 @@
 
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 try {
                     const res2 = await fetch(URLAPI + 'PR/UploadZipFile', {
                         method: 'POST',

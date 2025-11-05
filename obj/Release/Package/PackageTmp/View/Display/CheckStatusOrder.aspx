@@ -456,7 +456,7 @@
                 url: "CheckStatusOrder.aspx/AjaxGetListOrder",
                 data: '{Column: "' + "0" + '",Keyword: "' + "" + '"}',
                 contentType: "application/json; charset=utf-8",
-                sync: true,
+                //sync: true,
                // dataType: "json",
                 beforeSend: function () {
                     $('body').loading({
@@ -598,8 +598,7 @@
                          //{ "data": "ACTUC_SUPP_NAME", "visible": false },
                         ],
                     });
-
-                    $(':loading').loading('stop');
+                  
                     $('#example thead tr:eq(0) th').each(function (i) {
                         var title = $(this).text();
                         $(this).html('<div><input type="text" id="' + title + '" placeholder="' + title + '" style="width:100%" class="form-control input-sm" /></div>');
@@ -613,6 +612,7 @@
                             }
                         });
                     });
+                    $(':loading').loading('stop');
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     alert(errorThrown);

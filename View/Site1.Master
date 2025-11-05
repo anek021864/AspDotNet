@@ -1315,6 +1315,12 @@ Nakornratchasima Province   30380
 
         <script type="text/javascript" charset="utf-8">
             function formatDate(_date) {
+
+
+                if (_date == null)
+                    return "";
+
+
                 //var dateDue = moment(_date, "DD-MM-YYYY");
                 //return dateDue.format("D/M/YYYY");
 

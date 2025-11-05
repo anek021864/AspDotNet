@@ -22,11 +22,12 @@
     }
     else if (adjustScall >= 1186 && adjustScall <= 1502) {
         yPosition -= 400
-
     }
-    else if (adjustScall >= 1503 && adjustScall <= 2550) {
-        //yPosition -= 400
+    else if (adjustScall >= 1503 && adjustScall <= 1683) {
         yPosition -= 712
+    }
+    else if (adjustScall >= 1684 && adjustScall <= 2550) {
+        yPosition -= 890
     }
     else {
         yPosition -= 1760

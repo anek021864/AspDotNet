@@ -1900,7 +1900,7 @@ Nakornratchasima Province   30380
             function downloadEstimateCostMR(orderId) {
                 //   วิธีเรียกใช้ Api download drawing
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/"
+                //URLAPI = "http://localhost:5246/"
 
                 var jsonData1 = JSON.stringify(orderId);
                 // ตั้งค่า options สำหรับการ fetch
@@ -2427,7 +2427,7 @@ Nakornratchasima Province   30380
                             alert("Time out. Please logout and login again.");
                         }
                         checkApi = false;
-                        $(':loading').loading('stop');
+                        //$(':loading').loading('stop');
                     }
                 });
 
@@ -2482,7 +2482,7 @@ Nakornratchasima Province   30380
                             alert("Time out. Please logout and login again.");
                         }
                         checkApi = false;
-                        $(':loading').loading('stop');
+                        //$(':loading').loading('stop');
                     }
                 });
 
@@ -2531,7 +2531,7 @@ Nakornratchasima Province   30380
                             alert("Time out. Please logout and login again.");
                         }
                         checkApi = false;
-                        $(':loading').loading('stop');
+                       // $(':loading').loading('stop');
                     }
                 });
 
@@ -2552,7 +2552,7 @@ Nakornratchasima Province   30380
                 var result = "";
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 const data = {
                     StockId: "4",
                     Times: "5",
@@ -2588,7 +2588,7 @@ Nakornratchasima Province   30380
                 var result = "";
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 const data = {
                     StockId: "4",
                     Times: "5",
@@ -2624,7 +2624,7 @@ Nakornratchasima Province   30380
                 var result = "";
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 const data = {
                     StockId: "4",
                     Times: "5",
@@ -2659,7 +2659,7 @@ Nakornratchasima Province   30380
             function CountWaitIssueDocument() {
                 var result = "";
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 const data = {
                     StockId: "4",
                     Times: "5",
@@ -2683,7 +2683,7 @@ Nakornratchasima Province   30380
                     success: function (response) {
 
                         $("#lbCountWaitIssueDocument").text(response.length);
-                        $(':loading').loading('stop');
+                       // $(':loading').loading('stop');
                         CountWaitJudement();
                     },
                     error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2701,7 +2701,7 @@ Nakornratchasima Province   30380
                 };
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 fetch(URLAPI + 'Incoming/GetDataWaitJudement', {
                     method: 'POST', // ระบุ Method เป็น POST
                     headers: {
@@ -2733,7 +2733,7 @@ Nakornratchasima Province   30380
                 };
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 fetch(URLAPI + 'Incoming/GetDataWaitSendToUser', {
                     method: 'POST', // ระบุ Method เป็น POST
                     headers: {
@@ -2774,7 +2774,7 @@ Nakornratchasima Province   30380
                 };
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
                     method: 'POST', // ระบุ Method เป็น POST
                     headers: {
@@ -2802,7 +2802,7 @@ Nakornratchasima Province   30380
                             };
 
                             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                            URLAPI = "http://localhost:5246/";
+                            //URLAPI = "http://localhost:5246/";
                             fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
                                 method: 'POST', // ระบุ Method เป็น POST
                                 headers: {
@@ -2840,7 +2840,7 @@ Nakornratchasima Province   30380
                 };
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
                     method: 'POST', // ระบุ Method เป็น POST
                     headers: {
@@ -2871,7 +2871,7 @@ Nakornratchasima Province   30380
                 };
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 fetch(URLAPI + 'Incoming/GetDatReturnConfirmationSheet', {
                     method: 'POST', // ระบุ Method เป็น POST
                     headers: {
