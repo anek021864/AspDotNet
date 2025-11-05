@@ -22,7 +22,7 @@
     <link href="../../vendor/loading-bar/loading-bar.css" rel="stylesheet" />
     <script src="../../vendor/loading-bar/loading-bar.js"></script>
     <script type="text/javascript" charset="utf-8">
-        function ComfirmFile(OrderID) {
+        function ComfirmFile___(OrderID) {
             //var r = confirm("Are you sure !!!!!!!!!!!!!!!!");
             // if (r == true) {
             var tempData = {};
@@ -289,7 +289,7 @@
         async function bindDataSendingImproveSpare() {
             var currencyActual = "";
             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-            URLAPI = "http://localhost:5246/";
+            //URLAPI = "http://localhost:5246/";
             fetch(URLAPI + 'PR/GetDataSending/Improve2', {
                 method: 'GET', // ระบุ Method เป็น POST
                 //headers: {
@@ -500,7 +500,7 @@
 
         async function downloadSending(orderId, type) {
             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-            URLAPI = "http://localhost:5246/";
+            //URLAPI = "http://localhost:5246/";
 
             $('body ').loading({
                 theme: 'dark',
@@ -605,6 +605,9 @@
                     //alert(`ข้อผิดพลาด: ${result.exception}\n${result.exception}`);
                     return;
                 }
+                bindDataSendingImprove();
+                bindDataSendingNormal();
+                bindDataSendingImproveSpare();
 
                 //if (!res2.ok) {
                 //    // อ่านข้อความ error ที่ส่งกลับมาเป็น plain text

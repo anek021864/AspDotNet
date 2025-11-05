@@ -498,7 +498,7 @@
         async function downloadDesignFree(orderId) {
 
             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-            URLAPI = "http://localhost:5246/";
+            //URLAPI = "http://localhost:5246/";
 
             $('body ').loading({
                 theme: 'dark',
@@ -567,7 +567,7 @@
         }
         async function readDataWaitLoad() {
             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-            URLAPI = "http://localhost:5246/";
+            //URLAPI = "http://localhost:5246/";
 
             $('body ').loading({
                 theme: 'dark',
@@ -734,7 +734,7 @@
 
 
             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-            URLAPI = "http://localhost:5246/";
+            //URLAPI = "http://localhost:5246/";
 
             $('body ').loading({
                 theme: 'dark',

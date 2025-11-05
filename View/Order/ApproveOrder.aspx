@@ -876,8 +876,6 @@
             $("#detailPriceSpare").empty();
             $("#detailCurrencySpare").empty();
 
-
-
             $("#detailAmountSpare").empty();
             $("#detailDelDateSpare").empty();
             $("#detailDebugDateSpare").empty();
@@ -905,10 +903,6 @@
 
             $("#lbCheckSpareByMrg").empty();
             $("#lbDateCheckSpareByMgr").empty();
-
-
-
-
 
         }
         function bindData() {
@@ -3083,7 +3077,7 @@
                                     </div>
                                     <div class="DivOrder" style="display: none">
                                         <b style="font-size: 14px">Modify Fixasset : </b>
-                                        <input id="txtFixAsset" type="text" />
+                                        <textarea id="txtFixAsset" type="text" style="width:100%" ></textarea>
 
                                     </div>
                                     <div class="DivOrder">

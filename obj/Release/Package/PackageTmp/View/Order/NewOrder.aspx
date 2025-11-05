@@ -775,7 +775,16 @@
                                     }
                                 });
 
-                                DesignCost = (parseFloat(value.COST3D) + parseFloat(value.COST2D)) * parseFloat(DesignCostRate);
+                                if (value.COST3D != null) {
+                                    DesignCost = (parseFloat(value.COST3D) + parseFloat(value.COST2D)) * parseFloat(DesignCostRate);
+                                }
+                                else {
+                                    DesignCost = (
+                                        parseFloat(value.DESIGN_TIME)
+                                        + parseFloat(value.DT_J3CHECK)
+                                        + parseFloat(value.DT_J4CHECK)
+                                        + parseFloat(value.DT_M1CHECK)) * parseFloat(DesignCostRate);
+                                }
                                 $("#txtDesignCost").val(DesignCost);
                                 $("#hiddenDesignCost").val(DesignCost);
 
@@ -2849,11 +2858,11 @@
 
         </div>
     </div>
-    <div id="jsGrid"></div>
-    <div class="col-lg-12" style="display: none">
+    <div id="jsGrid" ></div>
+    <div class="col-lg-12"  style="display:none">
         <h3 style="color: #a80f0f" class="page-header">History order...........................</h3>
     </div>
-
+    
     <div id="modalOrder" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -2862,7 +2871,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-
+                       
                         <div class="col-md-4">
                             <div style="border: 2px solid #000000; height: 225px;">
 
@@ -2873,16 +2882,16 @@
 
                             <div class="DivOrder">
                                 <b style="font-size: 14px">Sending Check: </b>
-                                <select id="DDLJ3UP">
+                                <select id="DDLJ3UP"  >
                                     <option></option>
                                 </select>
-
+                             
                             </div>
                             <div style="font-size: 30px; vertical-align: text-bottom;">
-                                <a href="#" id="lbtnOrder" class="btn btn-primary" style="font-weight: bold"><span class="fa fa-check-circle"></span><span style="font-weight: bold;">สั่งซื้อ/Order </span></a>
+                                <a href="#" id="lbtnOrder" class="btn btn-primary" style="font-weight: bold"><span class="fa fa-check-circle"></span><span style="font-weight: bold;"> สั่งซื้อ/Order </span></a>
                                 <asp:LinkButton ID="lbtnCancel" runat="server" CssClass="btn btn-default" Font-Bold="true"><span class="fa fa-stop-circle" ></span><span  style=" font-weight: bold;  "> ยกเลิก </span></asp:LinkButton>
                             </div>
-                            <br />
+                               <br />
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Request : </b>
 
@@ -2908,12 +2917,12 @@
                                     <option value="0">Please select</option>
                                     <option value="AIR">AIR</option>
                                     <option value="OCEAN">OCEAN</option>
-                                    <option value="TRUCK">TRUCK</option>
+                                     <option value="TRUCK">TRUCK</option>
                                 </select>
                             </div>
                             <div class="DivOrder">
                                 <b style="font-size: 14px">Subledger : </b>
-
+                                
                                 <input id="txtSubledger" type="text" style="width: 100px" />
                                 <a id="btnEditSubledger" class="btn btn-primary btn-sm" href="#"><i class="fa fa-edit"></i>Edit</a>
                                 <input id="txtSubledgerNewDesign" type="text" style="width: 150px; display: none" />
@@ -2934,7 +2943,7 @@
                                 <textarea id="txtRemark" rows="6" style="width: 100%"> </textarea>
 
                             </div>
-                            <div class="DivOrder">
+                              <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Reason outside order : </b>
                                 <select id="ddlReasonOutside">
                                     <option value="0">กรุณาเลือก</option>
@@ -3028,7 +3037,7 @@
                                 </select>
 
                             </div>
-
+                         
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Qty : </b>
                                 <input id="txtQty" onkeypress="return isNumberKey(event)" maxlength="4" type="text" style="width: 150px">&nbsp;
@@ -3046,7 +3055,7 @@
 
                                 </select>
                             </div>
-
+                          
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Currency : </b>
                                 <select id="DDLCurrency">
@@ -3073,7 +3082,7 @@
                                 <input id="txtPrice" onkeypress="return isNumberKey(event)" onkeyup="SetDelay(event);" type="text" style="width: 150px">
                                 &nbsp; ตัวเลขเท่านั้น
                             </div>
-
+                            
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Amount : </b>
                                 <input id="txtAmount" type="text" readonly="readonly" />
@@ -3093,41 +3102,41 @@
 
                                 <input id="txtSendingDate" type="text" style="width: 130px" />
                             </div>
-                            <div class="DivOrder" style="display: none">
+                            <div class="DivOrder" style="display:none">
                                 <b style="font-size: 14px">Supplier Target  1: </b>
                                 <select id="DDLT" style="width: 60%">
                                 </select>
                             </div>
-                            <div class="DivOrder" style="display: none">
+                            <div class="DivOrder" style="display:none">
                                 <b style="font-size: 14px">Supplier Target  2: </b>
 
                                 <select id="DDLT1" style="width: 60%">
                                 </select>
                             </div>
-                            <div class="DivOrder" style="display: none">
+                            <div class="DivOrder" style="display:none">
                                 <b style="font-size: 14px">Supplier Target  3: </b>
 
                                 <select id="DDLT2" style="width: 60%">
                                 </select>
                             </div>
-                            <div class="DivOrder" style="display: none">
+                            <div class="DivOrder" style="display:none">
                                 <b style="font-size: 14px">Vendor Actual : </b>
                                 <select id="ddlSupplier" style="width: 80%">
                                 </select>
 
 
                             </div>
-                            <%--  <div class="DivOrder" id="divRNE">
+                          <%--  <div class="DivOrder" id="divRNE">
                                 <b style="font-size: 14px">RNE Attach :</b>
                                 <input type="file" id="fileRNE" accept=".pdf" onchange="PDFLoad(this,'img');" />
                             </div>--%>
                         </div>
                         <div class="col-md-12">
-                            <textarea class="form-control" rows="5" id="txtComment" placeholder="Comment English Only for japan member"></textarea>
+                               <textarea class="form-control" rows="5" id="txtComment" placeholder="Comment English Only for japan member"></textarea>
                         </div>
                     </div>
 
-
+                  
 
                 </div>
                 <div class="modal-footer">
@@ -3146,7 +3155,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div>
-                                <table>
+                                 <table>
                                     <tr style="background-color: #F0F8FF; border: 2px solid #000080; font-weight: bold; text-align: center">
                                         <td style="border: 2px solid #000080; width: 50%">Prepared by 
                                         </td>
@@ -3204,12 +3213,19 @@
                     <table style="width: 100%">
                         <tr>
                             <td style="width: 30%;">
-
+                               
                                 <div style="text-align: center; vertical-align: text-top">
+                                 
+
+
+
+
+
                                 </div>
 
 
                                 <div class="DivOrder">
+                                    
                                 </div>
                                 <br />
                                 <br />
@@ -3349,7 +3365,7 @@
             </div>
         </div>
     </div>
-    <div id="jsGridHistory" style="display: none"></div>
+    <div id="jsGridHistory" style="display:none"></div>
 
     <div id="modalCPDReject" class="modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" style="width: 80%">

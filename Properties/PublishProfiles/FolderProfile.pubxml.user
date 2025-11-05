@@ -5,7 +5,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\SSD\IT_PROJECT\2025\Web_app\JigIDControl\Tool 2.0.2.0\Publish</_PublishTargetUrl>
-    <History>True|2025-10-20T03:37:23.9134552Z||;True|2025-09-29T08:36:12.4697703+07:00||;True|2025-05-06T09:01:12.4129898+07:00||;True|2025-05-02T13:35:33.9635717+07:00||;True|2025-04-29T10:23:43.8395734+07:00||;True|2025-04-18T10:29:25.3153689+07:00||;True|2025-04-17T12:18:11.3655405+07:00||;True|2025-04-07T08:32:07.6518304+07:00||;True|2025-03-18T09:00:07.0875331+07:00||;True|2025-01-20T10:48:01.3621394+07:00||;True|2025-01-10T14:47:02.1887533+07:00||;True|2025-01-10T08:26:44.1628383+07:00||;True|2025-01-08T10:46:57.0755544+07:00||;True|2025-01-07T15:54:22.4724361+07:00||;True|2025-01-07T15:51:53.3245800+07:00||;True|2025-01-07T09:41:47.1382308+07:00||;True|2025-01-06T14:42:52.5436471+07:00||;True|2025-01-06T11:50:17.4072061+07:00||;True|2025-01-06T09:37:01.4632766+07:00||;True|2024-11-25T14:31:26.4542802+07:00||;True|2024-09-18T10:24:01.5216857+07:00||;True|2024-09-09T14:45:07.0591472+07:00||;True|2024-03-14T15:36:03.4222370+07:00||;True|2024-02-13T14:29:05.7347563+07:00||;True|2023-12-14T08:08:07.8145081+07:00||;True|2023-08-15T08:56:39.4052364+07:00||;True|2023-07-19T14:45:10.1449127+07:00||;True|2023-04-21T12:25:28.1474062+07:00||;True|2023-03-20T08:23:32.9369510+07:00||;True|2023-03-15T10:49:12.4050047+07:00||;True|2023-03-03T08:36:31.7587378+07:00||;True|2023-03-02T14:53:58.7800336+07:00||;True|2023-03-02T11:07:11.5951157+07:00||;</History>
+    <History>True|2025-11-05T01:55:49.6634457Z||;True|2025-11-04T13:59:01.7226549+07:00||;True|2025-11-04T08:57:15.9833115+07:00||;True|2025-10-20T10:37:23.9134552+07:00||;True|2025-09-29T08:36:12.4697703+07:00||;True|2025-05-06T09:01:12.4129898+07:00||;True|2025-05-02T13:35:33.9635717+07:00||;True|2025-04-29T10:23:43.8395734+07:00||;True|2025-04-18T10:29:25.3153689+07:00||;True|2025-04-17T12:18:11.3655405+07:00||;True|2025-04-07T08:32:07.6518304+07:00||;True|2025-03-18T09:00:07.0875331+07:00||;True|2025-01-20T10:48:01.3621394+07:00||;True|2025-01-10T14:47:02.1887533+07:00||;True|2025-01-10T08:26:44.1628383+07:00||;True|2025-01-08T10:46:57.0755544+07:00||;True|2025-01-07T15:54:22.4724361+07:00||;True|2025-01-07T15:51:53.3245800+07:00||;True|2025-01-07T09:41:47.1382308+07:00||;True|2025-01-06T14:42:52.5436471+07:00||;True|2025-01-06T11:50:17.4072061+07:00||;True|2025-01-06T09:37:01.4632766+07:00||;True|2024-11-25T14:31:26.4542802+07:00||;True|2024-09-18T10:24:01.5216857+07:00||;True|2024-09-09T14:45:07.0591472+07:00||;True|2024-03-14T15:36:03.4222370+07:00||;True|2024-02-13T14:29:05.7347563+07:00||;True|2023-12-14T08:08:07.8145081+07:00||;True|2023-08-15T08:56:39.4052364+07:00||;True|2023-07-19T14:45:10.1449127+07:00||;True|2023-04-21T12:25:28.1474062+07:00||;True|2023-03-20T08:23:32.9369510+07:00||;True|2023-03-15T10:49:12.4050047+07:00||;True|2023-03-03T08:36:31.7587378+07:00||;True|2023-03-02T14:53:58.7800336+07:00||;True|2023-03-02T11:07:11.5951157+07:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -61,16 +61,28 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/13/2024 19:05:22</publishTime>
     </File>
     <File Include="bin/JIGCTRLONLINE_PHASE2_NEW.dll">
-      <publishTime>10/20/2025 10:36:36</publishTime>
+      <publishTime>11/05/2025 08:55:24</publishTime>
     </File>
     <File Include="bin/JIGCTRLONLINE_PHASE2_NEW.pdb">
-      <publishTime>10/20/2025 10:36:36</publishTime>
+      <publishTime>11/05/2025 08:55:24</publishTime>
     </File>
     <File Include="bin/Newtonsoft.Json.dll">
       <publishTime>04/06/2018 09:07:34</publishTime>
     </File>
     <File Include="bin/Oracle.ManagedDataAccess.dll">
-      <publishTime>02/10/2023 08:31:32</publishTime>
+      <publishTime>04/14/2025 12:08:10</publishTime>
+    </File>
+    <File Include="bin/System.Buffers.dll">
+      <publishTime>08/13/2025 15:37:37</publishTime>
+    </File>
+    <File Include="bin/System.Memory.dll">
+      <publishTime>08/13/2025 15:37:37</publishTime>
+    </File>
+    <File Include="bin/System.Numerics.Vectors.dll">
+      <publishTime>08/13/2025 15:37:37</publishTime>
+    </File>
+    <File Include="bin/System.Runtime.CompilerServices.Unsafe.dll">
+      <publishTime>08/13/2025 15:37:37</publishTime>
     </File>
     <File Include="bootstrap/css/bootstrap-grid.css">
       <publishTime>05/31/2023 08:16:43</publishTime>
@@ -7270,7 +7282,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>09/19/2024 14:12:06</publishTime>
     </File>
     <File Include="View/Design/AttachDrawing.aspx">
-      <publishTime>08/20/2025 09:29:21</publishTime>
+      <publishTime>11/04/2025 11:11:51</publishTime>
     </File>
     <File Include="View/Design/AttachEstCostFile.aspx">
       <publishTime>04/17/2025 09:03:32</publishTime>
@@ -7321,7 +7333,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>03/07/2025 09:34:24</publishTime>
     </File>
     <File Include="View/Display/CheckStatusOrder.aspx">
-      <publishTime>04/17/2025 08:53:34</publishTime>
+      <publishTime>10/20/2025 11:08:45</publishTime>
     </File>
     <File Include="View/Display/CheckStatusOrder11.aspx">
       <publishTime>05/31/2023 08:16:43</publishTime>
@@ -7354,10 +7366,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/31/2023 08:16:43</publishTime>
     </File>
     <File Include="View/Incomming/ApproveComfirmationSheet.aspx">
-      <publishTime>08/15/2025 15:18:14</publishTime>
+      <publishTime>04/11/2025 14:22:04</publishTime>
     </File>
     <File Include="View/Incomming/CheckComfirmationSheet.aspx">
-      <publishTime>08/28/2025 14:06:07</publishTime>
+      <publishTime>04/11/2025 14:17:09</publishTime>
     </File>
     <File Include="View/Incomming/ConfirmationSheetReturn.aspx">
       <publishTime>08/22/2025 14:12:04</publishTime>
@@ -7384,7 +7396,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>08/15/2025 15:17:45</publishTime>
     </File>
     <File Include="View/Incomming/Sending.aspx">
-      <publishTime>07/23/2025 09:30:37</publishTime>
+      <publishTime>10/20/2025 11:01:41</publishTime>
     </File>
     <File Include="View/Incomming/WaitReceive.aspx">
       <publishTime>08/15/2025 15:18:06</publishTime>
@@ -7411,7 +7423,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/17/2025 11:48:31</publishTime>
     </File>
     <File Include="View/Login.aspx">
-      <publishTime>10/10/2025 13:56:52</publishTime>
+      <publishTime>10/28/2025 09:39:58</publishTime>
     </File>
     <File Include="View/MasterData/HandlerMasterInvenCate.ashx">
       <publishTime>05/31/2023 08:16:43</publishTime>
@@ -7453,7 +7465,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/31/2023 08:16:43</publishTime>
     </File>
     <File Include="View/MasterData/MasterInvoiceInspection.aspx">
-      <publishTime>10/01/2025 10:28:01</publishTime>
+      <publishTime>10/20/2025 11:01:42</publishTime>
     </File>
     <File Include="View/MasterData/MasterJigList.aspx">
       <publishTime>05/31/2023 08:16:43</publishTime>
@@ -7465,7 +7477,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/17/2025 09:48:16</publishTime>
     </File>
     <File Include="View/MasterData/MasterModel.aspx">
-      <publishTime>10/01/2025 08:59:09</publishTime>
+      <publishTime>10/20/2025 11:01:42</publishTime>
     </File>
     <File Include="View/MasterData/MasterModelName.aspx">
       <publishTime>04/17/2025 09:50:42</publishTime>
@@ -7522,10 +7534,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/31/2023 08:16:43</publishTime>
     </File>
     <File Include="View/Order/ApproveOrder.aspx">
-      <publishTime>10/17/2025 09:58:53</publishTime>
+      <publishTime>04/11/2025 08:28:58</publishTime>
     </File>
     <File Include="View/Order/CheckOrder.aspx">
-      <publishTime>07/08/2025 12:00:53</publishTime>
+      <publishTime>04/11/2025 08:30:06</publishTime>
     </File>
     <File Include="View/Order/GMApprove.aspx">
       <publishTime>05/31/2023 08:16:43</publishTime>
@@ -7534,13 +7546,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/17/2025 09:07:06</publishTime>
     </File>
     <File Include="View/Order/InhouseOrder.aspx">
-      <publishTime>04/17/2025 11:04:20</publishTime>
+      <publishTime>10/24/2025 10:41:09</publishTime>
     </File>
     <File Include="View/Order/InhouseTDM_PDEI.aspx">
-      <publishTime>09/25/2025 14:14:23</publishTime>
+      <publishTime>11/05/2025 08:54:21</publishTime>
     </File>
     <File Include="View/Order/InstrumentOrder.aspx">
-      <publishTime>10/02/2025 14:56:10</publishTime>
+      <publishTime>04/11/2025 08:31:38</publishTime>
     </File>
     <File Include="View/Order/IssuePartRequest.aspx">
       <publishTime>04/17/2025 09:16:03</publishTime>
@@ -7549,16 +7561,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/31/2023 08:16:43</publishTime>
     </File>
     <File Include="View/Order/MgrApprove.aspx">
-      <publishTime>07/08/2025 12:00:14</publishTime>
+      <publishTime>04/11/2025 08:35:36</publishTime>
     </File>
     <File Include="View/Order/ModifyCompareOrder.aspx">
       <publishTime>04/17/2025 11:12:15</publishTime>
     </File>
     <File Include="View/Order/ModifyOrder.aspx">
-      <publishTime>09/25/2025 13:43:14</publishTime>
+      <publishTime>03/11/2025 17:17:21</publishTime>
     </File>
     <File Include="View/Order/NewOrder.aspx">
-      <publishTime>05/08/2025 15:23:32</publishTime>
+      <publishTime>11/05/2025 08:05:50</publishTime>
     </File>
     <File Include="View/Order/OrderDrawingMistake.aspx">
       <publishTime>05/31/2023 08:16:43</publishTime>
@@ -7585,16 +7597,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/24/2025 17:06:22</publishTime>
     </File>
     <File Include="View/Order/ReturnOrder.aspx">
-      <publishTime>07/31/2025 10:52:21</publishTime>
+      <publishTime>11/05/2025 08:06:24</publishTime>
     </File>
     <File Include="View/Order/ReturnOrderInhouse.aspx">
-      <publishTime>09/25/2025 13:53:36</publishTime>
+      <publishTime>11/05/2025 08:55:19</publishTime>
     </File>
     <File Include="View/Order/ReturnOrderInstrument.aspx">
       <publishTime>10/02/2025 14:56:09</publishTime>
     </File>
     <File Include="View/Order/ReturnOrderModify.aspx">
-      <publishTime>09/23/2025 15:31:39</publishTime>
+      <publishTime>11/04/2025 13:57:51</publishTime>
     </File>
     <File Include="View/Order/ReturnOrderModifyCompare.aspx">
       <publishTime>04/17/2025 11:36:21</publishTime>
@@ -7603,13 +7615,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>02/05/2025 14:49:25</publishTime>
     </File>
     <File Include="View/Order/ReturnOrderRevisonUp.aspx">
-      <publishTime>04/17/2025 11:38:29</publishTime>
+      <publishTime>04/11/2025 08:40:53</publishTime>
     </File>
     <File Include="View/Order/SpareOrderReject.aspx">
-      <publishTime>02/07/2025 16:36:02</publishTime>
+      <publishTime>04/11/2025 08:25:04</publishTime>
     </File>
     <File Include="View/Order/SparePartOrder.aspx">
-      <publishTime>09/16/2025 13:46:37</publishTime>
+      <publishTime>04/11/2025 08:28:04</publishTime>
     </File>
     <File Include="View/Order/WaitPR.aspx">
       <publishTime>04/17/2025 11:57:03</publishTime>
@@ -7639,7 +7651,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/17/2025 12:07:11</publishTime>
     </File>
     <File Include="View/PRIssue/LoadDesignFeeOutsite.aspx">
-      <publishTime>10/09/2025 14:38:05</publishTime>
+      <publishTime>10/20/2025 11:01:42</publishTime>
     </File>
     <File Include="View/PRIssue/LoadDrawing.aspx">
       <publishTime>04/17/2025 09:36:56</publishTime>
@@ -7648,7 +7660,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>02/07/2025 15:00:12</publishTime>
     </File>
     <File Include="View/PRIssue/LoadSending.aspx">
-      <publishTime>09/23/2025 13:50:19</publishTime>
+      <publishTime>04/11/2025 14:25:09</publishTime>
     </File>
     <File Include="View/PRIssue/LoadSendingSparePart.aspx">
       <publishTime>08/29/2025 15:20:58</publishTime>
@@ -7711,7 +7723,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/17/2025 11:41:55</publishTime>
     </File>
     <File Include="View/Site1.Master">
-      <publishTime>10/10/2025 12:28:27</publishTime>
+      <publishTime>11/04/2025 09:16:15</publishTime>
     </File>
     <File Include="View/Stock/CheckStock.aspx">
       <publishTime>09/30/2025 14:23:30</publishTime>
@@ -7834,7 +7846,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/31/2023 08:16:43</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>09/29/2025 08:33:17</publishTime>
+      <publishTime>11/05/2025 08:55:28</publishTime>
     </File>
     <File Include="WebService1.asmx">
       <publishTime>05/31/2023 08:16:43</publishTime>

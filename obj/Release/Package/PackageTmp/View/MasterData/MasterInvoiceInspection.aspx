@@ -49,7 +49,7 @@
 
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 try {
                     const res2 = await fetch(URLAPI + 'PR/UploadZipInvoiceFile', {
                         method: 'POST',
@@ -110,7 +110,7 @@
                 };
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                     URLAPI = "http://localhost:5246/";
+                     //URLAPI = "http://localhost:5246/";
                      try {
                          const res2 = await fetch(URLAPI + 'PR/UploadZipInspectionFile', {
                              method: 'POST',
@@ -163,7 +163,7 @@
 
 
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                    URLAPI = "http://localhost:5246/";
+                    //URLAPI = "http://localhost:5246/";
                     try {
                         const res2 = await fetch(URLAPI + 'PR/UpdateDataInvoiceByExcel', {
                             method: 'POST',
@@ -422,7 +422,7 @@
             var listData = [];
             listData.push(payload);
             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-            URLAPI = "http://localhost:5246/";
+            //URLAPI = "http://localhost:5246/";
             try {
                 const res2 = await fetch(URLAPI + 'PR/UpdateDataInvoice', {
                     method: 'PUT',

@@ -125,7 +125,6 @@
                 }
             });
         }
-
         function bindDataReload() {
             $.ajax({
                 type: "POST",
@@ -173,17 +172,21 @@
                             { "data": "JIG_NAME" },
                             { "data": "JIG_CODE" },
                             {
-                              
+
                                 "data": function (row, type, val, meta) {
                                     if (row.TYPE_ATTACH == "1") {
                                         return "Drawing By CHT"
                                     }
-                                    if (row.TYPE_ATTACH == "2") {
+                                    else if (row.TYPE_ATTACH == "2") {
                                         return "Drawing By Oversea"
                                     }
-                                    if (row.TYPE_ATTACH == "3") {
+                                    else if (row.TYPE_ATTACH == "3") {
                                         return "Drawing By Supplier"
                                     }
+                                    else {
+                                        return "-"
+                                    }
+
                                 }
                             },
                             { "data": "MODEL" },
@@ -191,6 +194,7 @@
                             { "data": "JIGRANK" },
                             { "data": "PREPARED" },
                             { "data": "DATEPREPARED" },
+
                             {
                                 "targets": 0,
                                 "data": function (row, type, val, meta) {
@@ -583,7 +587,7 @@
                                 }
                             }).then((result) => {
                                 if (result.isConfirmed) {
-                                    bindDataReload();
+                                    bindData();
                                 }
                             });
                         }
@@ -615,15 +619,7 @@
 
                 });
             });
-
-
-
-
-
-
         });
-
-
         // Drawing Base64 
         var tempPDF = "0";
         var PDFProcess = {

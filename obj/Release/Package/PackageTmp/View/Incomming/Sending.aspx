@@ -58,7 +58,7 @@
                         //bindData($("#txtSearch").val());
 
                         var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                        URLAPI = "http://localhost:5246/";
+                       // URLAPI = "http://localhost:5246/";
                         fetch(URLAPI + 'Incoming/GetDataWaitSendToUser', {
                             method: 'POST', // ระบุ Method เป็น POST
                             headers: {
@@ -186,7 +186,7 @@
             });
             $('body').on('click', '#btnShowData', function () {
                 var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                URLAPI = "http://localhost:5246/";
+                //URLAPI = "http://localhost:5246/";
                 fetch(URLAPI + 'Incoming/GetDataWaitSendToUser', {
                     method: 'POST', // ระบุ Method เป็น POST
                     headers: {

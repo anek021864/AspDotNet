@@ -764,9 +764,7 @@
                                              Mana<br />
                                              13-Jul-2024</label></td>
                                      <td>
-                                      <label id="lbCheckBy">
-    Mana<br />
-    13-Jul-2024</label>
+                                      <label id="lbCheckBy">Mana<br />13-Jul-2024</label>
                                      </td>
                                      <td>
                                             <button style="width: 100%; font-weight: bold" type="button" id="btnConfirm" class="btn btn-primary"><i class="fa fa-check"></i>&nbsp;&nbsp;Approve</button>
