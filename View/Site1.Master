@@ -1312,1653 +1312,1653 @@ Nakornratchasima Province   30380
         <script src="../../js/sweetalert2@11.js"></script>
         <script src="../../js/jszip.min.js"></script>
 
-
-        <script type="text/javascript" charset="utf-8">
-            function formatDate(_date) {
-
-
-                if (_date == null)
-                    return "";
-
-
-                //var dateDue = moment(_date, "DD-MM-YYYY");
-                //return dateDue.format("D/M/YYYY");
-
-                // 1. แยกส่วนประกอบของวันที่ออกจากรูปแบบ "DD-MM-YYYY"
-                const parts = _date.split('-'); // ["31", "12", "2025"]
-
-                // **ข้อควรระวังสำคัญ:** เดือนใน JavaScript Date object เริ่มนับจาก 0 (ม.ค. = 0)
-                const day = parseInt(parts[0], 10);
-                const monthIndex = parseInt(parts[1], 10) - 1; // ลบ 1 เพื่อให้เป็น 0-indexed
-                const year = parseInt(parts[2], 10);
-
-                // 2. สร้างวัตถุ Date ของ JavaScript
-                const dateDue = new Date(year, monthIndex, day);
-
-                // 3. จัดรูปแบบเป็น "D/M/YYYY" (ไม่มีเลขศูนย์นำหน้า)
-                const formattedDay = dateDue.getDate();     // 'D'
-                const formattedMonth = dateDue.getMonth() + 1; // 'M'
-                const formattedYear = dateDue.getFullYear();  // 'YYYY'
-
-                return `${formattedDay}/${formattedMonth}/${formattedYear}`;
-            }
-            function formatCurrency(amount) {
-                const formatter = new Intl.NumberFormat('th-TH', {
-                    style: 'currency',
-                    currency: 'THB',
-                    minimumFractionDigits: 2, // จำนวนทศนิยมขั้นต่ำ
-                    maximumFractionDigits: 2, // จำนวนทศนิยมสูงสุด
-                });
-                return formatter.format(amount).replace('฿', ''); // ลบสัญลักษณ์ ฿
-            }
-
-            function refesh_token() {
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>';
-                var request_refeshToken = null;
-                var token_new = null;
-                let userString = sessionStorage.getItem('user');
-                let user = JSON.parse(userString);
-                request_refeshToken =
-                {
-                    accessToken: user.accessToken,
-                    refreshToken: user.refreshToken,
-                    expiry: user.expiry,
-                    brand: user.brand,
-                    name: user.name
-
-                };
-                $.ajax({
-                    type: "POST", // ส่ง request แบบ POST
-                    url: URLAPI + "login/refresh", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify(request_refeshToken), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    async: false,
-                    success: function (res) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-                        // token = res.token; // แสดงผลลัพธ์จาก API ใน console
-                        //  sessionStorage.Token = token;
-
-                        token_new =
-                        {
-                            accessToken: res.accessToken,
-                            refreshToken: res.refreshToken,
-                            expiry: res.expiry
-                        };
-                        let userString = JSON.stringify(token_new);
-                        sessionStorage.setItem('user', userString);
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-                        alert("request api error :" + t + u); // แสดง error message ใน console
-
-                        return false;
-
-                    }
-                });
-
-            }
-            function Alert(Massage) {
-                $('#modalTimeOut').modal({
-                    backdrop: 'static',
-                    keyboard: false
-                });
-            }
-
-            function CountAcceptJobTDMByJ4() {
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData = JSON.stringify("7");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-                    url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    async: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-                        if (xhr.status != "200") {
-                            alert(status);
-                            alert("Can't read data job request.Please try again or loguot and login again.");
-                            checkApi = false;
-
-                        }
-
-                        $("#lbCountAcceptJobTDMByJ4").text(response.length);
-
-                        // $(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountAcceptJobTDMByJ4").text("0");
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountAcceptJobTDMByMgr() {
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData = JSON.stringify("8");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-                    url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    async: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-                        if (xhr.status != "200") {
-                            alert(status);
-                            alert("Can't read data job request.Please try again or loguot and login again.");
-                            checkApi = false;
-
-                        }
-
-                        $("#lbCountAcceptJobTDMByMgr").text(response.length);
-
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountAcceptJobTDMByMgr").text("0");
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountAcceptJobTDMByGM() {
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData = JSON.stringify("9,1004");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-                    url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    async: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-                        if (xhr.status != "200") {
-                            alert(status);
-                            alert("Can't read data job request.Please try again or loguot and login again.");
-                            checkApi = false;
-
-                        }
-
-                        $("#lbCountAcceptJobTDMByGM").text(response.length);
-
-
-
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountAcceptJobTDMByGM").text("0");
-                        // $(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountReceiveDeliverySlip() {
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData = JSON.stringify("2,2.5");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    async: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-                        if (xhr.status != "200") {
-                            alert(status);
-                            alert("Can't read data job request.Please try again or loguot and login again.");
-                            checkApi = false;
-
-                        }
-
-                        $("#lbCountReceiveDeliverySlip").text(response.length);
-
-
-
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountReceiveDeliverySlip").text("0");
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountAcceptDeliverySlip() {
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData = JSON.stringify("3");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    async: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-                        if (xhr.status != "200") {
-                            alert(status);
-                            alert("Can't read data job request.Please try again or loguot and login again.");
-                            checkApi = false;
-
-                        }
-
-                        $("#lbCountAcceptDeliverySlip").text(response.length);
-
-
-
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountAcceptDeliverySlip").text("0");
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-
-            function CountPrepareIntra() {
-                var checkApi = true;
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var dataTemp = {
-                    AccountCode: "",
-                    BudgetCode: "",
-                    ChargWC: "",
-                    ControlNumber: "-",
-                    CurrentStatusId: "0,101",
-                    IssueNo: "-",
-                    JobNumber: "",
-                    Subledger: "",
-                    UserId: "",
-
-                };
-                //URLAPI = "http://localhost:5246/";
-                getCookie('token');
-                checkToken(URLAPI);
-                // var jsonData = JSON.stringify(IntraCompany);
-                $.ajax({
-                    url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json; charset=utf-8 ',
-                    },
-                    //dataType: "json",
-                    sync: true,
-                    data: JSON.stringify(dataTemp),
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountPrepareIntra").text(response.length);
-                        CountCheckIntra();
-
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        if (error.status == "405") {
-                            alert(error.responseText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "404") {
-                            alert(error.statusText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "401") {
-                            alert(error.statusText);
-                            alert("Time out. Please logout and login again.");
-                        }
-                        checkApi = false;
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountCheckIntra() {
-                var checkApi = true;
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var dataTemp = {
-                    AccountCode: "",
-                    BudgetCode: "",
-                    ChargWC: "",
-                    ControlNumber: "-",
-                    CurrentStatusId: "1",
-                    IssueNo: "-",
-                    JobNumber: "",
-                    Subledger: "",
-                    UserId: "",
-
-                };
-                // URLAPI = "http://localhost:5246/";
-                getCookie('token');
-                checkToken(URLAPI);
-                // var jsonData = JSON.stringify(IntraCompany);
-                $.ajax({
-                    url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json; charset=utf-8 ',
-                    },
-                    //dataType: "json",
-                    sync: true,
-                    data: JSON.stringify(dataTemp),
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountCheckIntra").text(response.length);
-                        CountApproveIntra();
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        if (error.status == "405") {
-                            alert(error.responseText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "404") {
-                            alert(error.statusText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "401") {
-                            alert(error.statusText);
-                            alert("Time out. Please logout and login again.");
-                        }
-                        checkApi = false;
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountApproveIntra() {
-                var checkApi = true;
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var dataTemp = {
-                    AccountCode: "",
-                    BudgetCode: "",
-                    ChargWC: "",
-                    ControlNumber: "-",
-                    CurrentStatusId: "2",
-                    IssueNo: "-",
-                    JobNumber: "",
-                    Subledger: "",
-                    UserId: "",
-
-                };
-                // URLAPI = "http://localhost:5246/";
-                getCookie('token');
-                checkToken(URLAPI);
-                // var jsonData = JSON.stringify(IntraCompany);
-                $.ajax({
-                    url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json; charset=utf-8 ',
-                    },
-                    //dataType: "json",
-                    sync: true,
-                    data: JSON.stringify(dataTemp),
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountApproveIntra").text(response.length);
-                        $("#lbCountAllIntra").text(
-                            parseInt($("#lbCountPrepareIntra").text()) +
-                            parseInt($("#lbCountCheckIntra").text()) +
-                            parseInt($("#lbCountApproveIntra").text()));
-                        // $(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        if (error.status == "405") {
-                            alert(error.responseText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "404") {
-                            alert(error.statusText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "401") {
-                            alert(error.statusText);
-                            alert("Time out. Please logout and login again.");
-                        }
-                        checkApi = false;
-                        // $(':loading').loading('stop');
-                    }
-                });
-            }
-
-            function downloadDrawingMR(orderId) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData1 = JSON.stringify(orderId);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadDrawingForModify', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'drawing.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        $(':loading').loading('stop');
-                    });
-
-            }
-            function downloadInspectionMR(orderId) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData1 = JSON.stringify(orderId);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadInspectionForModify', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'inspection-standard.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        $(':loading').loading('stop');
-                    });
-
-            }
-            function downloadEstimateCostMR(orderId) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/"
-
-                var jsonData1 = JSON.stringify(orderId);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadEstimatcostForModify', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'estimate-cost.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        $(':loading').loading('stop');
-                    });
-
-            }
-
-
-            function DownloadDrawing(JigCode) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData1 = JSON.stringify(JigCode);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadDrawing', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'drawing.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        $(':loading').loading('stop');
-                    });
-
-            }
-            function DownloadInspection(JigCode) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData1 = JSON.stringify(JigCode);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadInspectionFile', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'inspection-standard.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        $(':loading').loading('stop');
-                    });
-
-            }
-            function DownloadEstimateCost(JigCode) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData1 = JSON.stringify(JigCode);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadEstimateCostFile', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'estimate-cost.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        $(':loading').loading('stop');
-                    });
-
-            }
-
-            function DownloadOtherFile(orderId) {
-                //   วิธีเรียกใช้ Api download drawing
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                var jsonData1 = JSON.stringify(orderId);
-                // ตั้งค่า options สำหรับการ fetch
-                const options = {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
-                };
-                $("#modalDetailOrder").loading({
-                    theme: 'dark',
-                    message: 'Please wait...',
-                    start: true
-                });
-                // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
-                fetch(URLAPI + 'Process2/DownloadOtherFile', options)
-                    .then(response => response.blob()) // แปลง response เป็น blob
-                    .then(blob => {
-                        // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
-                        const url = window.URL.createObjectURL(blob);
-
-                        // สร้าง element สำหรับลิงก์ดาวน์โหลด
-                        const downloadLink = document.createElement('a');
-                        downloadLink.href = url;
-                        downloadLink.download = 'more-attach.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
-                        document.body.appendChild(downloadLink);
-
-                        // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
-                        downloadLink.click();
-
-                        // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
-                        document.body.removeChild(downloadLink);
-
-                        // ลบ URL object ออกจากหน่วยความจำ
-                        window.URL.revokeObjectURL(url);
-                        $(':loading').loading('stop');
-                    })
-                    .catch(error => {
-                        // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
-                        alert("File not found !!!");
-                        $(':loading').loading('stop');
-                    });
-            }
-
-            function CountFromDeptCheckTransfer() {
-
-
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "1",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Transfer/GetDataFromDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    //sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-
-                        $("#lbFromCheckTransfer").text(response.length);
-                        CountFromDeptApproveTransfer();
-
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-            function CountFromDeptApproveTransfer() {
-
-
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "2",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Transfer/GetDataFromDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    // sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-                        var CountNo = 1;
-                        $("#lbFromApproveTransfer").text(response.length);
-
-                        var count1 = $("#lbFromApproveTransfer").text();
-                        var count2 = parseFloat($("#lbFromCheckTransfer").text());
-
-
-
-                        $("#lbCountAllFromTransfer").text(parseFloat(count1) + parseFloat(count2));
-
-                        CountToDeptCheckTransfer();
-
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-            function CountToDeptCheckTransfer() {
-                var result = "";
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "3",
-                    ToDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    //sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-                        var CountNo = 1;
-
-                        $("#lbToCheckTransfer").text(response.length);
-                        CountToDeptApproveTransfer();
-
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-            function CountToDeptApproveTransfer() {
-
-
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "4",
-                    ToDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    //sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-                        $("#lbToApproveTransfer").text(response.length);
-                        CountToDeptReceiveTransfer();
-
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-            function CountToDeptReceiveTransfer() {
-                var result = "";
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "5",
-                    ToDept: sessionStorage.DivCls
-                };
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    //sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-                        $("#lbToReceiveTransfer").text(response.length);
-
-                        var count = $("#lbToReceiveTransfer").text();
-                        var count1 = $("#lbToCheckTransfer").text();
-                        var count2 = $("#lbToApproveTransfer").text();
-                        $("#lbCountAllToTransfer").text(parseFloat(count) + parseFloat(count1) + parseFloat(count2));
-                        CountWaitPdeReceive();
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-
-
-
-
-            function CountWaitPdeReceive() {
-                var result = "";
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "1",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json; charset=utf-8 ',
-                    },
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify("3"), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    //sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-
-                        $("#lbCountReceiveDeliverySlip").text(response.length);
-                        CountWaitPdeInspection();
-
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-            function CountWaitPdeInspection() {
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-
-                $.ajax({
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    data: JSON.stringify("4"), // ส่งข้อมูลแบบ JSON
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    //sync: false,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response) {
-
-                        $("#lbCountAcceptDeliverySlip").text(response.length);
-                        CountWaitPdeJ4Check();
-
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-
-                    }
-                });
-            }
-
-
-            function CountWaitPdeJ4Check() {
-
-                var checkApi = true;
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-
-                var jsonData = JSON.stringify("5,102");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    //  sync: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountJ4CheckDeliverySlip").text(response.length);
-                        CountWaitGmApprove();
-                        // $(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        if (error.status == "405") {
-                            alert(error.responseText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "404") {
-                            alert(error.statusText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "401") {
-                            alert(error.statusText);
-                            alert("Time out. Please logout and login again.");
-                        }
-                        checkApi = false;
-                        //$(':loading').loading('stop');
-                    }
-                });
-
-
-            }
-
-            function CountWaitGmApprove() {
-
-                var checkApi = true;
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-
-                var jsonData = JSON.stringify("2.2");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-
-                    url: URLAPI + "Process5/GetGMPDEApproveCostDif", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    //sync: false,
-                    data: jsonData,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-
-                        $("#lbCountGMApproveDeliverySlip").text(response.length);
-                        CountWaitMgrApprove();
-                        //$(':loading').loading('stop');
-
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        if (error.status == "405") {
-                            alert(error.responseText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "404") {
-                            alert(error.statusText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "401") {
-                            alert(error.statusText);
-                            alert("Time out. Please logout and login again.");
-                        }
-                        checkApi = false;
-                        //$(':loading').loading('stop');
-                    }
-                });
-
-            }
-
-            function CountWaitMgrApprove() {
-
-                var checkApi = true;
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-
-                var jsonData = JSON.stringify("5.1");
-                getCookie('token');
-                checkToken(URLAPI);
-                $.ajax({
-
-                    url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    type: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + valAccess,
-                        'Content-Type': 'application/json',
-                    },
-                    dataType: "json",
-                    //  sync: false,
-                    data: jsonData,
-                    beforeSend: function () {
-
-                    },
-                    success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
-
-
-                        $("#lbCountMgrApproveDeliverySlip").text(response.length);
-                        CountAllDeliverySlip();
-                    },
-                    error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
-
-                        if (error.status == "405") {
-                            alert(error.responseText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "404") {
-                            alert(error.statusText); // แสดง error message ใน console''
-
-                        }
-                        if (error.status == "401") {
-                            alert(error.statusText);
-                            alert("Time out. Please logout and login again.");
-                        }
-                        checkApi = false;
-                       // $(':loading').loading('stop');
-                    }
-                });
-
-            }
-
-            function CountAllDeliverySlip() {
-                $("#lbCountAllAcceptJobTDM").text(parseInt($("#lbCountAcceptJobTDMByGM").text()) + parseInt($("#lbCountAcceptJobTDMByMgr").text()) + parseInt($("#lbCountAcceptJobTDMByJ4").text()));
-                $("#lbCountAllDeliverySlip").text(parseInt($("#lbCountReceiveDeliverySlip").text())
-                    + parseInt($("#lbCountAcceptDeliverySlip").text())
-                    + parseInt($("#lbCountGMApproveDeliverySlip").text())
-                    + parseInt($("#lbCountJ4CheckDeliverySlip").text())
-                    + parseInt($("#lbCountMgrApproveDeliverySlip").text())
-                );
-            }
-
-
-            function CountOnProcessMaking() {
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "1",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Incoming/GetDataOnProcessMaking", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    sync: false,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response) {
-
-                        $("#lbCountOnProcessMarking").text(response.length);
-                        //$(':loading').loading('stop');
-                        CountWaitReceive();
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountWaitReceive() {
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "1",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Incoming/GetDataWaitReceive", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    sync: false,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response) {
-
-                        $("#lbCountWaitReceive").text(response.length);
-                        CountDebugFinish();
-                        //$(':loading').loading('stop');
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountDebugFinish() {
-                var result = "";
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "1",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Incoming/GetDataDebugFinish", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    sync: false,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response) {
-
-                        $("#lbCountDebugFinish").text(response.length);
-                        CountWaitIssueDocument();
-                        //$(':loading').loading('stop');
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountWaitIssueDocument() {
-                var result = "";
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                const data = {
-                    StockId: "4",
-                    Times: "5",
-                    StatusTransfer: "1",
-                    FromDept: sessionStorage.DivCls
-                };
-
-                $.ajax({
-                    type: "POST",
-                    url: URLAPI + "Incoming/GetDataWaitIssueDocument", // URL ของ API endpoint ที่ต้องการเรียกใช้
-                    contentType: "application/json; charset=utf-8", // ระบุ content type
-                    data: JSON.stringify(""), // ส่งข้อมูลแบบ JSON
-                    sync: false,
-                    beforeSend: function () {
-                        //$('body ').loading({
-                        //    theme: 'dark',
-                        //    message: 'Please wait...',
-                        //    start: true
-                        //});
-                    },
-                    success: function (response) {
-
-                        $("#lbCountWaitIssueDocument").text(response.length);
-                       // $(':loading').loading('stop');
-                        CountWaitJudement();
-                    },
-                    error: function (XMLHttpRequest, textStatus, errorThrown) {
-                        alert(errorThrown);
-                        //$(':loading').loading('stop');
-                    }
-                });
-            }
-            function CountWaitJudement() {
-                var data = {
-                    "controlNumber": "2",
-                    "createBy": sessionStorage.Empno,
-                    "currentStaus": "100",
-
-                };
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                fetch(URLAPI + 'Incoming/GetDataWaitJudement', {
-                    method: 'POST', // ระบุ Method เป็น POST
-                    headers: {
-                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
-                    },
-                    // body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(dataJson => {
-
-                        $("#lbCountWaitCheckDocument").text(dataJson.length);
-                        CountWaitSendToUser();
-                    })
-                    .catch(error => {
-                        console.error('GetDataWaitJudement:', error);
-                    });
-            }
-            function CountWaitSendToUser() {
-                var data = {
-                    "controlNumber": "2",
-                    "createBy": sessionStorage.Empno,
-                    "currentStaus": "100",
-
-                };
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                fetch(URLAPI + 'Incoming/GetDataWaitSendToUser', {
-                    method: 'POST', // ระบุ Method เป็น POST
-                    headers: {
-                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
-                    },
-                    body: JSON.stringify(""), // แปลง JavaScript object เป็น JSON string
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(dataJson => {
-
-                        $("#lbCountSendToUser").text(dataJson.length);
-                        var countAll = parseInt($("#lbCountSendToUser").text())
-                            + parseInt($("#lbCountOnProcessMarking").text())
-                            + parseInt($("#lbCountWaitReceive").text())
-                            + parseInt($("#lbCountDebugFinish").text())
-                            + parseInt($("#lbCountWaitIssueDocument").text())
-                            + parseInt($("#lbCountWaitCheckDocument").text());
-                        $("#lbCountAllIncoming").text(countAll);
-                    })
-                    .catch(error => {
-                        console.error('GetDataWaitSendToUser:', error);
-                    });
-            }
-
-
-            // Confirmation sheet
-            function CountWaitCheckConfirmationSheet() {
-                var data = {
-                    "controlNumber": "2",
-                    "approveNext": sessionStorage.Empno,
-                    "currentStaus": "1",
-
-                };
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
-                    method: 'POST', // ระบุ Method เป็น POST
-                    headers: {
-                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
-                    },
-                    body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(dataJson => {
-                        $("#lbCountWaitCheckConfirmationSheet").text(dataJson.length);
-                        CountWaitApproveConfirmationSheet();
-
-                        if (dataJson.length == 0) {
-
-                            var data = {
-                                "controlNumber": "2",
-                                "approveNext": "",
-                                "currentStaus": "1",
-
-                            };
-
-                            var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                            //URLAPI = "http://localhost:5246/";
-                            fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
-                                method: 'POST', // ระบุ Method เป็น POST
-                                headers: {
-                                    'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
-                                },
-                                body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
-                            })
-                                .then(response => {
-                                    if (!response.ok) {
-                                        throw new Error(`HTTP error! status: ${response.status}`);
-                                    }
-                                    return response.json();
-                                })
-                                .then(dataJson => {
-                                    $("#lbCountWaitCheckConfirmationSheet").text(dataJson.length);
-                                    CountWaitApproveConfirmationSheet();
-
-                                })
-                                .catch(error => {
-                                    console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
-                                });
-                        }
-
-                    })
-                    .catch(error => {
-                        console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
-                    });
-            }
-            function CountWaitApproveConfirmationSheet() {
-                var data = {
-                    "controlNumber": "2",
-                    "approveNext": "",
-                    "currentStaus": "2",
-
-                };
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
-                    method: 'POST', // ระบุ Method เป็น POST
-                    headers: {
-                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
-                    },
-                    body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(dataJson => {
-                        $("#lbCountWaitApproveConfirmationSheet").text(dataJson.length);
-                        CountReturnConfirmationSheet();
-                    })
-                    .catch(error => {
-                        console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
-                    });
-            }
-            function CountReturnConfirmationSheet() {
-                var data = {
-                    "controlNumber": "2",
-                    "createBy": sessionStorage.Empno,
-                    "currentStaus": "100",
-
-                };
-
-                var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
-                //URLAPI = "http://localhost:5246/";
-                fetch(URLAPI + 'Incoming/GetDatReturnConfirmationSheet', {
-                    method: 'POST', // ระบุ Method เป็น POST
-                    headers: {
-                        'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
-                    },
-                    body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(dataJson => {
-                        $("#lbCountReturnConfirmationSheet").text(dataJson.length);
-                        var _return = parseInt($("#lbCountReturnConfirmationSheet").text());
-                        var _waitCheck = parseInt($("#lbCountWaitCheckConfirmationSheet").text());
-                        var _waitApprove = parseInt($("#lbCountWaitApproveConfirmationSheet").text());
-                        $("#lbCountAllConfirmationSheet").text(_return + _waitCheck + _waitApprove);
-                    })
-                    .catch(error => {
-                        console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
-                    });
-            }
-            function unselectRadioByName(name) {
-                const radios = document.getElementsByName(name);
-                radios.forEach(radio => {
-                    radio.checked = false;
-                });
-            }
-            $(document).ready(function () {
-
-
-                //document.head.querySelectorAll('script').forEach(function (item, i) {
-                //    if (item.src.indexOf('$$REVISION$$') > 0) {
-                //        let src = item.src.replace('?$$REVISION$$', '');
-                //        let scriptElem = document.createElement('script');
-                //        scriptElem.type = "text/javascript";
-                //        scriptElem.src = src + '?v=' + fileVersion;
-                //        document.head.appendChild(scriptElem);
-                //        document.head.removeChild(item);
-                //    }
-                //})
-
-
-                if (sessionStorage.Empno == undefined) {
-                    $('#modalAccess').modal({
-                        backdrop: 'static',
-                        keyboard: false
-                    });
-                }
-                else {
-                    CountAcceptJobTDMByJ4();
-                    CountAcceptJobTDMByMgr();
-                    CountAcceptJobTDMByGM();
-                    CountReceiveDeliverySlip();
-                    CountAcceptDeliverySlip();
-                    //CountPrepareIntra();
-
-                    CountFromDeptCheckTransfer();
-                    CountWaitPdeReceive();
-
-
-                    CountOnProcessMaking();
-                    CountWaitCheckConfirmationSheet();
-                    $("#lbWelcom").append(sessionStorage.Welcome);
-                    $("#imgPic").attr("src", sessionStorage.Picture);
-                }
-
-                $('body').on('click', '#btngotoLogin', function () {
-
-                    window.location = '../../View/Login.aspx';
-                });
-                $('body').on('click', '#btngotoTimeOut', function () {
-                    window.location = '../../View/Login.aspx';
-                });
-                $('body').on('click', '#Logout', function () {
-                    window.location = '../../View/Login.aspx';
-                });
-            });
-        </script>
+             <script type="text/javascript" charset="utf-8">
+
+                 function formatDate(_date) {
+                     //var dateDue = moment(_date, "DD-MM-YYYY");
+                     //return dateDue.format("D/M/YYYY");
+                     // 1. แยกส่วนประกอบของวันที่ออกจากรูปแบบ "DD-MM-YYYY"
+                     // สมมติว่า _date คือ "2025-09-29" (ISO 8601)
+                     //const dateString = "2025-09-29";
+
+                     // JavaScript Date Object อ่าน ISO 8601 ได้ทันที!
+                     //const dateDue = new Date(_date);
+
+                     //// การจัดรูปแบบด้วย JS ล้วน (Vanilla JS)
+                     //const formattedDay = dateDue.getDate();
+                     //const formattedMonth = dateDue.getMonth() + 1;
+                     //const formattedYear = dateDue.getFullYear();
+
+                     var expectedFormats = [
+                         "DD-MM-YYYY",  // รูปแบบที่คุณคาดหวังในปัจจุบัน
+                         "MM/DD/YYYY",  // รูปแบบที่อาจจะเจอในอนาคต (เช่น สหรัฐฯ)
+                         "YYYY-MM-DD"   // รูปแบบมาตรฐาน ISO 8601
+                     ];
+
+                     // Moment.js จะลองแปลงตามลำดับ จนกว่าจะสำเร็จ
+                     var dateDue = moment(_date, expectedFormats);
+
+                     // ส่วนการแสดงผลยังคงเดิม
+                     return dateDue.format("D/M/YYYY");
+
+
+
+                     return `${formattedDay}/${formattedMonth}/${formattedYear}`;
+                 }
+
+                 function formatCurrency(amount) {
+                     const formatter = new Intl.NumberFormat('th-TH', {
+                         style: 'currency',
+                         currency: 'THB',
+                         minimumFractionDigits: 2, // จำนวนทศนิยมขั้นต่ำ
+                         maximumFractionDigits: 2, // จำนวนทศนิยมสูงสุด
+                     });
+                     return formatter.format(amount).replace('฿', ''); // ลบสัญลักษณ์ ฿
+                 }
+
+                 function refesh_token() {
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>';
+                     var request_refeshToken = null;
+                     var token_new = null;
+                     let userString = sessionStorage.getItem('user');
+                     let user = JSON.parse(userString);
+                     request_refeshToken =
+                     {
+                         accessToken: user.accessToken,
+                         refreshToken: user.refreshToken,
+                         expiry: user.expiry,
+                         brand: user.brand,
+                         name: user.name
+
+                     };
+                     $.ajax({
+                         type: "POST", // ส่ง request แบบ POST
+                         url: URLAPI + "login/refresh", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         data: JSON.stringify(request_refeshToken), // ส่งข้อมูลแบบ JSON
+                         contentType: "application/json; charset=utf-8", // ระบุ content type
+                         async: false,
+                         success: function (res) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                             // token = res.token; // แสดงผลลัพธ์จาก API ใน console
+                             //  sessionStorage.Token = token;
+
+                             token_new =
+                             {
+                                 accessToken: res.accessToken,
+                                 refreshToken: res.refreshToken,
+                                 expiry: res.expiry
+                             };
+                             let userString = JSON.stringify(token_new);
+                             sessionStorage.setItem('user', userString);
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+                             alert("request api error :" + t + u); // แสดง error message ใน console
+
+                             return false;
+
+                         }
+                     });
+
+                 }
+                 function Alert(Massage) {
+                     $('#modalTimeOut').modal({
+                         backdrop: 'static',
+                         keyboard: false
+                     });
+                 }
+
+                 function CountAcceptJobTDMByJ4() {
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData = JSON.stringify("7");
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     $.ajax({
+                         url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json',
+                         },
+                         dataType: "json",
+                         async: false,
+                         data: jsonData,
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                             if (xhr.status != "200") {
+                                 alert(status);
+                                 alert("Can't read data job request.Please try again or loguot and login again.");
+                                 checkApi = false;
+
+                             }
+
+                             $("#lbCountAcceptJobTDMByJ4").text(response.length);
+
+                             // $(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountAcceptJobTDMByJ4").text("0");
+                             //$(':loading').loading('stop');
+                         }
+                     });
+                 }
+                 function CountAcceptJobTDMByMgr() {
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData = JSON.stringify("8");
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     $.ajax({
+                         url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json',
+                         },
+                         dataType: "json",
+                         async: false,
+                         data: jsonData,
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                             if (xhr.status != "200") {
+                                 alert(status);
+                                 alert("Can't read data job request.Please try again or loguot and login again.");
+                                 checkApi = false;
+
+                             }
+
+                             $("#lbCountAcceptJobTDMByMgr").text(response.length);
+
+                             //$(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountAcceptJobTDMByMgr").text("0");
+                             //$(':loading').loading('stop');
+                         }
+                     });
+                 }
+                 function CountAcceptJobTDMByGM() {
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData = JSON.stringify("9,1004");
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     $.ajax({
+                         url: URLAPI + "Process3/GetJobRequest", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json',
+                         },
+                         dataType: "json",
+                         async: false,
+                         data: jsonData,
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                             if (xhr.status != "200") {
+                                 alert(status);
+                                 alert("Can't read data job request.Please try again or loguot and login again.");
+                                 checkApi = false;
+
+                             }
+
+                             $("#lbCountAcceptJobTDMByGM").text(response.length);
+
+
+
+                             //$(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountAcceptJobTDMByGM").text("0");
+                             // $(':loading').loading('stop');
+                         }
+                     });
+                 }
+                 function CountReceiveDeliverySlip() {
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData = JSON.stringify("2,2.5");
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     $.ajax({
+                         url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json',
+                         },
+                         dataType: "json",
+                         async: false,
+                         data: jsonData,
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                             if (xhr.status != "200") {
+                                 alert(status);
+                                 alert("Can't read data job request.Please try again or loguot and login again.");
+                                 checkApi = false;
+
+                             }
+
+                             $("#lbCountReceiveDeliverySlip").text(response.length);
+
+
+
+                             //$(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountReceiveDeliverySlip").text("0");
+                             //$(':loading').loading('stop');
+                         }
+                     });
+                 }
+                 function CountAcceptDeliverySlip() {
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData = JSON.stringify("3");
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     $.ajax({
+                         url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json',
+                         },
+                         dataType: "json",
+                         async: false,
+                         data: jsonData,
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                             if (xhr.status != "200") {
+                                 alert(status);
+                                 alert("Can't read data job request.Please try again or loguot and login again.");
+                                 checkApi = false;
+
+                             }
+
+                             $("#lbCountAcceptDeliverySlip").text(response.length);
+
+
+
+                             //$(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountAcceptDeliverySlip").text("0");
+                             //$(':loading').loading('stop');
+                         }
+                     });
+                 }
+
+                 function CountPrepareIntra() {
+                     var checkApi = true;
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var dataTemp = {
+                         AccountCode: "",
+                         BudgetCode: "",
+                         ChargWC: "",
+                         ControlNumber: "-",
+                         CurrentStatusId: "0,101",
+                         IssueNo: "-",
+                         JobNumber: "",
+                         Subledger: "",
+                         UserId: "",
+
+                     };
+                     //URLAPI = "http://localhost:5246/";
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     // var jsonData = JSON.stringify(IntraCompany);
+                     $.ajax({
+                         url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json; charset=utf-8 ',
+                         },
+                         //dataType: "json",
+                         sync: true,
+                         data: JSON.stringify(dataTemp),
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountPrepareIntra").text(response.length);
+                             CountCheckIntra();
+
+                             //$(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             if (error.status == "405") {
+                                 alert(error.responseText); // แสดง error message ใน console''
+
+                             }
+                             if (error.status == "404") {
+                                 alert(error.statusText); // แสดง error message ใน console''
+
+                             }
+                             if (error.status == "401") {
+                                 alert(error.statusText);
+                                 alert("Time out. Please logout and login again.");
+                             }
+                             checkApi = false;
+                             //$(':loading').loading('stop');
+                         }
+                     });
+                 }
+                 function CountCheckIntra() {
+                     var checkApi = true;
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var dataTemp = {
+                         AccountCode: "",
+                         BudgetCode: "",
+                         ChargWC: "",
+                         ControlNumber: "-",
+                         CurrentStatusId: "1",
+                         IssueNo: "-",
+                         JobNumber: "",
+                         Subledger: "",
+                         UserId: "",
+
+                     };
+                     // URLAPI = "http://localhost:5246/";
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     // var jsonData = JSON.stringify(IntraCompany);
+                     $.ajax({
+                         url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json; charset=utf-8 ',
+                         },
+                         //dataType: "json",
+                         sync: true,
+                         data: JSON.stringify(dataTemp),
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountCheckIntra").text(response.length);
+                             CountApproveIntra();
+                             //$(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             if (error.status == "405") {
+                                 alert(error.responseText); // แสดง error message ใน console''
+
+                             }
+                             if (error.status == "404") {
+                                 alert(error.statusText); // แสดง error message ใน console''
+
+                             }
+                             if (error.status == "401") {
+                                 alert(error.statusText);
+                                 alert("Time out. Please logout and login again.");
+                             }
+                             checkApi = false;
+                             //$(':loading').loading('stop');
+                         }
+                     });
+                 }
+                 function CountApproveIntra() {
+                     var checkApi = true;
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var dataTemp = {
+                         AccountCode: "",
+                         BudgetCode: "",
+                         ChargWC: "",
+                         ControlNumber: "-",
+                         CurrentStatusId: "2",
+                         IssueNo: "-",
+                         JobNumber: "",
+                         Subledger: "",
+                         UserId: "",
+
+                     };
+                     // URLAPI = "http://localhost:5246/";
+                     getCookie('token');
+                     checkToken(URLAPI);
+                     // var jsonData = JSON.stringify(IntraCompany);
+                     $.ajax({
+                         url: URLAPI + "Process6/GetWaitPrepareIntraCompany", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         type: 'POST',
+                         headers: {
+                             'Authorization': 'Bearer ' + valAccess,
+                             'Content-Type': 'application/json; charset=utf-8 ',
+                         },
+                         //dataType: "json",
+                         sync: true,
+                         data: JSON.stringify(dataTemp),
+                         beforeSend: function () {
+                             //$('body ').loading({
+                             //    theme: 'dark',
+                             //    message: 'Please wait...',
+                             //    start: true
+                             //});
+                         },
+                         success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+
+                             $("#lbCountApproveIntra").text(response.length);
+                             $("#lbCountAllIntra").text(
+                                 parseInt($("#lbCountPrepareIntra").text()) +
+                                 parseInt($("#lbCountCheckIntra").text()) +
+                                 parseInt($("#lbCountApproveIntra").text()));
+                             // $(':loading').loading('stop');
+
+                         },
+                         error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                             if (error.status == "405") {
+                                 alert(error.responseText); // แสดง error message ใน console''
+
+                             }
+                             if (error.status == "404") {
+                                 alert(error.statusText); // แสดง error message ใน console''
+
+                             }
+                             if (error.status == "401") {
+                                 alert(error.statusText);
+                                 alert("Time out. Please logout and login again.");
+                             }
+                             checkApi = false;
+                             // $(':loading').loading('stop');
+                         }
+                     });
+                 }
+
+                 function downloadDrawingMR(orderId) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData1 = JSON.stringify(orderId);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadDrawingForModify', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'drawing.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             $(':loading').loading('stop');
+                         });
+
+                 }
+                 function downloadInspectionMR(orderId) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData1 = JSON.stringify(orderId);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadInspectionForModify', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'inspection-standard.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             $(':loading').loading('stop');
+                         });
+
+                 }
+                 function downloadEstimateCostMR(orderId) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     //URLAPI = "http://localhost:5246/"
+
+                     var jsonData1 = JSON.stringify(orderId);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadEstimatcostForModify', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'estimate-cost.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             $(':loading').loading('stop');
+                         });
+
+                 }
+
+
+                 function DownloadDrawing(JigCode) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData1 = JSON.stringify(JigCode);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadDrawing', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'drawing.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             $(':loading').loading('stop');
+                         });
+
+                 }
+                 function DownloadInspection(JigCode) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData1 = JSON.stringify(JigCode);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadInspectionFile', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'inspection-standard.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             $(':loading').loading('stop');
+                         });
+
+                 }
+                 function DownloadEstimateCost(JigCode) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData1 = JSON.stringify(JigCode);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadEstimateCostFile', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'estimate-cost.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             $(':loading').loading('stop');
+                         });
+
+                 }
+
+                 function DownloadOtherFile(orderId) {
+                     //   วิธีเรียกใช้ Api download drawing
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     var jsonData1 = JSON.stringify(orderId);
+                     // ตั้งค่า options สำหรับการ fetch
+                     const options = {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json'
+                         },
+                         body: jsonData1 // ข้อมูลที่ต้องการส่ง (ถ้ามี)
+                     };
+                     $("#modalDetailOrder").loading({
+                         theme: 'dark',
+                         message: 'Please wait...',
+                         start: true
+                     });
+                     // เรียกใช้ fetch เพื่อเรียก API และรอรับ response กลับมา
+                     fetch(URLAPI + 'Process2/DownloadOtherFile', options)
+                         .then(response => response.blob()) // แปลง response เป็น blob
+                         .then(blob => {
+                             // สร้างลิงก์สำหรับดาวน์โหลดไฟล์
+                             const url = window.URL.createObjectURL(blob);
+
+                             // สร้าง element สำหรับลิงก์ดาวน์โหลด
+                             const downloadLink = document.createElement('a');
+                             downloadLink.href = url;
+                             downloadLink.download = 'more-attach.pdf'; // ชื่อไฟล์ที่ต้องการดาวน์โหลด
+                             document.body.appendChild(downloadLink);
+
+                             // คลิกที่ลิงก์เพื่อดาวน์โหลดไฟล์
+                             downloadLink.click();
+
+                             // ลบ element ลิงก์ดาวน์โหลดออกจาก DOM
+                             document.body.removeChild(downloadLink);
+
+                             // ลบ URL object ออกจากหน่วยความจำ
+                             window.URL.revokeObjectURL(url);
+                             $(':loading').loading('stop');
+                         })
+                         .catch(error => {
+                             // แสดงข้อความแจ้งเตือนหรือเกิดข้อผิดพลาดอื่นๆ ที่เกี่ยวข้อง
+                             alert("File not found !!!");
+                             $(':loading').loading('stop');
+                         });
+                 }
+
+                 function CountFromDeptCheckTransfer() {
+
+
+                     var result = "";
+
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     const data = {
+                         StockId: "4",
+                         Times: "5",
+                         StatusTransfer: "1",
+                         FromDept: sessionStorage.DivCls
+                     };
+
+                     $.ajax({
+                         type: "POST",
+                         url: URLAPI + "Transfer/GetDataFromDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                         data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                         contentType: "application/json; charset=utf-8", // ระบุ content type
+                         //sync: false,
+                         beforeSend: function () {
+
+                         },
+                         success: function (response) {
+
+                             $("#lbFromCheckTransfer").text(response.length);
+                             CountFromDeptApproveTransfer();
+
+                         },
+                         error: function (XMLHttpRequest, textStatus, errorThrown) {
+                             alert(errorThrown);
+
+                         }
+                     });
+                 }
+                 function CountFromDeptApproveTransfer() {
+
+
+                     var result = "";
+
+                     var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "2",
+                 FromDept: sessionStorage.DivCls
+             };
+
+             $.ajax({
+                 type: "POST",
+                 url: URLAPI + "Transfer/GetDataFromDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                // sync: false,
+                 beforeSend: function () {
+
+                 },
+                 success: function (response) {
+                     var CountNo = 1;
+                     $("#lbFromApproveTransfer").text(response.length);
+
+                     var count1 = $("#lbFromApproveTransfer").text();
+                     var count2 = parseFloat($("#lbFromCheckTransfer").text());
+
+
+
+                     $("#lbCountAllFromTransfer").text(parseFloat(count1) + parseFloat(count2));
+
+                     CountToDeptCheckTransfer();
+
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+
+                 }
+             });
+         }
+         function CountToDeptCheckTransfer() {
+             var result = "";
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "3",
+                 ToDept: sessionStorage.DivCls
+             };
+
+             $.ajax({
+                 type: "POST",
+                 url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                 //sync: false,
+                 beforeSend: function () {
+
+                 },
+                 success: function (response) {
+                     var CountNo = 1;
+
+                     $("#lbToCheckTransfer").text(response.length);
+                     CountToDeptApproveTransfer();
+
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+
+                 }
+             });
+         }
+         function CountToDeptApproveTransfer() {
+
+
+             var result = "";
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "4",
+                 ToDept: sessionStorage.DivCls
+             };
+
+             $.ajax({
+                 type: "POST",
+                 url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                 //sync: false,
+                 beforeSend: function () {
+
+                 },
+                 success: function (response) {
+                     $("#lbToApproveTransfer").text(response.length);
+                     CountToDeptReceiveTransfer();
+
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+
+                 }
+             });
+         }
+         function CountToDeptReceiveTransfer() {
+             var result = "";
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "5",
+                 ToDept: sessionStorage.DivCls
+             };
+             $.ajax({
+                 type: "POST",
+                 url: URLAPI + "Transfer/GetDataToDeptCheckTransfer", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 data: JSON.stringify(data), // ส่งข้อมูลแบบ JSON
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                 //sync: false,
+                 beforeSend: function () {
+
+                 },
+                 success: function (response) {
+                     $("#lbToReceiveTransfer").text(response.length);
+
+                     var count = $("#lbToReceiveTransfer").text();
+                     var count1 = $("#lbToCheckTransfer").text();
+                     var count2 = $("#lbToApproveTransfer").text();
+                     $("#lbCountAllToTransfer").text(parseFloat(count) + parseFloat(count1) + parseFloat(count2));
+                     CountWaitPdeReceive();
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+
+                 }
+             });
+         }
+
+
+
+
+         function CountWaitPdeReceive() {
+             var result = "";
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "1",
+                 FromDept: sessionStorage.DivCls
+             };
+
+             $.ajax({
+                 type: "POST",
+                 headers: {
+                     'Authorization': 'Bearer ' + valAccess,
+                     'Content-Type': 'application/json; charset=utf-8 ',
+                 },
+                 url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 data: JSON.stringify("3"), // ส่งข้อมูลแบบ JSON
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                 //sync: false,
+                 beforeSend: function () {
+
+                 },
+                 success: function (response) {
+
+                     $("#lbCountReceiveDeliverySlip").text(response.length);
+                     CountWaitPdeInspection();
+
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+
+                 }
+             });
+         }
+         function CountWaitPdeInspection() {
+             var result = "";
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+            
+             $.ajax({
+                 url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 type: 'POST',
+                 headers: {
+                     'Authorization': 'Bearer ' + valAccess,
+                     'Content-Type': 'application/json',
+                 },
+                  url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                  data: JSON.stringify("4"), // ส่งข้อมูลแบบ JSON
+                  contentType: "application/json; charset=utf-8", // ระบุ content type
+                  //sync: false,
+                  beforeSend: function () {
+
+                  },
+                  success: function (response) {
+
+                      $("#lbCountAcceptDeliverySlip").text(response.length);
+                      CountWaitPdeJ4Check();
+
+                  },
+                  error: function (XMLHttpRequest, textStatus, errorThrown) {
+                      alert(errorThrown);
+
+                  }
+              });
+         }
+
+
+         function CountWaitPdeJ4Check() {
+
+             var checkApi = true;
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+             var jsonData = JSON.stringify("5,102");
+             getCookie('token');
+             checkToken(URLAPI);
+             $.ajax({
+
+                 url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 type: 'POST',
+                 headers: {
+                     'Authorization': 'Bearer ' + valAccess,
+                     'Content-Type': 'application/json',
+                 },
+                 dataType: "json",
+                 //  sync: false,
+                 data: jsonData,
+                 beforeSend: function () {
+                     //$('body ').loading({
+                     //    theme: 'dark',
+                     //    message: 'Please wait...',
+                     //    start: true
+                     //});
+                 },
+                 success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                  
+                     $("#lbCountJ4CheckDeliverySlip").text(response.length);
+                     CountWaitGmApprove();
+                    // $(':loading').loading('stop');
+
+                 },
+                 error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                     if (error.status == "405") {
+                         alert(error.responseText); // แสดง error message ใน console''
+
+                     }
+                     if (error.status == "404") {
+                         alert(error.statusText); // แสดง error message ใน console''
+
+                     }
+                     if (error.status == "401") {
+                         alert(error.statusText);
+                         alert("Time out. Please logout and login again.");
+                     }
+                     checkApi = false;
+                     $(':loading').loading('stop');
+                 }
+             });
+            
+
+         }
+
+         function CountWaitGmApprove() {
+
+             var checkApi = true;
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+             var jsonData = JSON.stringify("2.2");
+             getCookie('token');
+             checkToken(URLAPI);
+             $.ajax({
+
+                 url: URLAPI + "Process5/GetGMPDEApproveCostDif", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 type: 'POST',
+                 headers: {
+                     'Authorization': 'Bearer ' + valAccess,
+                     'Content-Type': 'application/json',
+                 },
+                 dataType: "json",
+                 //sync: false,
+                 data: jsonData,
+                 beforeSend: function () {
+                     //$('body ').loading({
+                     //    theme: 'dark',
+                     //    message: 'Please wait...',
+                     //    start: true
+                     //});
+                 },
+                 success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                    
+                     $("#lbCountGMApproveDeliverySlip").text(response.length);
+                     CountWaitMgrApprove();
+                     //$(':loading').loading('stop');
+
+                 },
+                 error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                     if (error.status == "405") {
+                         alert(error.responseText); // แสดง error message ใน console''
+
+                     }
+                     if (error.status == "404") {
+                         alert(error.statusText); // แสดง error message ใน console''
+
+                     }
+                     if (error.status == "401") {
+                         alert(error.statusText);
+                         alert("Time out. Please logout and login again.");
+                     }
+                     checkApi = false;
+                     $(':loading').loading('stop');
+                 }
+             });
+
+         }
+
+         function CountWaitMgrApprove() {
+
+             var checkApi = true;
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+
+             var jsonData = JSON.stringify("5.1");
+             getCookie('token');
+             checkToken(URLAPI);
+             $.ajax({
+
+                 url: URLAPI + "Process5/GetDataDeliverySlip", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 type: 'POST',
+                 headers: {
+                     'Authorization': 'Bearer ' + valAccess,
+                     'Content-Type': 'application/json',
+                 },
+                 dataType: "json",
+                 //  sync: false,
+                 data: jsonData,
+                 beforeSend: function () {
+                   
+                 },
+                 success: function (response, status, xhr) { // ถ้า request สำเร็จ ให้ทำงานในฟังก์ชันนี้
+                      
+
+                     $("#lbCountMgrApproveDeliverySlip").text(response.length);
+                     CountAllDeliverySlip();
+                 },
+                 error: function (error, t, u) { // ถ้าเกิด error ในการส่ง request ให้ทำงานในฟังก์ชันนี้
+
+                     if (error.status == "405") {
+                         alert(error.responseText); // แสดง error message ใน console''
+
+                     }
+                     if (error.status == "404") {
+                         alert(error.statusText); // แสดง error message ใน console''
+
+                     }
+                     if (error.status == "401") {
+                         alert(error.statusText);
+                         alert("Time out. Please logout and login again.");
+                     }
+                     checkApi = false;
+                     $(':loading').loading('stop');
+                 }
+             });
+
+          }
+
+         function CountAllDeliverySlip() {
+             $("#lbCountAllAcceptJobTDM").text(parseInt($("#lbCountAcceptJobTDMByGM").text()) + parseInt($("#lbCountAcceptJobTDMByMgr").text()) + parseInt($("#lbCountAcceptJobTDMByJ4").text()));
+             $("#lbCountAllDeliverySlip").text(parseInt($("#lbCountReceiveDeliverySlip").text())
+                 + parseInt($("#lbCountAcceptDeliverySlip").text())
+                 + parseInt($("#lbCountGMApproveDeliverySlip").text())
+                 + parseInt($("#lbCountJ4CheckDeliverySlip").text())
+                 + parseInt($("#lbCountMgrApproveDeliverySlip").text())
+             );
+         }
+
+
+         function CountOnProcessMaking() {
+             var result = "";
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+            // URLAPI = "http://localhost:5246/";
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "1",
+                 FromDept: sessionStorage.DivCls
+             };
+
+             $.ajax({
+                 type: "POST",
+                 url: URLAPI + "Incoming/GetDataOnProcessMaking", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                 sync: false,
+                 beforeSend: function () {
+                     //$('body ').loading({
+                     //    theme: 'dark',
+                     //    message: 'Please wait...',
+                     //    start: true
+                     //});
+                 },
+                 success: function (response) {
+
+                     $("#lbCountOnProcessMarking").text(response.length);
+                    // $(':loading').loading('stop');
+                     CountWaitReceive();
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+                    // $(':loading').loading('stop');
+                 }
+             });
+         }
+         function CountWaitReceive() {
+             var result = "";
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+               //URLAPI = "http://localhost:5246/";
+               const data = {
+                   StockId: "4",
+                   Times: "5",
+                   StatusTransfer: "1",
+                   FromDept: sessionStorage.DivCls
+               };
+
+               $.ajax({
+                   type: "POST",
+                   url: URLAPI + "Incoming/GetDataWaitReceive", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                   contentType: "application/json; charset=utf-8", // ระบุ content type
+                   sync: false,
+                   beforeSend: function () {
+                       //$('body ').loading({
+                       //    theme: 'dark',
+                       //    message: 'Please wait...',
+                       //    start: true
+                       //});
+                   },
+                   success: function (response) {
+
+                       $("#lbCountWaitReceive").text(response.length);
+                       CountDebugFinish();
+                      // $(':loading').loading('stop');
+                   },
+                   error: function (XMLHttpRequest, textStatus, errorThrown) {
+                       alert(errorThrown);
+                      // $(':loading').loading('stop');
+                   }
+               });
+           }
+         function CountDebugFinish() {
+             var result = "";
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             //URLAPI = "http://localhost:5246/";
+             const data = {
+                 StockId: "4",
+                 Times: "5",
+                 StatusTransfer: "1",
+                 FromDept: sessionStorage.DivCls
+             };
+
+             $.ajax({
+                 type: "POST",
+                 url: URLAPI + "Incoming/GetDataDebugFinish", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                 contentType: "application/json; charset=utf-8", // ระบุ content type
+                 sync: false,
+                 beforeSend: function () {
+                     //$('body ').loading({
+                     //    theme: 'dark',
+                     //    message: 'Please wait...',
+                     //    start: true
+                     //});
+                 },
+                 success: function (response) {
+
+                     $("#lbCountDebugFinish").text(response.length);
+                     CountWaitIssueDocument();
+                     //$(':loading').loading('stop');
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     alert(errorThrown);
+                     //$(':loading').loading('stop');
+                 }
+             });
+         }
+         function CountWaitIssueDocument() {
+             var result = "";
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+              //URLAPI = "http://localhost:5246/";
+              const data = {
+                  StockId: "4",
+                  Times: "5",
+                  StatusTransfer: "1",
+                  FromDept: sessionStorage.DivCls
+              };
+
+              $.ajax({
+                  type: "POST",
+                  url: URLAPI + "Incoming/GetDataWaitIssueDocument", // URL ของ API endpoint ที่ต้องการเรียกใช้
+                  contentType: "application/json; charset=utf-8", // ระบุ content type
+                  data: JSON.stringify(""), // ส่งข้อมูลแบบ JSON
+                  sync: false,
+                  beforeSend: function () {
+                      //$('body ').loading({
+                      //    theme: 'dark',
+                      //    message: 'Please wait...',
+                      //    start: true
+                      //});
+                  },
+                  success: function (response) {
+
+                      $("#lbCountWaitIssueDocument").text(response.length);
+                      //$(':loading').loading('stop');
+                      CountWaitJudement();
+                  },
+                  error: function (XMLHttpRequest, textStatus, errorThrown) {
+                      alert(errorThrown);
+                      //$(':loading').loading('stop');
+                  }
+              });
+          }
+         function CountWaitJudement() {
+             var data = {
+                 "controlNumber": "2",
+                 "createBy": sessionStorage.Empno,
+                 "currentStaus": "100",
+
+             };
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             //URLAPI = "http://localhost:5246/";
+             fetch(URLAPI + 'Incoming/GetDataWaitJudement', {
+                 method: 'POST', // ระบุ Method เป็น POST
+                 headers: {
+                     'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                 },
+                 // body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+             })
+                 .then(response => {
+                     if (!response.ok) {
+                         throw new Error(`HTTP error! status: ${response.status}`);
+                     }
+                     return response.json();
+                 })
+                 .then(dataJson => {
+
+                     $("#lbCountWaitCheckDocument").text(dataJson.length);
+                     CountWaitSendToUser();
+                 })
+                 .catch(error => {
+                     console.error('GetDataWaitJudement:', error);
+                 });
+         }
+         function CountWaitSendToUser() {
+             var data = {
+                 "controlNumber": "2",
+                 "createBy": sessionStorage.Empno,
+                 "currentStaus": "100",
+
+             };
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+               //URLAPI = "http://localhost:5246/";
+             fetch(URLAPI + 'Incoming/GetDataWaitSendToUser', {
+                 method: 'POST', // ระบุ Method เป็น POST
+                 headers: {
+                     'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                 },
+                 body: JSON.stringify(""), // แปลง JavaScript object เป็น JSON string
+             })
+                   .then(response => {
+                       if (!response.ok) {
+                           throw new Error(`HTTP error! status: ${response.status}`);
+                       }
+                       return response.json();
+                   })
+                 .then(dataJson => {
+
+                     $("#lbCountSendToUser").text(dataJson.length);
+                     var countAll = parseInt($("#lbCountSendToUser").text())
+                         + parseInt($("#lbCountOnProcessMarking").text())
+                         + parseInt($("#lbCountWaitReceive").text())
+                         + parseInt($("#lbCountDebugFinish").text())
+                         + parseInt($("#lbCountWaitIssueDocument").text())
+                         + parseInt($("#lbCountWaitCheckDocument").text());
+                     $("#lbCountAllIncoming").text(countAll);
+                   })
+                   .catch(error => {
+                       console.error('GetDataWaitSendToUser:', error);
+                   });
+           }
+
+
+         // Confirmation sheet
+         function CountWaitCheckConfirmationSheet() {
+             var data = {
+                 "controlNumber": "2",
+                 "approveNext": sessionStorage.Empno,
+                 "currentStaus": "1",
+
+             };
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             //URLAPI = "http://localhost:5246/";
+             fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
+                 method: 'POST', // ระบุ Method เป็น POST
+                 headers: {
+                     'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                 },
+                 body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+             })
+                 .then(response => {
+                     if (!response.ok) {
+                         throw new Error(`HTTP error! status: ${response.status}`);
+                     }
+                     return response.json();
+                 })
+                 .then(dataJson => {
+                     $("#lbCountWaitCheckConfirmationSheet").text(dataJson.length);
+                     CountWaitApproveConfirmationSheet();
+
+                     if (dataJson.length == 0) {
+
+                         var data = {
+                             "controlNumber": "2",
+                             "approveNext": "",
+                             "currentStaus": "1",
+
+                         };
+
+                         var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                         //URLAPI = "http://localhost:5246/";
+                         fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
+                             method: 'POST', // ระบุ Method เป็น POST
+                             headers: {
+                                 'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                             },
+                             body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                         })
+                             .then(response => {
+                                 if (!response.ok) {
+                                     throw new Error(`HTTP error! status: ${response.status}`);
+                                 }
+                                 return response.json();
+                             })
+                             .then(dataJson => {
+                                 $("#lbCountWaitCheckConfirmationSheet").text(dataJson.length);
+                                 CountWaitApproveConfirmationSheet(); 
+
+                             })
+                             .catch(error => {
+                                 console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                             });
+                     }
+
+                 })
+                 .catch(error => {
+                     console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                 });
+         }
+         function CountWaitApproveConfirmationSheet() {
+             var data = {
+                 "controlNumber": "2",
+                 "approveNext": "",
+                 "currentStaus": "2",
+
+             };
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+             //URLAPI = "http://localhost:5246/";
+             fetch(URLAPI + 'Incoming/GetDataWaitCheckConfirmationSheet', {
+                 method: 'POST', // ระบุ Method เป็น POST
+                 headers: {
+                     'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                 },
+                 body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+             })
+                 .then(response => {
+                     if (!response.ok) {
+                         throw new Error(`HTTP error! status: ${response.status}`);
+                     }
+                     return response.json();
+                 })
+                 .then(dataJson => {
+                     $("#lbCountWaitApproveConfirmationSheet").text(dataJson.length);
+                     CountReturnConfirmationSheet();
+                 })
+                 .catch(error => {
+                     console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                 });
+         }
+         function CountReturnConfirmationSheet() {
+             var data = {
+                 "controlNumber": "2",
+                 "createBy": sessionStorage.Empno,
+                 "currentStaus": "100",
+
+             };
+
+             var URLAPI = '<%=ConfigurationManager.ConnectionStrings["URLAPI"].ConnectionString %>'
+                     //URLAPI = "http://localhost:5246/";
+                     fetch(URLAPI + 'Incoming/GetDatReturnConfirmationSheet', {
+                         method: 'POST', // ระบุ Method เป็น POST
+                         headers: {
+                             'Content-Type': 'application/json', // ระบุ Content-Type ว่าข้อมูลที่เราส่งไปเป็น JSON
+                         },
+                         body: JSON.stringify(data), // แปลง JavaScript object เป็น JSON string
+                     })
+                         .then(response => {
+                             if (!response.ok) {
+                                 throw new Error(`HTTP error! status: ${response.status}`);
+                             }
+                             return response.json();
+                         })
+                         .then(dataJson => {
+                             $("#lbCountReturnConfirmationSheet").text(dataJson.length);
+                             var _return = parseInt($("#lbCountReturnConfirmationSheet").text());
+                             var _waitCheck = parseInt($("#lbCountWaitCheckConfirmationSheet").text());
+                             var _waitApprove = parseInt($("#lbCountWaitApproveConfirmationSheet").text());
+                             $("#lbCountAllConfirmationSheet").text(_return + _waitCheck + _waitApprove);
+                         })
+                         .catch(error => {
+                             console.error('เกิดข้อผิดพลาดในการสร้างโพสต์:', error);
+                         });
+                 }
+
+                 $(document).ready(function () {
+
+
+                     //document.head.querySelectorAll('script').forEach(function (item, i) {
+                     //    if (item.src.indexOf('$$REVISION$$') > 0) {
+                     //        let src = item.src.replace('?$$REVISION$$', '');
+                     //        let scriptElem = document.createElement('script');
+                     //        scriptElem.type = "text/javascript";
+                     //        scriptElem.src = src + '?v=' + fileVersion;
+                     //        document.head.appendChild(scriptElem);
+                     //        document.head.removeChild(item);
+                     //    }
+                     //})
+
+
+                     if (sessionStorage.Empno == undefined) {
+                         $('#modalAccess').modal({
+                             backdrop: 'static',
+                             keyboard: false
+                         });
+                     }
+                     else {
+                         CountAcceptJobTDMByJ4();
+                         CountAcceptJobTDMByMgr();
+                         CountAcceptJobTDMByGM();
+                         CountReceiveDeliverySlip();
+                         CountAcceptDeliverySlip();
+                         //CountPrepareIntra();
+
+                         CountFromDeptCheckTransfer();
+                         CountWaitPdeReceive();
+
+
+                         CountOnProcessMaking();
+                         CountWaitCheckConfirmationSheet();
+                         $("#lbWelcom").append(sessionStorage.Welcome);
+                         $("#imgPic").attr("src", sessionStorage.Picture);
+                     }
+
+                     $('body').on('click', '#btngotoLogin', function () {
+
+                         window.location = '../../View/Login.aspx';
+                     });
+                     $('body').on('click', '#btngotoTimeOut', function () {
+                         window.location = '../../View/Login.aspx';
+                     });
+                     $('body').on('click', '#Logout', function () {
+                         window.location = '../../View/Login.aspx';
+                     });
+                 });
+             </script>
+      
 
     </form>
 </body>
