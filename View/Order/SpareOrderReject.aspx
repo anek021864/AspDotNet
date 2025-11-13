@@ -96,9 +96,13 @@
             $("#txtListPart").empty();
         }
         function SetDelay() {
-            $("#DDLCurrency").val("0");
+            //$("#DDLCurrency").val("0");
             var num = parseFloat((document.getElementById("txtQty").value * document.getElementById("txtPrice").value).toString());
             document.getElementById("txtAmount").value = num.toFixed(2);
+            $("#txtFixAsset").val("");
+        }
+        function keyupTxtPrice() {
+            $("#DDLCurrency").val("0");
         }
         function isNumberKey(evt) {
             var charCode = (evt.which) ? evt.which : evt.keyCode;
@@ -2943,9 +2947,10 @@
                                 </select>
                             </div>
                             <div class="DivOrder">
-                                <b style="font-size: 14px"><span style="color: #ff0000">*</span> Price : </b>
-                                <input id="txtPrice" onkeypress="return isNumberKey(event)" onkeyup="SetDelay(event);" type="text" style="width: 150px">
-                                &nbsp; ตัวเลขเท่านั้น
+                                <b><span style="color: #ff0000">*</span> Price : </b>
+
+                                <input id="txtPrice" type="number" onkeyup="keyupTxtPrice(event);" />
+                                &nbsp; กรุณากรอกตัวเลขเท่านั้น
                             </div>
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Currency : </b>
@@ -2955,7 +2960,6 @@
 
                                 <span class="glyphicon glyphicon-hand-left w3-animate-fading" style="color: #ff0000"></span><span style="color: #ff0000" class="w3-animate-fading">Please select currency</span>
                             </div>
-
                             <div class="DivOrder">
                                 <b><span style="color: #ff0000">*</span> Choose ID for modify : </b>
                                 <button type="button" id="btnChoose" class="btn btn-primary btn-sm"><i class="fa fa-search"></i>Select</button>
@@ -2964,9 +2968,8 @@
 
                             </div>
                             <div class="DivOrder">
-                                <b style="font-size: 14px"><span style="color: #ff0000">*</span> Qty : </b>
-                                <input id="txtQty" onkeypress="return isNumberKeyQty(event)" maxlength="4" type="text" style="width: 150px">&nbsp;
-              <%--/   <input id="txtsubQty" onkeypress="return isNumberKey(event)" maxlength="4" value="1" type="text" style="width: 50px">Piece กรุณากรอกตัวเลขเท่านั้น--%>
+                                <b><span style="color: #ff0000">*</span> Qty : </b>
+                                <input id="txtQty" onkeyup="SetDelay(event);" maxlength="4" type="number" />&nbsp; กรุณากรอกตัวเลขเท่านั้น
                             </div>
                             <div class="DivOrder">
                                 <b style="font-size: 14px"><span style="color: #ff0000">*</span> Amount : </b>
