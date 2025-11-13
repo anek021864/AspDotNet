@@ -97,11 +97,9 @@
         }
         function SetDelay() {
             //$("#DDLCurrency").val("0");
-            var num = (parseFloat($("#txtPrice").val()) + parseFloat($("#txtDesignCost").val())) * parseInt($("#txtQty").val());
-            $("#txtAmount").val(num);
-            //$('input[type=radio][name=gender]').each(function () { $(this).prop('checked', false); });
+            var num = parseFloat((document.getElementById("txtQty").value * document.getElementById("txtPrice").value).toString());
+            document.getElementById("txtAmount").value = num.toFixed(2);
             $("#txtFixAsset").val("");
-
         }
         function keyupTxtPrice() {
             $("#DDLCurrency").val("0");
